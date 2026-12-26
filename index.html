@@ -115,6 +115,7 @@ section.tab{display:none}section.tab.on{display:block}
     <button data-tab="train" class="on">Quests</button>
     <button data-tab="records">Status Log</button>
     <button data-tab="rules">Rules</button>
+    <button data-tab="atoz">A–Z Care</button>
   </nav>
 
   <section id="train" class="tab on">
@@ -149,6 +150,14 @@ section.tab{display:none}section.tab.on{display:block}
       <p><b>Tap any Rest button</b> to start a countdown; tap again to restart.</p>
     </div>
   </section>
+  <section id="atoz" class="tab">
+  <div class="sys-banner">
+    <div class="sys-tag">[ 90-DAY A–Z TRANSFORMATION ]</div>
+    <div class="sec" style="margin-top:4px">Face, Skin, Oral, Voice &amp; Rigs</div>
+    <div id="atozFeed"></div>
+  </div>
+  </section>
+  
 </main>
 
 <script>
@@ -376,7 +385,67 @@ $("exportBtn").onclick = () => {
 };
 $("printBtn").onclick = () => window.print();
 
-load(); renderDay(dayIdx); fillForm(); renderHUD(); requestAnimationFrame(loop);
+  const ATOZ_ITEMS = [
+  {cat:"Oral & Tongue", name:"Brush, Floss & Tongue Scrape", rx:"120s timer", r:120,
+    a:[108,20,106,44,110,70,96,88,124,102,94,32], b:[108,24,106,46,110,70,96,88,124,102,102,28],
+    cue:"Soft bristles, floss, tongue scraper back-to-front.", q:"dentist brushing flossing tongue scraping routine"},
+  {cat:"Face & Skin", name:"AM Cleanse, Moisturize & SPF 50", rx:"90s timer", r:90,
+    a:[108,22,106,46,110,70,96,88,124,102,98,26], b:[108,22,106,46,110,70,96,88,124,102,118,56],
+    cue:"Cleanse, moisturize, SPF 50 on face, neck & ears.", q:"dermatologist morning skincare sunscreen routine"},
+  {cat:"Face & Skin", name:"PM Barrier / Retinoid Night", rx:"120s timer", r:120,
+    a:[108,22,106,46,110,70,96,88,124,102,100,26], b:[108,22,106,46,110,70,96,88,124,102,112,30],
+    cue:"Wash off SPF/sweat, buffer dry zones, go slow with actives.", q:"dermatologist retinoid beginner routine"},
+  {cat:"Tan & Body", name:"Tan Fade + Body Exfoliation", rx:"60s timer", r:60,
+    a:[108,20,106,44,110,70,96,88,124,102,120,66], b:[108,20,106,44,110,70,96,88,124,102,126,90],
+    cue:"Mild AHA/BHA or soft cloth only; moisturize damp skin.", q:"dermatologist how to fade body tan safely"},
+  {cat:"Lips & Ears", name:"Lips, Outer Ear & Grooming", rx:"45s timer", r:45,
+    a:[108,20,106,44,110,70,96,88,124,102,96,22], b:[108,20,106,44,110,70,96,88,124,102,100,20],
+    cue:"SPF lip balm by day, outer-ear/brow/nail tidy; no swabs in canal.", q:"hygiene outer ear cleaning grooming basics"},
+  {cat:"Jaw & Neck", name:"Chin Tucks & Masseter Release", rx:"45s timer", r:45,
+    a:[114,20,106,44,110,70,96,88,124,102,96,34], b:[96,22,104,44,110,70,96,88,124,102,102,32],
+    cue:"Glide chin back; unclench teeth; slow jaw circles.", q:"physical therapy chin tucks jaw tension release"},
+  {cat:"Breath & Voice", name:"Diaphragm + SOVT + Speech", rx:"60s timer", r:60,
+    a:[108,20,106,44,110,72,96,88,124,102,108,68], b:[108,20,106,46,114,76,96,88,124,102,108,28],
+    cue:"Belly breath, straw/lip-trill glides, huff reset, crisp speech.", q:"vocal coach straw phonation breathing warmup"}
+];
+
+function renderAtoZ(){
+  const el = $("atozFeed"); if (!el) return;
+  el.innerHTML = ATOZ_ITEMS.map((it,i)=>`
+    <div class="sys-banner az-card" style="margin:10px 0">
+      <div class="quest-head">
+        <div><div class="muscles">${it.cat}</div><h3 class="quest-title">${it.name}</h3></div>
+        <label class="done-lbl"><input type="checkbox" class="az-chk" data-i="${i}" ${state.done["az:"+i]?"checked":""}>Done</label>
+      </div>
+      <svg class="rig" viewBox="0 0 240 110"></svg>
+      <div class="phase">Ready</div>
+      <div class="rx">${it.rx}</div>
+      <p class="sub" style="text-align:left">${it.cue}</p>
+      <div class="btns">
+        <button type="button" class="az-rest" data-r="${it.r}">Timer ${it.r}s</button>
+        <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(it.q)}">▶ Guide</a>
+      </div>
+    </div>`).join("");
+
+  el.querySelectorAll(".az-card").forEach((card,i)=>{
+    const it = ATOZ_ITEMS[i];
+    rigs.push({svg:card.querySelector(".rig"), phase:card.querySelector(".phase"), a:it.a, b:it.b, t:0, dir:1, paused:false, slow:false});
+    card.querySelector(".az-chk").onchange = ev => { state.done["az:"+i]=ev.target.checked; save(); renderHUD(); };
+    const rb = card.querySelector(".az-rest");
+    let iv;
+    rb.onclick = () => {
+      clearInterval(iv);
+      const end = Date.now() + (+rb.dataset.r)*1000;
+      const tick = () => {
+        const l = Math.ceil((end - Date.now())/1000);
+        rb.textContent = l<=0 ? (clearInterval(iv),"Go! (Restart)") : `Timer: ${l}s`;
+      };
+      tick(); iv = setInterval(tick, 250);
+    };
+  });
+}
+
+load(); renderDay(dayIdx); fillForm(); renderHUD(); renderAtoZ(); requestAnimationFrame(loop);
 </script>
 </body>
 </html>
