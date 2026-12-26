@@ -3,380 +3,380 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SHADOW MONARCH — Luxury Athletic OS</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>SYSTEM // SHADOW MONARCH</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#040308;
-  --surface:rgba(15, 9, 28, .72);
-  --surface-2:rgba(24, 13, 45, .88);
-  --line:rgba(168, 85, 247, .22);
-  --line-bright:rgba(216, 180, 254, .55);
-  --text:#f6f1ff;
-  --muted:#a696c4;
-  --v1:#7c3aed;
-  --v2:#c084fc;
-  --v3:#f0abfc;
-  --ok:#34d399;
-  --radius:20px;
+  color-scheme:dark;
+  --bg:#040208;--panel:#0b0614;--line:#6d28d9;--glow:#a855f7;--bright:#e9d5ff;
+  --text:#f5f0ff;--muted:#a796c7;
 }
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:400 15px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:hidden}
-
-/* Ambient Luxury Canvas */
-#fx{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.85}
-.vignette{
-  position:fixed;inset:0;z-index:1;pointer-events:none;
+body{
+  margin:0;min-height:100vh;color:var(--text);font:400 15px/1.5 Inter,sans-serif;
   background:
-    radial-gradient(900px 520px at 50% -10%, rgba(124,58,237,.30), transparent 65%),
-    radial-gradient(circle at 50% 50%, transparent 45%, rgba(2,1,5,.86) 100%);
+    radial-gradient(circle at 50% -12%,rgba(139,44,245,.34),transparent 52%),
+    linear-gradient(180deg,#05030a,#030206);
 }
-
-.app{position:relative;z-index:2;max-width:680px;margin:0 auto;padding:22px 16px 72px}
-
-/* Header */
-.hero{text-align:center;padding:12px 6px 20px}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:8px;
-  font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--v2);
-  padding:6px 14px;border-radius:999px;border:1px solid var(--line);
-  background:rgba(124,58,237,.10);backdrop-filter:blur(12px)
+main{max-width:560px;margin:0 auto;padding:18px 14px 64px}
+.sys-banner{
+  border:1px solid rgba(192,132,252,.45);
+  background:linear-gradient(180deg,rgba(24,11,46,.92),rgba(8,4,16,.96));
+  box-shadow:0 0 0 1px rgba(109,40,217,.35),0 0 36px rgba(147,51,234,.28),inset 0 0 28px rgba(168,85,247,.12);
+  padding:16px;margin:12px 0;position:relative
 }
+.sys-banner::before,.sys-banner::after{
+  content:"";position:absolute;width:12px;height:12px;border-color:#d8b4fe;border-style:solid
+}
+.sys-banner::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.sys-banner::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.sys-tag{font:700 11px/1 Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#c084fc;text-align:center}
 h1{
-  font-family:Cinzel,serif;font-weight:900;font-size:clamp(30px,6vw,46px);
-  letter-spacing:.14em;margin:12px 0 6px;
-  background:linear-gradient(180deg,#ffffff 0%,#e9d5ff 48%,#9333ea 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 24px rgba(168,85,247,.42));
+  font-family:Cinzel,serif;font-weight:900;font-size:clamp(26px,6.5vw,38px);
+  letter-spacing:.14em;text-align:center;margin:8px 0 4px;color:#fff;
+  text-shadow:0 0 10px #a855f7,0 0 34px #6b21a8;
+  animation:pulse 3.2s ease-in-out infinite
 }
-.sub{color:var(--muted);font-size:13.5px;max-width:460px;margin:0 auto}
+@keyframes pulse{50%{text-shadow:0 0 16px #e879f9,0 0 52px #7e22ce}}
+.sub{text-align:center;color:var(--muted);font-size:13px;margin:0}
 
-/* Glass Cards */
-.glass{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  backdrop-filter:blur(18px) saturate(140%);
-  box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
-  padding:18px;margin:14px 0;
-  transition:border-color .25s, transform .25s;
-}
-.glass:hover{border-color:rgba(192,132,252,.38)}
+.hud-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.rank{font-family:Cinzel,serif;font-weight:800;color:var(--bright);font-size:16px}
+.bar{height:7px;background:#190c2e;border:1px solid rgba(192,132,252,.25);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5b21b6,#c084fc,#f0abfc);box-shadow:0 0 14px #c084fc;transition:width .5s}
 
-/* HUD */
-.hud-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
-.rank-title{font-family:Cinzel,serif;font-size:18px;font-weight:800;letter-spacing:.06em;margin:0}
-.xp-meta{font-size:12.5px;color:var(--muted)}
-.meter{height:8px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;margin:12px 0 14px;position:relative}
-.meter>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#5b21b6,#a855f7,#f0abfc);box-shadow:0 0 18px rgba(192,132,252,.75);transition:width .7s cubic-bezier(.22,1,.36,1)}
-
-.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+nav{display:flex;gap:6px;margin:10px 0}
 button{
-  font:600 12.5px "Plus Jakarta Sans",sans-serif;
-  color:var(--text);background:rgba(255,255,255,.04);
-  border:1px solid var(--line);border-radius:12px;padding:10px 12px;
-  cursor:pointer;transition:all .2s ease;letter-spacing:.02em
+  font:600 12.5px Inter,sans-serif;color:var(--text);background:#0c0716;
+  border:1px solid rgba(168,85,247,.35);padding:10px 8px;cursor:pointer;
+  clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)
 }
-button:hover{background:rgba(168,85,247,.16);border-color:var(--line-bright);transform:translateY(-1px)}
-button.on,.btn-primary{
-  background:linear-gradient(135deg,rgba(147,51,234,.92),rgba(76,29,149,.95));
-  border-color:rgba(240,171,252,.55);
-  box-shadow:0 8px 24px rgba(124,58,237,.35);
+nav button{flex:1}
+button.on,.primary{background:linear-gradient(135deg,#9333ea,#3b0764);color:#fff;border-color:#e9d5ff}
+.days button{flex:1;padding:9px 2px;font-size:11.5px}
+
+.sec{font-family:Cinzel,serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#d8b4fe;text-align:center;margin:22px 0 10px}
+.sec::before,.sec::after{content:" ◆ ";color:#a855f7}
+
+.quest-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.quest-title{font-family:Cinzel,serif;font-size:18px;color:#fff;margin:2px 0}
+.muscles{color:var(--muted);font-size:12.5px}
+.done-lbl{display:flex;align-items:center;gap:6px;font-size:12px;color:#e9d5ff;cursor:pointer}
+.done-lbl input{width:20px;height:20px;accent-color:#c084fc}
+
+svg.rig{
+  width:100%;max-width:250px;height:112px;display:block;margin:12px auto 6px;
+  stroke:#f5f0ff;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 0 7px rgba(168,85,247,.85))
 }
+.phase{text-align:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#c084fc;margin-bottom:8px}
+.rx{font-family:Cinzel,serif;font-weight:700;color:#e9d5ff;font-size:14px;margin:8px 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btns button,.btns a{flex:1;text-align:center;text-decoration:none;font:600 12.5px Inter,sans-serif;padding:9px 10px;border:1px solid rgba(192,132,252,.4);color:#f3e8ff;background:#120824}
+.btns a:hover,.btns button:hover{background:#26104a}
 
-/* Tabs & Day Strip */
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0 16px}
-.days button{padding:10px 4px;font-size:12px;border-radius:12px}
+details{margin-top:10px;border-top:1px solid rgba(168,85,247,.2);padding-top:8px}
+summary{color:#d8b4fe;font-weight:600;font-size:13px;cursor:pointer}
+ol{margin:6px 0 4px 18px;padding:0;font-size:13px}
 
-/* Section Headers */
-.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:24px 2px 10px;border-bottom:1px solid var(--line);padding-bottom:8px}
-.sec-head h2{font-family:Cinzel,serif;font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin:0;color:var(--v2)}
-.sec-head span{font-size:12px;color:var(--muted)}
-
-/* Exercise Card */
-.ex-card{position:relative;overflow:hidden}
-.ex-card::before{
-  content:"";position:absolute;inset:0 auto auto 0;width:100%;height:2px;
-  background:linear-gradient(90deg,transparent,var(--v2),var(--v3),transparent);opacity:.65
-}
-.ex-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.pill{
-  display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;
-  color:var(--v3);background:rgba(168,85,247,.14);border:1px solid rgba(216,180,254,.28);
-  padding:3px 10px;border-radius:999px
-}
-.ex-name{font-family:Cinzel,serif;font-size:18px;font-weight:800;margin:6px 0 2px}
-.muscles{font-size:12.5px;color:var(--muted)}
-.check-done{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;user-select:none}
-.check-done input{width:18px;height:18px;accent-color:var(--v2);cursor:pointer}
-
-.stage-wrap{
-  margin:12px 0;border-radius:16px;padding:10px;
-  background:radial-gradient(circle at 50% 35%, rgba(168,85,247,.18), rgba(6,4,12,.92) 72%);
-  border:1px solid rgba(168,85,247,.20);position:relative
-}
-.stage-hud{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted);margin-bottom:4px}
-.phase-badge{color:var(--v3);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-.stage{width:100%;height:132px;display:block}
-.stage-controls{display:flex;gap:8px;margin-top:8px}
-.stage-controls button{flex:1;padding:7px 10px;font-size:12px}
-
-.meta-line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
-.rx{font-weight:700;color:#fff;font-size:13.5px}
-.timer-btn{padding:8px 14px;font-size:12px}
-
-details{margin-top:8px;border-top:1px solid rgba(255,255,255,.07);padding-top:8px}
-summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--v2)}
-ol{margin:8px 0 6px 18px;padding:0;color:var(--text);font-size:13px}
-.cues{font-size:12px;color:var(--muted)}
-
-.links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.links a{
-  text-align:center;text-decoration:none;font-size:12.5px;font-weight:600;
-  color:#f3e8ff;padding:9px 12px;border-radius:11px;
-  border:1px solid rgba(192,132,252,.32);background:rgba(124,58,237,.14);
-  transition:.2s
-}
-.links a:hover{background:rgba(168,85,247,.28);border-color:var(--v3)}
-
-/* Form */
-.grid-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.field{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}
-.field.full{grid-column:1/-1}
-.toggle-row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);color:var(--text);font-size:13px}
-input[type=date],input[type=number]{
-  width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line);
-  background:rgba(5,3,10,.85);color:#fff;font:500 14px "Plus Jakarta Sans",sans-serif
-}
-input[type=checkbox]{width:20px;height:20px;accent-color:var(--v2)}
-.submit{grid-column:1/-1;padding:14px;font-family:Cinzel,serif;font-weight:800;font-size:15px;letter-spacing:.1em;border-radius:14px}
-
-section{display:none}section.on{display:block;animation:fadeUp .35s ease}
-@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-
-.toast{
-  position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(24px);
-  z-index:20;opacity:0;pointer-events:none;
-  background:rgba(24,12,48,.94);border:1px solid var(--line-bright);
-  color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;
-  box-shadow:0 12px 32px rgba(0,0,0,.6);transition:.28s ease
-}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-@media (max-width:540px){
-  .actions{grid-template-columns:1fr}
-  .grid-form{grid-template-columns:1fr}
-}
-@media print{
-  #fx,.vignette,.tabs,.days,.actions,.stage-controls,.links,.timer-btn,.toast{display:none!important}
-  body{background:#fff;color:#000}
-  .glass{background:#fff;color:#000;border:1px solid #ccc;box-shadow:none;break-inside:avoid}
-  section{display:block!important}
-}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.full{grid-column:1/-1}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+label.chk{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid rgba(168,85,247,.25);font-size:13px}
+input[type=date],input[type=number]{width:100%;padding:9px;background:#06030c;color:#fff;border:1px solid rgba(168,85,247,.4)}
+input[type=checkbox]{width:20px;height:20px;accent-color:#a855f7}
+.save-btn{grid-column:1/-1;padding:13px;font-family:Cinzel,serif;font-weight:900;letter-spacing:.1em;font-size:14px}
+.err{color:#fda4af;font-size:12px;text-align:center}
+section.tab{display:none}section.tab.on{display:block}
 </style>
 </head>
 <body>
-<canvas id="fx"></canvas>
-<div class="vignette"></div>
-
-<main class="app">
-  <header class="hero">
-    <div class="eyebrow">✦ 3-Hour Bodyweight Athletic OS</div>
+<main>
+  <div class="sys-banner">
+    <div class="sys-tag">[ SYSTEM NOTIFICATION ]</div>
     <h1>SHADOW MONARCH</h1>
-    <p class="sub">Full-body hypertrophy, obliques &amp; anti-rotation, stamina intervals, and PNF mobility — engineered for a 90-day aesthetic transformation.</p>
-  </header>
+    <p class="sub">3-Hour Bodyweight Protocol · Full Body + Obliques + Stamina + PNF</p>
+  </div>
 
-  <section class="glass" style="display:block">
-    <div class="hud-top">
-      <div>
-        <h3 class="rank-title" id="rankTitle">E-Rank · Level 1</h3>
-        <div class="xp-meta" id="xpMeta">0 / 600 XP to next rank</div>
-      </div>
-      <div class="pill" id="streakPill">0-Day Streak</div>
+  <div class="sys-banner">
+    <div class="hud-row">
+      <div class="rank" id="rankText">E-Rank · Lv.1</div>
+      <div class="muscles" id="xpText">0 / 600 XP</div>
     </div>
-    <div class="meter"><i id="xpFill"></i></div>
-    <div class="actions">
-      <button type="button" id="waBtn">Share WhatsApp</button>
+    <div class="bar"><i id="xpBar"></i></div>
+    <div class="btns">
+      <button type="button" id="waCopy">Copy WhatsApp</button>
       <button type="button" id="exportBtn">Export JSON</button>
-      <button type="button" id="pdfBtn">Print / Save PDF</button>
+      <button type="button" id="printBtn">PDF / Print</button>
     </div>
-  </section>
+  </div>
 
-  <nav class="tabs">
-    <button data-tab="train" class="on">Training</button>
-    <button data-tab="records">Records</button>
-    <button data-tab="protocol">Rules</button>
+  <nav>
+    <button data-tab="train" class="on">Quests</button>
+    <button data-tab="records">Status Log</button>
+    <button data-tab="rules">Rules</button>
   </nav>
 
-  <section id="train" class="on">
-    <div class="days" id="dayStrip"></div>
-    <div id="workoutFeed"></div>
+  <section id="train" class="tab on">
+    <nav class="days" id="dayNav"></nav>
+    <div id="feed"></div>
 
-    <form class="glass grid-form" id="logForm">
-      <div class="sec-head full" style="margin:0 0 4px"><h2>Claim Daily Quest XP</h2><span>Local Vault</span></div>
-      <label class="field full">Date<input type="date" id="date" required></label>
-      <label class="toggle-row"><span>Strength + Obliques</span><input type="checkbox" id="s"></label>
-      <label class="toggle-row"><span>Endurance + Stamina</span><input type="checkbox" id="e"></label>
-      <label class="toggle-row full"><span>Flexibility + Breathwork</span><input type="checkbox" id="x"></label>
-      <label class="field">Best Push-Ups<input type="number" id="pu" min="0" placeholder="0"></label>
-      <label class="field">Best Rows<input type="number" id="ro" min="0" placeholder="0"></label>
-      <label class="field">Bodyweight (kg)<input type="number" id="w" min="0" step="0.1" placeholder="70.0"></label>
-      <label class="field">Front Split Gap (cm)<input type="number" id="fs" min="0" placeholder="0"></label>
-      <label class="field full">Side Split Gap (cm)<input type="number" id="ss" min="0" placeholder="0"></label>
-      <button type="submit" class="btn-primary submit">Claim XP &amp; Save</button>
+    <form class="sys-banner form-grid" id="logForm">
+      <div class="sec full" style="margin:0 0 4px">Daily Quest Claim</div>
+      <label class="f full">Date<input type="date" id="date" required></label>
+      <label class="chk"><span>Strength + Obliques</span><input type="checkbox" id="s"></label>
+      <label class="chk"><span>Endurance + Stamina</span><input type="checkbox" id="e"></label>
+      <label class="chk full"><span>Flexibility + Breath</span><input type="checkbox" id="x"></label>
+      <label class="f">Best Push-Ups<input type="number" id="pu" min="0"></label>
+      <label class="f">Best Rows<input type="number" id="ro" min="0"></label>
+      <label class="f">Weight (kg)<input type="number" id="w" min="0" step="0.1"></label>
+      <label class="f">Front Split (cm)<input type="number" id="fs" min="0"></label>
+      <label class="f full">Side Split (cm)<input type="number" id="ss" min="0"></label>
+      <button type="submit" class="primary save-btn">Claim XP</button>
+      <div class="err full" id="statusMsg"></div>
     </form>
   </section>
 
-  <section id="records">
-    <div class="glass" id="historyBox"></div>
+  <section id="records" class="tab">
+    <div class="sys-banner" id="hist"></div>
   </section>
 
-  <section id="protocol">
-    <div class="glass">
-      <div class="sec-head" style="margin-top:0"><h2>Rest Day Verdict</h2><span>Recovery</span></div>
-      <p><strong>Should you take a rest day?</strong> Yes — keep <strong>Sunday</strong> as active recovery (30m walk + 20m gentle mobility/breathwork). Even elite athletes need CNS and tendon repair to grow aesthetic muscle and avoid plateaus.</p>
-      <div class="sec-head"><h2>3-Hour Daily Blueprint</h2><span>180 Min</span></div>
-      <p><strong>0:00–0:20</strong> Joint CARs, thoracic/hip prep &amp; nasal box breathing · <strong>0:20–1:20</strong> Primary bodyweight strength · <strong>1:20–2:20</strong> Zone 2 + threshold/HIIT engine · <strong>2:20–2:40</strong> Deep core, obliques &amp; grip · <strong>2:40–3:00</strong> PNF flexibility &amp; down-regulation.</p>
-      <div class="sec-head"><h2>90-Day Progression</h2><span>Ranks</span></div>
-      <p><strong>Weeks 1–4:</strong> Strict regressions, hollow bracing, side-plank hip dips. <strong>Weeks 5–8:</strong> Archer/Pike/HSPU volume, tucked dragon flags, 1:1 intervals. <strong>Weeks 9–12:</strong> Slow eccentrics, full levers, peak splits.</p>
+  <section id="rules" class="tab">
+    <div class="sys-banner">
+      <div class="sec" style="margin-top:0">Rest &amp; Progression</div>
+      <p><b>Rest day:</b> Sunday is active recovery (30m walk + 20m mobility). Tendons and obliques grow during recovery.</p>
+      <p><b>3-Hour split:</b> 20m warm-up &amp; CNS → 60m strength → 60m stamina/intervals → 20m deep core &amp; obliques → 20m PNF splits &amp; breathing.</p>
+      <p><b>Tap any Rest button</b> to start a countdown; tap again to restart.</p>
     </div>
   </section>
 </main>
 
-<div class="toast" id="toast"></div>
-
 <script>
-// Rig format: [headX, headY, shoulderX, shoulderY, hipX, hipY, kneeX, kneeY, footX, footY, handX, handY]
-const EXERCISES = {
-  "Archer Push-Up": {
-    block:"Strength", muscles:"Chest, triceps, serratus, obliques",
-    rx:"4 × 6–10/side · rest 90s", rest:90,
-    rigA:[26,56, 48,66, 98,74, 146,84, 192,98, 56,104],
-    rigB:[22,74, 42,84, 96,86, 146,90, 192,98, 50,104],
-    cues:["Hands wide; shift torso laterally toward one palm","Keep ribs locked down so hips never sag","Control 3s descent, press back to center"],
-    avoid:"flared lower ribs", reg:"incline archer push-up"
-  },
-  "Pike / HSPU Prog": {
-    block:"Strength", muscles:"Anterior & medial delts, triceps, upper traps",
-    rx:"4 × 6–12 · rest 90s", rest:90,
-    rigA:[78,46, 94,68, 128,34, 158,64, 184,98, 92,104],
-    rigB:[66,80, 88,84, 126,46, 158,72, 184,98, 86,104],
-    cues:["Drive hips high into an inverted V","Lower crown/forehead slightly ahead of hands","Lock elbows cleanly at the top"],
-    avoid:"arching lumbar spine", reg:"elevated pike hold"
-  },
-  "Planche Lean": {
-    block:"Strength", muscles:"Deltoids, chest, core, wrist extensors",
-    rx:"5 × 15–25s · rest 60s", rest:60,
-    rigA:[36,56, 62,64, 114,70, 158,82, 196,98, 72,104],
-    rigB:[22,58, 46,66, 108,72, 154,84, 194,98, 72,104],
-    cues:["Protract shoulder blades and lock elbows","Shift shoulders past wrists while bracing glutes","Breathe shallowly without losing hollow tension"],
-    avoid:"bent elbows", reg:"knee-supported lean"
-  },
-  "Table / Door Row": {
-    block:"Pull", muscles:"Lats, rhomboids, rear delts, biceps, grip",
-    rx:"4 × 8–15 · rest 90s", rest:90,
-    rigA:[48,48, 72,62, 126,76, 166,88, 198,98, 88,36],
-    rigB:[58,46, 82,58, 132,72, 168,86, 198,98, 88,54],
-    cues:["Verify anchor stability before loading","Pull elbows down and back; pause 2s at top","Keep plank alignment from ears to heels"],
-    avoid:"shrugging neck", reg:"higher-angle row"
-  },
-  "Side Plank Hip Dips": {
-    block:"Obliques", muscles:"External/internal obliques, QL, glute medius",
-    rx:"4 × 16–24/side · rest 45s", rest:45,
-    rigA:[44,36, 68,52, 116,66, 156,82, 194,98, 68,98],
-    rigB:[44,52, 68,66, 116,86, 156,92, 194,98, 68,98],
-    cues:["Stack shoulders, hips, and ankles in one plane","Drop hip gently until it kisses near the floor","Drive upward purely through lateral obliques"],
-    avoid:"twisting chest forward", reg:"bottom knee on floor"
-  },
-  "Windshield / Hollow Hold": {
-    block:"Obliques & Core", muscles:"TVA, rectus abdominis, obliques",
-    rx:"4 × 25–45s · rest 45s", rest:45,
-    rigA:[34,82, 58,86, 112,92, 154,84, 192,74, 30,66],
-    rigB:[46,72, 68,82, 112,92, 150,62, 178,34, 42,54],
-    cues:["Press lower back flat into the mat","Lift shoulder blades and legs to match tension","Keep jaw relaxed with slow nasal exhales"],
-    avoid:"lower-back arch", reg:"tucked hollow hold"
-  },
-  "Dragon Flag Prog": {
-    block:"Extreme Core", muscles:"Abs, obliques, hip flexors, lats",
-    rx:"4 × 4–8 · rest 120s", rest:120,
-    rigA:[52,86, 76,84, 128,64, 162,42, 192,22, 56,96],
-    rigB:[52,86, 76,84, 134,84, 168,84, 198,84, 56,96],
-    cues:["Anchor behind head on a rigid surface","Keep shoulders pinned and body straight as steel","Lower for 3–5 seconds without hip piking"],
-    avoid:"bending at hips", reg:"tuck dragon negatives"
-  },
-  "Pistol Squat Prog": {
-    block:"Legs", muscles:"Quads, glutes, adductors, stabilizers",
-    rx:"4 × 5–10/side · rest 90s", rest:90,
-    rigA:[108,22, 108,46, 108,72, 108,86, 108,104, 76,48],
-    rigB:[92,48, 96,68, 104,90, 82,78, 108,104, 62,64],
-    cues:["Extend non-working leg forward off the floor","Sit back and down while tracking knee over toes","Drive through mid-foot to full lockout"],
-    avoid:"knee valgus collapse", reg:"box-assisted pistol"
-  },
-  "Nordic Curl Prog": {
-    block:"Legs", muscles:"Hamstrings, calves, glutes",
-    rx:"4 × 4–8 · rest 120s", rest:120,
-    rigA:[122,20, 124,46, 126,72, 132,90, 178,98, 118,56],
-    rigB:[66,76, 86,82, 112,88, 132,90, 178,98, 54,96],
-    cues:["Lock ankles securely under a heavy pad","Maintain a straight line from knee to crown","Catch softly at the bottom and push back"],
-    avoid:"hinging at hips", reg:"band-assisted eccentric"
-  },
-  "Burpee + Sprawl": {
-    block:"Conditioning", muscles:"Full-body VO2 max, core, shoulders",
-    rx:"Intervals · 40s on / 20s off", rest:20,
-    rigA:[110,20, 110,44, 110,70, 104,88, 116,104, 106,12],
-    rigB:[32,68, 58,76, 114,82, 152,92, 188,100, 62,102],
-    cues:["Snap into a tight plank with zero hip sag","Keep breathing rhythmic on every transition","Land quietly on balls of feet"],
-    avoid:"sloppy plank", reg:"step-back burpee"
-  },
-  "Shadow Boxing": {
-    block:"Stamina", muscles:"Shoulders, obliques, footwork, heart",
-    rx:"3m rounds · 60s rest", rest:60,
-    rigA:[106,22, 104,46, 108,72, 92,88, 126,104, 90,42],
-    rigB:[104,22, 102,46, 108,72, 118,88, 86,104, 58,34],
-    cues:["Rotate hips and obliques to snap combinations","Keep chin tucked and guard glued to cheekbones","Stay light on toes throughout each round"],
-    avoid:"arm-only punching", reg:"2m rounds"
-  },
-  "Low Lunge PNF": {
-    block:"Flexibility", muscles:"Hip flexors, rectus femoris, psoas",
-    rx:"2 × 60s/side · 5s contract / 15s sink", rest:0,
-    rigA:[102,26, 100,50, 102,72, 82,86, 74,104, 94,58],
-    rigB:[96,34, 94,56, 104,80, 136,96, 178,102, 86,74],
-    cues:["Tuck pelvis slightly before sinking forward","Contract back quad 5s, exhale, sink deeper","Keep torso tall without lumbar hyperextension"],
-    avoid:"bouncing", reg:"hands on blocks"
-  },
-  "Front Split PNF": {
-    block:"Flexibility", muscles:"Hamstrings, hip flexors, groin",
-    rx:"2 × 60s/side · PNF hold", rest:0,
-    rigA:[104,24, 104,48, 104,72, 84,88, 66,102, 92,64],
-    rigB:[104,54, 104,72, 104,88, 72,96, 36,102, 96,98],
-    cues:["Square hips toward front of mat","Slide smoothly to mild-moderate tension","Use 4-4-4-4 nasal breathing to release guard"],
-    avoid:"forcing depth", reg:"cushion under front hip"
-  }
+window.addEventListener("error", ev => {
+  const el = document.getElementById("statusMsg");
+  if (el) el.textContent = "Script error: " + ev.message;
+});
+
+// Pose: [hx,hy, sx,sy, hipX,hipY, kx,ky, fx,fy, handX,handY]
+const EX = {
+  "Archer Push-Up": {m:"Chest, triceps, obliques", rx:"4×6–10/side · rest 90s", r:90,
+    a:[28,54,50,64,102,72,150,82,196,98,58,100], b:[22,74,44,84,98,86,148,90,196,98,52,100],
+    c:["Wide hands; shift lateral weight to one arm","Brace ribs so hips stay level","3s lower, press back"]},
+  "Pike / HSPU Prog": {m:"Delts, triceps, upper traps", rx:"4×6–12 · rest 90s", r:90,
+    a:[82,42,98,64,132,30,162,62,188,98,96,100], b:[68,78,90,84,128,44,160,72,188,98,88,100],
+    c:["Hips high in inverted V","Lower head slightly forward of hands","Lock out cleanly"]},
+  "Planche Lean": {m:"Anterior delts, serratus, core", rx:"5×15–25s · rest 60s", r:60,
+    a:[38,54,64,62,116,68,160,82,198,98,74,100], b:[24,56,48,64,110,70,156,84,196,98,74,100],
+    c:["Protract scapulae, lock elbows","Lean shoulders past wrists","Glutes & abs braced"]},
+  "Table / Door Row": {m:"Lats, rhomboids, biceps, grip", rx:"4×8–15 · rest 90s", r:90,
+    a:[48,46,74,60,128,74,168,88,198,98,92,34], b:[60,44,84,56,134,70,170,86,198,98,92,52],
+    c:["Verify anchor first","Pull elbows to ribs, 2s pause","Rigid plank line"]},
+  "Side Plank Hip Dips": {m:"Obliques, QL, glute medius", rx:"4×16–24/side · rest 45s", r:45,
+    a:[48,32,72,48,118,62,158,80,196,98,72,98], b:[48,50,72,66,118,86,158,92,196,98,72,98],
+    c:["Stack shoulders, hips, ankles","Lower hip lightly, drive up via obliques","No torso twist"]},
+  "Hollow / Windshield Hold": {m:"TVA, rectus abs, obliques", rx:"4×25–45s · rest 45s", r:45,
+    a:[36,80,60,86,114,92,156,82,194,72,32,64], b:[48,70,70,82,114,92,152,58,180,30,44,52],
+    c:["Glue lower back to floor","Match shoulder & leg elevation","Slow nasal breaths"]},
+  "Dragon Flag Prog": {m:"Abs, obliques, hip flexors", rx:"4×4–8 · rest 120s", r:120,
+    a:[54,84,78,82,130,62,164,40,194,20,58,96], b:[54,84,78,82,136,82,170,82,198,82,58,96],
+    c:["Anchor behind head on rigid bar","Straight lever from shoulders to toes","3–5s controlled lower"]},
+  "Pistol Squat Prog": {m:"Quads, glutes, stabilizers", rx:"4×5–10/side · rest 90s", r:90,
+    a:[112,20,112,44,112,70,112,86,112,102,80,46], b:[96,46,100,68,108,88,84,76,112,102,64,62],
+    c:["Reach non-working leg forward","Track knee over toes","Drive mid-foot to lockout"]},
+  "Nordic Curl Prog": {m:"Hamstrings, calves, glutes", rx:"4×4–8 · rest 120s", r:120,
+    a:[124,18,126,44,128,70,134,90,180,98,120,54], b:[68,74,88,82,114,88,134,90,180,98,56,96],
+    c:["Anchor ankles securely","Keep hips extended","Catch & push back"]},
+  "Burpee + Sprawl": {m:"VO2 max, full-body power", rx:"40s on / 20s off", r:20,
+    a:[112,18,112,42,112,68,106,88,118,102,108,10], b:[34,66,60,76,116,82,154,92,190,98,64,100],
+    c:["Tight plank, zero hip sag","Rhythmic breathing","Soft landing"]},
+  "Shadow Boxing": {m:"Stamina, obliques, footwork", rx:"3m rounds · 60s rest", r:60,
+    a:[108,20,106,44,110,70,94,88,128,102,92,40], b:[106,20,104,44,110,70,120,88,88,102,58,32],
+    c:["Rotate hips & obliques on punches","Chin tucked, guard high","Light footwork"]},
+  "Low Lunge PNF": {m:"Hip flexors, psoas", rx:"2×60s/side · PNF hold", r:0,
+    a:[104,24,102,48,104,70,84,86,76,102,96,56], b:[98,32,96,54,106,80,138,96,180,100,88,72],
+    c:["Tuck pelvis first","5s contract, exhale, sink","Tall torso"]},
+  "Front Split PNF": {m:"Hamstrings, groin, hips", rx:"2×60s/side · PNF hold", r:0,
+    a:[106,22,106,46,106,70,86,88,68,100,94,62], b:[106,52,106,70,106,86,74,96,38,100,98,96],
+    c:["Square hips forward","No bouncing","4-4-4-4 nasal breathing"]}
 };
 
 const DAYS = [
-  ["Sun · Recovery", "Active restoration", [], [], "30m walk + 20m mobility & box breathing"],
-  ["Mon · Push + Obliques", "Chest, delts, lateral core", ["Archer Push-Up","Pike / HSPU Prog","Planche Lean","Side Plank Hip Dips","Windshield / Hollow Hold"], ["Shadow Boxing","Burpee + Sprawl"], "40m Zone 2/boxing + 20m intervals"],
-  ["Tue · Pull + Anti-Rotation", "Lats, traps, obliques", ["Table / Door Row","Side Plank Hip Dips","Dragon Flag Prog","Windshield / Hollow Hold"], ["Burpee + Sprawl"], "30m intervals + 30m brisk walk"],
-  ["Wed · Legs + Posterior", "Quads, hamstrings, core", ["Pistol Squat Prog","Nordic Curl Prog","Dragon Flag Prog","Side Plank Hip Dips"], ["Burpee + Sprawl"], "45m aerobic base + 15m drills"],
-  ["Thu · Upper Tempo", "3s eccentrics & bracing", ["Pike / HSPU Prog","Archer Push-Up","Table / Door Row","Windshield / Hollow Hold"], ["Shadow Boxing"], "Sprint rounds + boxing stamina"],
-  ["Fri · Power + Obliques", "Explosive durability", ["Planche Lean","Side Plank Hip Dips","Pistol Squat Prog","Dragon Flag Prog"], ["Burpee + Sprawl","Shadow Boxing"], "High-density hybrid circuit"],
-  ["Sat · Engine + Splits", "Stamina & deep ROM", ["Table / Door Row","Nordic Curl Prog","Windshield / Hollow Hold"], ["Shadow Boxing"], "60m steady aerobic engine"]
+  ["Sun · Active Recovery", [], [], "30m walk + 20m mobility"],
+  ["Mon · Push + Obliques", ["Archer Push-Up","Pike / HSPU Prog","Planche Lean","Side Plank Hip Dips","Hollow / Windshield Hold"], ["Shadow Boxing","Burpee + Sprawl"], "40m boxing/Z2 + 20m intervals"],
+  ["Tue · Pull + Core", ["Table / Door Row","Side Plank Hip Dips","Dragon Flag Prog","Hollow / Windshield Hold"], ["Burpee + Sprawl"], "30m intervals + 30m walk"],
+  ["Wed · Legs + Posterior", ["Pistol Squat Prog","Nordic Curl Prog","Dragon Flag Prog","Side Plank Hip Dips"], ["Burpee + Sprawl"], "45m steady cardio + 15m drills"],
+  ["Thu · Upper Tempo", ["Pike / HSPU Prog","Archer Push-Up","Table / Door Row","Hollow / Windshield Hold"], ["Shadow Boxing"], "Sprint rounds + boxing"],
+  ["Fri · Power + Obliques", ["Planche Lean","Side Plank Hip Dips","Pistol Squat Prog","Dragon Flag Prog"], ["Burpee + Sprawl","Shadow Boxing"], "Hybrid conditioning circuit"],
+  ["Sat · Engine + Splits", ["Table / Door Row","Nordic Curl Prog","Hollow / Windshield Hold"], ["Shadow Boxing"], "60m aerobic base"]
 ];
-
-const FLEX = ["Low Lunge PNF", "Front Split PNF"];
+const FLEX = ["Low Lunge PNF","Front Split PNF"];
 const FIELDS = ["s","e","x","pu","ro","w","fs","ss"];
-const STORAGE_KEY = "shadow_monarch_luxury_v1";
+const KEY = "shadow_monarch_sys_v2";
 const $ = id => document.getElementById(id);
 
-let records = {};
-let activeDay = new Date().getDay();
-let rigs = []; // {svg, ex, paused, slow, phase}
-let doneMap = {};
+let state = {records:{}, done:{}};
+let dayIdx = new Date().getDay();
+let rigs = [];
 
-const todayISO = () => {
+const isoToday = () => {
   const d = new Date();
-  return new Date(d - d.getTimezoneOff
+  return new Date(d - d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+};
+$("date").value = isoToday();
+
+function lerp(a,b,t){ return a.map((v,i)=>v+(b[i]-v)*t); }
+function svgPose(p, ghost){
+  const [hx,hy,sx,sy,hipX,hipY,kx,ky,fx,fy,handX,handY] = p;
+  const col = ghost ? "rgba(192,132,252,.22)" : "#f5f0ff";
+  const sw = ghost ? 2 : 3;
+  return `<line x1="14" y1="104" x2="226" y2="104" stroke="rgba(168,85,247,.3)" stroke-width="1.5"/>`+
+    `<line x1="${sx}" y1="${sy}" x2="${hipX}" y2="${hipY}" stroke="${ghost?col:'#e879f9'}" stroke-width="${sw+1.2}"/>`+
+    `<line x1="${hipX}" y1="${hipY}" x2="${kx}" y2="${ky}" stroke="${col}" stroke-width="${sw}"/>`+
+    `<line x1="${kx}" y1="${ky}" x2="${fx}" y2="${fy}" stroke="${col}" stroke-width="${sw}"/>`+
+    `<line x1="${sx}" y1="${sy}" x2="${handX}" y2="${handY}" stroke="${col}" stroke-width="${sw}"/>`+
+    (ghost ? "" : `<circle cx="${hx}" cy="${hy}" r="8.5" fill="#16092b" stroke="#f0abfc" stroke-width="2.4"/><circle cx="${hipX}" cy="${hipY}" r="3" fill="#c084fc" stroke="none"/>`);
+}
+
+function cardHTML(name, tag){
+  const e = EX[name];
+  const k = `${dayIdx}:${name}`;
+  const checked = state.done[k] ? "checked" : "";
+  const timerBtn = e.r ? `<button type="button" class="rest-btn" data-r="${e.r}">Rest ${e.r}s</button>` : "";
+  return `<div class="sys-banner ex" data-ex="${name}">
+    <div class="quest-head">
+      <div><div class="muscles">${tag}</div><h3 class="quest-title">${name}</h3><div class="muscles">${e.m}</div></div>
+      <label class="done-lbl"><input type="checkbox" class="ex-chk" ${checked}>Done</label>
+    </div>
+    <svg class="rig" viewBox="0 0 240 110"></svg>
+    <div class="phase">Eccentric</div>
+    <div class="rx">${e.rx}</div>
+    <div class="btns">
+      <button type="button" class="pause-btn">Pause</button>
+      <button type="button" class="slow-btn">0.5× Slow</button>
+      ${timerBtn}
+    </div>
+    <details><summary>Execution Cues</summary><ol>${e.c.map(x=>`<li>${x}</li>`).join("")}</ol></details>
+    <div class="btns">
+      <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(name+' form tutorial')}">▶ Tutorial</a>
+      <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(name+' shorts')}">▶ Shorts</a>
+    </div>
+  </div>`;
+}
+
+function renderDay(i){
+  dayIdx = i; rigs = [];
+  [...$("dayNav").children].forEach(b=>b.classList.toggle("on", +b.dataset.d===i));
+  const [title, main, cond, plan] = DAYS[i];
+  let html = `<div class="sys-banner"><div class="quest-title" style="text-align:center">${title}</div><p class="sub">${plan}</p></div>`;
+  if (main.length){
+    html += `<div class="sec">Strength, Obliques &amp; Core</div>` + main.map(n=>cardHTML(n,"MAIN QUEST")).join("");
+    html += `<div class="sec">Endurance &amp; Stamina</div>` + cond.map(n=>cardHTML(n,"CARDIO QUEST")).join("");
+    html += `<div class="sec">PNF Flexibility</div>` + FLEX.map(n=>cardHTML(n,"MOBILITY QUEST")).join("");
+  }
+  $("feed").innerHTML = html;
+
+  $("feed").querySelectorAll(".ex").forEach(el=>{
+    const name = el.dataset.ex, e = EX[name];
+    const rig = {svg:el.querySelector(".rig"), phase:el.querySelector(".phase"), a:e.a, b:e.b, t:0, dir:1, paused:false, slow:false};
+    rigs.push(rig);
+
+    el.querySelector(".ex-chk").onchange = ev => {
+      state.done[`${dayIdx}:${name}`] = ev.target.checked;
+      save(); renderHUD();
+    };
+    el.querySelector(".pause-btn").onclick = ev => {
+      rig.paused = !rig.paused; ev.target.textContent = rig.paused ? "Resume" : "Pause";
+    };
+    el.querySelector(".slow-btn").onclick = ev => {
+      rig.slow = !rig.slow; ev.target.classList.toggle("on", rig.slow);
+    };
+    const rb = el.querySelector(".rest-btn");
+    if (rb){
+      let iv;
+      rb.onclick = () => {
+        clearInterval(iv);
+        const secs = +rb.dataset.r, end = Date.now() + secs*1000;
+        const tickR = () => {
+          const left = Math.ceil((end - Date.now())/1000);
+          if (left <= 0){ clearInterval(iv); rb.textContent = "Go! (Restart)"; }
+          else rb.textContent = `Rest: ${left}s`;
+        };
+        tickR(); iv = setInterval(tickR, 250);
+      };
+    }
+  });
+}
+
+["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach((lbl,k)=>{
+  const b = document.createElement("button");
+  b.type="button"; b.textContent=lbl; b.dataset.d=(k+1)%7;
+  b.onclick=()=>renderDay((k+1)%7);
+  $("dayNav").appendChild(b);
+});
+
+let last = performance.now();
+function loop(now){
+  const dt = Math.min(.05, (now-last)/1000); last = now;
+  for (const r of rigs){
+    if (!r.paused){
+      r.t += dt * (r.slow ? .45 : 1) * r.dir;
+      if (r.t>=1){r.t=1;r.dir=-1;} if (r.t<=0){r.t=0;r.dir=1;}
+    }
+    const e1 = .5 - .5*Math.cos(Math.PI*r.t);
+    const e2 = .5 - .5*Math.cos(Math.PI*Math.max(0,Math.min(1,r.t-.16*r.dir)));
+    r.svg.innerHTML = svgPose(lerp(r.a,r.b,e2),true) + svgPose(lerp(r.a,r.b,e1),false);
+    r.phase.textContent = r.dir>0 ? "Eccentric / Load" : "Concentric / Return";
+  }
+  requestAnimationFrame(loop);
+}
+
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll("section.tab").forEach(s=>s.classList.toggle("on",s.id===b.dataset.tab));
+});
+
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(state));}catch{} }
+function load(){ try{const s=JSON.parse(localStorage.getItem(KEY)||"{}"); state={records:s.records||{},done:s.done||{}};}catch{} }
+function fillForm(){
+  const r = state.records[$("date").value] || {};
+  FIELDS.forEach(k=>{const el=$(k); if(el.type==="checkbox")el.checked=!!r[k]; else el.value=r[k]??"";});
+}
+function renderHUD(){
+  const keys = Object.keys(state.records).sort().reverse();
+  const xp = keys.reduce((n,k)=>n+["s","e","x"].filter(f=>state.records[k][f]).length*60,0) + Object.values(state.done).filter(Boolean).length*10;
+  const lv = Math.floor(xp/600)+1;
+  const ranks = ["E-Rank","D-Rank","C-Rank","B-Rank","A-Rank","S-Rank","Shadow Monarch"];
+  $("rankText").textContent = `${ranks[Math.min(ranks.length-1,Math.floor((lv-1)/2))]} · Lv.${lv}`;
+  $("xpText").textContent = `${xp%600} / 600 XP`;
+  $("xpBar").style.width = ((xp%600)/6)+"%";
+  $("hist").innerHTML = keys.length ? keys.map(k=>{
+    const r=state.records[k], d=v=>(v===""||v==null?"-":v);
+    return `<p><b>${k}</b> · ${["s","e","x"].filter(f=>r[f]).length}/3 · PU ${d(r.pu)} · Rows ${d(r.ro)} · ${d(r.w)}kg · Splits ${d(r.fs)}/${d(r.ss)}cm</p>`;
+  }).join("") : "<p class='sub'>No logs yet.</p>";
+}
+
+$("logForm").onsubmit = ev => {
+  ev.preventDefault();
+  const k=$("date").value, rec={};
+  FIELDS.forEach(id=>{const el=$(id); rec[id]=el.type==="checkbox"?el.checked:el.value;});
+  state.records[k]=rec; save(); renderHUD();
+  $("statusMsg").style.color="#86efac"; $("statusMsg").textContent="Saved "+k;
+};
+$("date").onchange = () => { fillForm(); const d=new Date($("date").value+"T12:00").getDay(); if(!Number.isNaN(d))renderDay(d); };
+$("waCopy").onclick = async () => {
+  const k=$("date").value, r=state.records[k]||{};
+  const txt=`[SYSTEM] ${DAYS[dayIdx][0]} (${k}) | PU:${r.pu||"-"} Rows:${r.ro||"-"} | ${location.href}`;
+  try{await navigator.clipboard.writeText(txt); $("statusMsg").style.color="#d8b4fe"; $("statusMsg").textContent="Copied WhatsApp text";}
+  catch{$("statusMsg").textContent=txt;}
+};
+$("exportBtn").onclick = () => {
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));
+  a.download="shadow-monarch.json"; a.click();
+};
+$("printBtn").onclick = () => window.print();
+
+load(); renderDay(dayIdx); fillForm(); renderHUD(); requestAnimationFrame(loop);
+</script>
+</body>
+</html>
