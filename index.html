@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SHADOW MONARCH — Luxury Athletic OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#040308;
+  --surface:rgba(15, 9, 28, .72);
+  --surface-2:rgba(24, 13, 45, .88);
+  --line:rgba(168, 85, 247, .22);
+  --line-bright:rgba(216, 180, 254, .55);
+  --text:#f6f1ff;
+  --muted:#a696c4;
+  --v1:#7c3aed;
+  --v2:#c084fc;
+  --v3:#f0abfc;
+  --ok:#34d399;
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:400 15px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:hidden}
+
+/* Ambient Luxury Canvas */
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.85}
+.vignette{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 50% -10%, rgba(124,58,237,.30), transparent 65%),
+    radial-gradient(circle at 50% 50%, transparent 45%, rgba(2,1,5,.86) 100%);
+}
+
+.app{position:relative;z-index:2;max-width:680px;margin:0 auto;padding:22px 16px 72px}
+
+/* Header */
+.hero{text-align:center;padding:12px 6px 20px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--v2);
+  padding:6px 14px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(124,58,237,.10);backdrop-filter:blur(12px)
+}
+h1{
+  font-family:Cinzel,serif;font-weight:900;font-size:clamp(30px,6vw,46px);
+  letter-spacing:.14em;margin:12px 0 6px;
+  background:linear-gradient(180deg,#ffffff 0%,#e9d5ff 48%,#9333ea 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 24px rgba(168,85,247,.42));
+}
+.sub{color:var(--muted);font-size:13.5px;max-width:460px;margin:0 auto}
+
+/* Glass Cards */
+.glass{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
+  padding:18px;margin:14px 0;
+  transition:border-color .25s, transform .25s;
+}
+.glass:hover{border-color:rgba(192,132,252,.38)}
+
+/* HUD */
+.hud-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.rank-title{font-family:Cinzel,serif;font-size:18px;font-weight:800;letter-spacing:.06em;margin:0}
+.xp-meta{font-size:12.5px;color:var(--muted)}
+.meter{height:8px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;margin:12px 0 14px;position:relative}
+.meter>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#5b21b6,#a855f7,#f0abfc);box-shadow:0 0 18px rgba(192,132,252,.75);transition:width .7s cubic-bezier(.22,1,.36,1)}
+
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+button{
+  font:600 12.5px "Plus Jakarta Sans",sans-serif;
+  color:var(--text);background:rgba(255,255,255,.04);
+  border:1px solid var(--line);border-radius:12px;padding:10px 12px;
+  cursor:pointer;transition:all .2s ease;letter-spacing:.02em
+}
+button:hover{background:rgba(168,85,247,.16);border-color:var(--line-bright);transform:translateY(-1px)}
+button.on,.btn-primary{
+  background:linear-gradient(135deg,rgba(147,51,234,.92),rgba(76,29,149,.95));
+  border-color:rgba(240,171,252,.55);
+  box-shadow:0 8px 24px rgba(124,58,237,.35);
+}
+
+/* Tabs & Day Strip */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0 16px}
+.days button{padding:10px 4px;font-size:12px;border-radius:12px}
+
+/* Section Headers */
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:24px 2px 10px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.sec-head h2{font-family:Cinzel,serif;font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin:0;color:var(--v2)}
+.sec-head span{font-size:12px;color:var(--muted)}
+
+/* Exercise Card */
+.ex-card{position:relative;overflow:hidden}
+.ex-card::before{
+  content:"";position:absolute;inset:0 auto auto 0;width:100%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--v2),var(--v3),transparent);opacity:.65
+}
+.ex-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;
+  color:var(--v3);background:rgba(168,85,247,.14);border:1px solid rgba(216,180,254,.28);
+  padding:3px 10px;border-radius:999px
+}
+.ex-name{font-family:Cinzel,serif;font-size:18px;font-weight:800;margin:6px 0 2px}
+.muscles{font-size:12.5px;color:var(--muted)}
+.check-done{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;user-select:none}
+.check-done input{width:18px;height:18px;accent-color:var(--v2);cursor:pointer}
+
+.stage-wrap{
+  margin:12px 0;border-radius:16px;padding:10px;
+  background:radial-gradient(circle at 50% 35%, rgba(168,85,247,.18), rgba(6,4,12,.92) 72%);
+  border:1px solid rgba(168,85,247,.20);position:relative
+}
+.stage-hud{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted);margin-bottom:4px}
+.phase-badge{color:var(--v3);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.stage{width:100%;height:132px;display:block}
+.stage-controls{display:flex;gap:8px;margin-top:8px}
+.stage-controls button{flex:1;padding:7px 10px;font-size:12px}
+
+.meta-line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.rx{font-weight:700;color:#fff;font-size:13.5px}
+.timer-btn{padding:8px 14px;font-size:12px}
+
+details{margin-top:8px;border-top:1px solid rgba(255,255,255,.07);padding-top:8px}
+summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--v2)}
+ol{margin:8px 0 6px 18px;padding:0;color:var(--text);font-size:13px}
+.cues{font-size:12px;color:var(--muted)}
+
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.links a{
+  text-align:center;text-decoration:none;font-size:12.5px;font-weight:600;
+  color:#f3e8ff;padding:9px 12px;border-radius:11px;
+  border:1px solid rgba(192,132,252,.32);background:rgba(124,58,237,.14);
+  transition:.2s
+}
+.links a:hover{background:rgba(168,85,247,.28);border-color:var(--v3)}
+
+/* Form */
+.grid-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}
+.field.full{grid-column:1/-1}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);color:var(--text);font-size:13px}
+input[type=date],input[type=number]{
+  width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line);
+  background:rgba(5,3,10,.85);color:#fff;font:500 14px "Plus Jakarta Sans",sans-serif
+}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--v2)}
+.submit{grid-column:1/-1;padding:14px;font-family:Cinzel,serif;font-weight:800;font-size:15px;letter-spacing:.1em;border-radius:14px}
+
+section{display:none}section.on{display:block;animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.toast{
+  position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(24px);
+  z-index:20;opacity:0;pointer-events:none;
+  background:rgba(24,12,48,.94);border:1px solid var(--line-bright);
+  color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;
+  box-shadow:0 12px 32px rgba(0,0,0,.6);transition:.28s ease
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:540px){
+  .actions{grid-template-columns:1fr}
+  .grid-form{grid-template-columns:1fr}
+}
+@media print{
+  #fx,.vignette,.tabs,.days,.actions,.stage-controls,.links,.timer-btn,.toast{display:none!important}
+  body{background:#fff;color:#000}
+  .glass{background:#fff;color:#000;border:1px solid #ccc;box-shadow:none;break-inside:avoid}
+  section{display:block!important}
+}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="vignette"></div>
+
+<main class="app">
+  <header class="hero">
+    <div class="eyebrow">✦ 3-Hour Bodyweight Athletic OS</div>
+    <h1>SHADOW MONARCH</h1>
+    <p class="sub">Full-body hypertrophy, obliques &amp; anti-rotation, stamina intervals, and PNF mobility — engineered for a 90-day aesthetic transformation.</p>
+  </header>
+
+  <section class="glass" style="display:block">
+    <div class="hud-top">
+      <div>
+        <h3 class="rank-title" id="rankTitle">E-Rank · Level 1</h3>
+        <div class="xp-meta" id="xpMeta">0 / 600 XP to next rank</div>
+      </div>
+      <div class="pill" id="streakPill">0-Day Streak</div>
+    </div>
+    <div class="meter"><i id="xpFill"></i></div>
+    <div class="actions">
+      <button type="button" id="waBtn">Share WhatsApp</button>
+      <button type="button" id="exportBtn">Export JSON</button>
+      <button type="button" id="pdfBtn">Print / Save PDF</button>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <button data-tab="train" class="on">Training</button>
+    <button data-tab="records">Records</button>
+    <button data-tab="protocol">Rules</button>
+  </nav>
+
+  <section id="train" class="on">
+    <div class="days" id="dayStrip"></div>
+    <div id="workoutFeed"></div>
+
+    <form class="glass grid-form" id="logForm">
+      <div class="sec-head full" style="margin:0 0 4px"><h2>Claim Daily Quest XP</h2><span>Local Vault</span></div>
+      <label class="field full">Date<input type="date" id="date" required></label>
+      <label class="toggle-row"><span>Strength + Obliques</span><input type="checkbox" id="s"></label>
+      <label class="toggle-row"><span>Endurance + Stamina</span><input type="checkbox" id="e"></label>
+      <label class="toggle-row full"><span>Flexibility + Breathwork</span><input type="checkbox" id="x"></label>
+      <label class="field">Best Push-Ups<input type="number" id="pu" min="0" placeholder="0"></label>
+      <label class="field">Best Rows<input type="number" id="ro" min="0" placeholder="0"></label>
+      <label class="field">Bodyweight (kg)<input type="number" id="w" min="0" step="0.1" placeholder="70.0"></label>
+      <label class="field">Front Split Gap (cm)<input type="number" id="fs" min="0" placeholder="0"></label>
+      <label class="field full">Side Split Gap (cm)<input type="number" id="ss" min="0" placeholder="0"></label>
+      <button type="submit" class="btn-primary submit">Claim XP &amp; Save</button>
+    </form>
+  </section>
+
+  <section id="records">
+    <div class="glass" id="historyBox"></div>
+  </section>
+
+  <section id="protocol">
+    <div class="glass">
+      <div class="sec-head" style="margin-top:0"><h2>Rest Day Verdict</h2><span>Recovery</span></div>
+      <p><strong>Should you take a rest day?</strong> Yes — keep <strong>Sunday</strong> as active recovery (30m walk + 20m gentle mobility/breathwork). Even elite athletes need CNS and tendon repair to grow aesthetic muscle and avoid plateaus.</p>
+      <div class="sec-head"><h2>3-Hour Daily Blueprint</h2><span>180 Min</span></div>
+      <p><strong>0:00–0:20</strong> Joint CARs, thoracic/hip prep &amp; nasal box breathing · <strong>0:20–1:20</strong> Primary bodyweight strength · <strong>1:20–2:20</strong> Zone 2 + threshold/HIIT engine · <strong>2:20–2:40</strong> Deep core, obliques &amp; grip · <strong>2:40–3:00</strong> PNF flexibility &amp; down-regulation.</p>
+      <div class="sec-head"><h2>90-Day Progression</h2><span>Ranks</span></div>
+      <p><strong>Weeks 1–4:</strong> Strict regressions, hollow bracing, side-plank hip dips. <strong>Weeks 5–8:</strong> Archer/Pike/HSPU volume, tucked dragon flags, 1:1 intervals. <strong>Weeks 9–12:</strong> Slow eccentrics, full levers, peak splits.</p>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// Rig format: [headX, headY, shoulderX, shoulderY, hipX, hipY, kneeX, kneeY, footX, footY, handX, handY]
+const EXERCISES = {
+  "Archer Push-Up": {
+    block:"Strength", muscles:"Chest, triceps, serratus, obliques",
+    rx:"4 × 6–10/side · rest 90s", rest:90,
+    rigA:[26,56, 48,66, 98,74, 146,84, 192,98, 56,104],
+    rigB:[22,74, 42,84, 96,86, 146,90, 192,98, 50,104],
+    cues:["Hands wide; shift torso laterally toward one palm","Keep ribs locked down so hips never sag","Control 3s descent, press back to center"],
+    avoid:"flared lower ribs", reg:"incline archer push-up"
+  },
+  "Pike / HSPU Prog": {
+    block:"Strength", muscles:"Anterior & medial delts, triceps, upper traps",
+    rx:"4 × 6–12 · rest 90s", rest:90,
+    rigA:[78,46, 94,68, 128,34, 158,64, 184,98, 92,104],
+    rigB:[66,80, 88,84, 126,46, 158,72, 184,98, 86,104],
+    cues:["Drive hips high into an inverted V","Lower crown/forehead slightly ahead of hands","Lock elbows cleanly at the top"],
+    avoid:"arching lumbar spine", reg:"elevated pike hold"
+  },
+  "Planche Lean": {
+    block:"Strength", muscles:"Deltoids, chest, core, wrist extensors",
+    rx:"5 × 15–25s · rest 60s", rest:60,
+    rigA:[36,56, 62,64, 114,70, 158,82, 196,98, 72,104],
+    rigB:[22,58, 46,66, 108,72, 154,84, 194,98, 72,104],
+    cues:["Protract shoulder blades and lock elbows","Shift shoulders past wrists while bracing glutes","Breathe shallowly without losing hollow tension"],
+    avoid:"bent elbows", reg:"knee-supported lean"
+  },
+  "Table / Door Row": {
+    block:"Pull", muscles:"Lats, rhomboids, rear delts, biceps, grip",
+    rx:"4 × 8–15 · rest 90s", rest:90,
+    rigA:[48,48, 72,62, 126,76, 166,88, 198,98, 88,36],
+    rigB:[58,46, 82,58, 132,72, 168,86, 198,98, 88,54],
+    cues:["Verify anchor stability before loading","Pull elbows down and back; pause 2s at top","Keep plank alignment from ears to heels"],
+    avoid:"shrugging neck", reg:"higher-angle row"
+  },
+  "Side Plank Hip Dips": {
+    block:"Obliques", muscles:"External/internal obliques, QL, glute medius",
+    rx:"4 × 16–24/side · rest 45s", rest:45,
+    rigA:[44,36, 68,52, 116,66, 156,82, 194,98, 68,98],
+    rigB:[44,52, 68,66, 116,86, 156,92, 194,98, 68,98],
+    cues:["Stack shoulders, hips, and ankles in one plane","Drop hip gently until it kisses near the floor","Drive upward purely through lateral obliques"],
+    avoid:"twisting chest forward", reg:"bottom knee on floor"
+  },
+  "Windshield / Hollow Hold": {
+    block:"Obliques & Core", muscles:"TVA, rectus abdominis, obliques",
+    rx:"4 × 25–45s · rest 45s", rest:45,
+    rigA:[34,82, 58,86, 112,92, 154,84, 192,74, 30,66],
+    rigB:[46,72, 68,82, 112,92, 150,62, 178,34, 42,54],
+    cues:["Press lower back flat into the mat","Lift shoulder blades and legs to match tension","Keep jaw relaxed with slow nasal exhales"],
+    avoid:"lower-back arch", reg:"tucked hollow hold"
+  },
+  "Dragon Flag Prog": {
+    block:"Extreme Core", muscles:"Abs, obliques, hip flexors, lats",
+    rx:"4 × 4–8 · rest 120s", rest:120,
+    rigA:[52,86, 76,84, 128,64, 162,42, 192,22, 56,96],
+    rigB:[52,86, 76,84, 134,84, 168,84, 198,84, 56,96],
+    cues:["Anchor behind head on a rigid surface","Keep shoulders pinned and body straight as steel","Lower for 3–5 seconds without hip piking"],
+    avoid:"bending at hips", reg:"tuck dragon negatives"
+  },
+  "Pistol Squat Prog": {
+    block:"Legs", muscles:"Quads, glutes, adductors, stabilizers",
+    rx:"4 × 5–10/side · rest 90s", rest:90,
+    rigA:[108,22, 108,46, 108,72, 108,86, 108,104, 76,48],
+    rigB:[92,48, 96,68, 104,90, 82,78, 108,104, 62,64],
+    cues:["Extend non-working leg forward off the floor","Sit back and down while tracking knee over toes","Drive through mid-foot to full lockout"],
+    avoid:"knee valgus collapse", reg:"box-assisted pistol"
+  },
+  "Nordic Curl Prog": {
+    block:"Legs", muscles:"Hamstrings, calves, glutes",
+    rx:"4 × 4–8 · rest 120s", rest:120,
+    rigA:[122,20, 124,46, 126,72, 132,90, 178,98, 118,56],
+    rigB:[66,76, 86,82, 112,88, 132,90, 178,98, 54,96],
+    cues:["Lock ankles securely under a heavy pad","Maintain a straight line from knee to crown","Catch softly at the bottom and push back"],
+    avoid:"hinging at hips", reg:"band-assisted eccentric"
+  },
+  "Burpee + Sprawl": {
+    block:"Conditioning", muscles:"Full-body VO2 max, core, shoulders",
+    rx:"Intervals · 40s on / 20s off", rest:20,
+    rigA:[110,20, 110,44, 110,70, 104,88, 116,104, 106,12],
+    rigB:[32,68, 58,76, 114,82, 152,92, 188,100, 62,102],
+    cues:["Snap into a tight plank with zero hip sag","Keep breathing rhythmic on every transition","Land quietly on balls of feet"],
+    avoid:"sloppy plank", reg:"step-back burpee"
+  },
+  "Shadow Boxing": {
+    block:"Stamina", muscles:"Shoulders, obliques, footwork, heart",
+    rx:"3m rounds · 60s rest", rest:60,
+    rigA:[106,22, 104,46, 108,72, 92,88, 126,104, 90,42],
+    rigB:[104,22, 102,46, 108,72, 118,88, 86,104, 58,34],
+    cues:["Rotate hips and obliques to snap combinations","Keep chin tucked and guard glued to cheekbones","Stay light on toes throughout each round"],
+    avoid:"arm-only punching", reg:"2m rounds"
+  },
+  "Low Lunge PNF": {
+    block:"Flexibility", muscles:"Hip flexors, rectus femoris, psoas",
+    rx:"2 × 60s/side · 5s contract / 15s sink", rest:0,
+    rigA:[102,26, 100,50, 102,72, 82,86, 74,104, 94,58],
+    rigB:[96,34, 94,56, 104,80, 136,96, 178,102, 86,74],
+    cues:["Tuck pelvis slightly before sinking forward","Contract back quad 5s, exhale, sink deeper","Keep torso tall without lumbar hyperextension"],
+    avoid:"bouncing", reg:"hands on blocks"
+  },
+  "Front Split PNF": {
+    block:"Flexibility", muscles:"Hamstrings, hip flexors, groin",
+    rx:"2 × 60s/side · PNF hold", rest:0,
+    rigA:[104,24, 104,48, 104,72, 84,88, 66,102, 92,64],
+    rigB:[104,54, 104,72, 104,88, 72,96, 36,102, 96,98],
+    cues:["Square hips toward front of mat","Slide smoothly to mild-moderate tension","Use 4-4-4-4 nasal breathing to release guard"],
+    avoid:"forcing depth", reg:"cushion under front hip"
+  }
+};
+
+const DAYS = [
+  ["Sun · Recovery", "Active restoration", [], [], "30m walk + 20m mobility & box breathing"],
+  ["Mon · Push + Obliques", "Chest, delts, lateral core", ["Archer Push-Up","Pike / HSPU Prog","Planche Lean","Side Plank Hip Dips","Windshield / Hollow Hold"], ["Shadow Boxing","Burpee + Sprawl"], "40m Zone 2/boxing + 20m intervals"],
+  ["Tue · Pull + Anti-Rotation", "Lats, traps, obliques", ["Table / Door Row","Side Plank Hip Dips","Dragon Flag Prog","Windshield / Hollow Hold"], ["Burpee + Sprawl"], "30m intervals + 30m brisk walk"],
+  ["Wed · Legs + Posterior", "Quads, hamstrings, core", ["Pistol Squat Prog","Nordic Curl Prog","Dragon Flag Prog","Side Plank Hip Dips"], ["Burpee + Sprawl"], "45m aerobic base + 15m drills"],
+  ["Thu · Upper Tempo", "3s eccentrics & bracing", ["Pike / HSPU Prog","Archer Push-Up","Table / Door Row","Windshield / Hollow Hold"], ["Shadow Boxing"], "Sprint rounds + boxing stamina"],
+  ["Fri · Power + Obliques", "Explosive durability", ["Planche Lean","Side Plank Hip Dips","Pistol Squat Prog","Dragon Flag Prog"], ["Burpee + Sprawl","Shadow Boxing"], "High-density hybrid circuit"],
+  ["Sat · Engine + Splits", "Stamina & deep ROM", ["Table / Door Row","Nordic Curl Prog","Windshield / Hollow Hold"], ["Shadow Boxing"], "60m steady aerobic engine"]
+];
+
+const FLEX = ["Low Lunge PNF", "Front Split PNF"];
+const FIELDS = ["s","e","x","pu","ro","w","fs","ss"];
+const STORAGE_KEY = "shadow_monarch_luxury_v1";
+const $ = id => document.getElementById(id);
+
+let records = {};
+let activeDay = new Date().getDay();
+let rigs = []; // {svg, ex, paused, slow, phase}
+let doneMap = {};
+
+const todayISO = () => {
+  const d = new Date();
+  return new Date(d - d.getTimezoneOff
