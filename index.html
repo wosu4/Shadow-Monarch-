@@ -3,59 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SYSTEM // SHADOW MONARCH — 60M SOVEREIGN</title>
+<title>SYSTEM // SHADOW MONARCH — COSMOS SOVEREIGN</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:dark;
-  --surface:rgba(15,8,28,.82);--surface-2:rgba(24,12,46,.94);
-  --border:rgba(216,180,254,.26);--accent:#c084fc;--accent-2:#38bdf8;
-  --text:#f8f5ff;--muted:#b2a1d4;--ok:#4ade80;
+  --surface:rgba(10,3,22,.82);--surface-2:rgba(20,6,42,.94);
+  --border:rgba(192,132,252,.34);--accent:#c084fc;--accent-2:#a855f7;
+  --text:#faf5ff;--muted:#b79ee6;--ok:#4ade80;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;min-height:100vh;color:var(--text);font:400 15px/1.55 Inter,sans-serif;
+html,body{margin:0;min-height:100vh;background:#000;color:var(--text);font:400 15px/1.55 Inter,sans-serif;overflow-x:hidden}
+#cosmos{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background:
-    radial-gradient(900px 420px at 50% -8%,rgba(168,85,247,.32),transparent 60%),
-    radial-gradient(520px 320px at 88% 18%,rgba(56,189,248,.12),transparent 65%),
-    linear-gradient(180deg,#06030e,#030107 70%);
+    radial-gradient(ellipse 90% 45% at 50% -6%,rgba(147,51,234,.34),transparent 62%),
+    radial-gradient(ellipse 65% 35% at 50% 106%,rgba(126,34,206,.28),transparent 65%),
+    radial-gradient(circle at 12% 50%,rgba(88,28,135,.16),transparent 42%),
+    radial-gradient(circle at 88% 50%,rgba(168,85,247,.16),transparent 42%);
 }
-main{max-width:640px;margin:0 auto;padding:20px 14px 84px}
+main{max-width:640px;margin:0 auto;padding:22px 14px 92px;position:relative;z-index:1}
 .glass{
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
   background:linear-gradient(165deg,var(--surface-2),var(--surface));
   border:1px solid var(--border);border-radius:16px;
-  box-shadow:0 18px 48px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);
+  box-shadow:0 18px 54px rgba(0,0,0,.85),0 0 28px rgba(147,51,234,.18),inset 0 1px 0 rgba(233,213,255,.14);
   padding:18px;margin:12px 0;position:relative;overflow:hidden
 }
 .glass::after{
   content:"";position:absolute;inset:0 0 auto 0;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(233,213,255,.7),rgba(56,189,248,.45),transparent)
+  background:linear-gradient(90deg,transparent,rgba(233,213,255,.85),rgba(168,85,247,.7),transparent)
 }
 .tag{font:700 10.5px/1 Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);text-align:center}
 h1{
   font-family:Cinzel,serif;font-weight:900;font-size:clamp(26px,6.5vw,40px);
   letter-spacing:.16em;text-align:center;margin:8px 0 4px;
-  background:linear-gradient(180deg,#ffffff,#e9d5ff 68%,#c084fc);
+  background:linear-gradient(180deg,#ffffff,#e9d5ff 65%,#c084fc);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 0 22px rgba(168,85,247,.45))
+  filter:drop-shadow(0 0 24px rgba(168,85,247,.65))
 }
 .sub{text-align:center;color:var(--muted);font-size:13px;margin:0}
 .hud-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .rank-pill{
   font-family:Cinzel,serif;font-weight:900;font-size:15px;padding:6px 12px;border-radius:999px;
-  background:rgba(147,51,234,.22);border:1px solid rgba(233,213,255,.35);color:#fff
+  background:rgba(147,51,234,.25);border:1px solid rgba(233,213,255,.4);color:#fff
 }
-.xp-bar{height:9px;border-radius:999px;background:rgba(10,5,20,.9);border:1px solid rgba(216,180,254,.2);overflow:hidden;margin:10px 0}
-.xp-bar>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#7e22ce,#c084fc,#38bdf8);transition:width .45s ease}
+.xp-bar{height:9px;border-radius:999px;background:#070210;border:1px solid rgba(192,132,252,.28);overflow:hidden;margin:10px 0}
+.xp-bar>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#581c87,#a855f7,#e879f9);box-shadow:0 0 14px #c084fc;transition:width .45s ease}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 button,select,input{font:600 12.5px Inter,sans-serif;color:var(--text)}
 button{
-  background:rgba(20,10,38,.85);border:1px solid rgba(216,180,254,.28);border-radius:11px;
+  background:rgba(14,4,30,.92);border:1px solid rgba(192,132,252,.32);border-radius:11px;
   padding:10px 12px;cursor:pointer;transition:.18s transform,.18s border-color,.18s background
 }
-button:hover{transform:translateY(-1px);border-color:rgba(233,213,255,.65);background:rgba(59,7,100,.65)}
-button.on,.primary{background:linear-gradient(135deg,#9333ea,#4c1d95 60%,#0284c7);border-color:#f3e8ff;color:#fff}
+button:hover{transform:translateY(-1px);border-color:rgba(233,213,255,.72);background:rgba(88,28,135,.55)}
+button.on,.primary{background:linear-gradient(135deg,#9333ea,#4c1d95);border-color:#f3e8ff;color:#fff;box-shadow:0 0 18px rgba(168,85,247,.35)}
 nav.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
 nav.tabs button{padding:10px 4px;font-size:11.5px}
 nav.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:10px}
@@ -64,38 +67,40 @@ nav.days button{padding:8px 2px;font-size:11px}
   font-family:Cinzel,serif;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;
   color:#e9d5ff;margin:20px 0 10px;display:flex;align-items:center;gap:10px
 }
-.sec::before,.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(192,132,252,.45),transparent)}
+.sec::before,.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(192,132,252,.55),transparent)}
 .ex-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.badge{display:inline-block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7dd3fc;font-weight:700}
+.badge{display:inline-block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#d8b4fe;font-weight:700}
 .ex-title{font-family:Cinzel,serif;font-size:17.5px;margin:2px 0;color:#fff}
 .meta{color:var(--muted);font-size:12.5px}
 .chk-wrap{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#f3e8ff;cursor:pointer}
 .chk-wrap input{width:20px;height:20px;accent-color:#c084fc}
-svg.rig{width:100%;max-width:260px;height:112px;display:block;margin:10px auto 4px;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round;filter:drop-shadow(0 0 10px rgba(192,132,252,.75))}
+svg.rig{width:100%;max-width:260px;height:112px;display:block;margin:10px auto 4px;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round;filter:drop-shadow(0 0 11px rgba(192,132,252,.85))}
 .phase{text-align:center;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
 .rx{font-family:Cinzel,serif;font-weight:700;color:#f3e8ff;font-size:13.5px;margin:8px 0}
 .row-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.row-btns button,.row-btns a{flex:1;text-align:center;text-decoration:none;border-radius:10px;padding:9px;border:1px solid rgba(216,180,254,.28);background:rgba(14,7,28,.85);color:#f5f0ff;font-size:12px;font-weight:600}
-details{margin-top:10px;border-top:1px solid rgba(216,180,254,.16);padding-top:8px}
+.row-btns button,.row-btns a{flex:1;text-align:center;text-decoration:none;border-radius:10px;padding:9px;border:1px solid rgba(192,132,252,.36);background:rgba(12,3,26,.92);color:#f5f0ff;font-size:12px;font-weight:600}
+.row-btns a:hover{background:rgba(107,33,168,.5)}
+details{margin-top:10px;border-top:1px solid rgba(192,132,252,.18);padding-top:8px}
 summary{cursor:pointer;color:#e9d5ff;font-weight:600;font-size:13px}
 ol{margin:6px 0 2px 18px;padding:0;font-size:13px;color:#ede9fe}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .full{grid-column:1/-1}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
-input,select{background:rgba(6,3,13,.92);border:1px solid rgba(216,180,254,.3);border-radius:10px;padding:9px 10px}
-.clock{font-family:Cinzel,serif;font-size:46px;text-align:center;color:#fff;text-shadow:0 0 28px rgba(192,132,252,.85);margin:8px 0}
+input,select{background:#05010c;border:1px solid rgba(192,132,252,.34);border-radius:10px;padding:9px 10px}
+.clock{font-family:Cinzel,serif;font-size:46px;text-align:center;color:#fff;text-shadow:0 0 28px rgba(192,132,252,.9);margin:8px 0}
 .msg{text-align:center;font-size:12.5px;color:var(--ok);min-height:18px;margin-top:6px}
-.tile{border:1px solid rgba(216,180,254,.2);border-radius:12px;padding:11px 13px;margin:8px 0;background:rgba(10,5,21,.68)}
+.tile{border:1px solid rgba(192,132,252,.24);border-radius:12px;padding:11px 13px;margin:8px 0;background:rgba(8,2,18,.78)}
 section.tab{display:none}section.tab.on{display:block}
 @media (max-width:520px){nav.tabs{grid-template-columns:repeat(3,1fr)} .grid2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<canvas id="cosmos"></canvas>
 <main>
   <header class="glass">
-    <div class="tag">[ SYSTEM · 60-MIN SOVEREIGN ]</div>
+    <div class="tag">[ SYSTEM · COSMOS SOVEREIGN ]</div>
     <h1>SHADOW MONARCH</h1>
-    <p class="sub">High-Tension Full Body · 40m Strength/Core + 10m Voice/CO₂ + 10m PNF</p>
+    <p class="sub">Daily Strength + Core/Obliques + Stamina + PNF + Facial/Chin Posture + Voice</p>
   </header>
 
   <section class="glass">
@@ -140,7 +145,7 @@ section.tab{display:none}section.tab.on{display:block}
   <section id="vocal" class="tab">
     <div class="glass">
       <div class="tag">[ BREATH · CO₂ · VOCAL LAB ]</div>
-      <div class="sec">10-Min Daily Drill Timer</div>
+      <div class="sec">Daily Drill Timer</div>
       <label class="f">Protocol
         <select id="breathMode">
           <option value="co2">CO₂ Tolerance (4s In · 4s Hold · 8s Out · 2s Hold)</option>
@@ -154,6 +159,12 @@ section.tab{display:none}section.tab.on{display:block}
         <button type="button" class="primary" id="breathStart">Start</button>
         <button type="button" id="breathStop">Stop</button>
       </div>
+      <div class="sec">Voice Exercise Links</div>
+      <div class="row-btns">
+        <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=straw+phonation+vocal+warm+up+sirens">▶ Straw Sirens</a>
+        <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=farinelli+breathing+exercise+singing">▶ Farinelli Drill</a>
+        <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=diaphragmatic+breathing+singing+support">▶ Vocal Support</a>
+      </div>
     </div>
   </section>
 
@@ -161,38 +172,46 @@ section.tab{display:none}section.tab.on{display:block}
 
   <section id="rules" class="tab">
     <div class="glass">
-      <div class="sec" style="margin-top:0">Fast-Results Cap</div>
-      <p><b>60m Daily Cap:</b> Stop adding junk circuits. Log load/reps at 1–2 RIR on compounds and push safe isolation to near failure.</p>
-      <p><b>Extreme Toggle:</b> Only use Extreme Ceiling swaps once joints and tendons stay pain-free for 2+ weeks.</p>
-      <p><b>Breath Safety:</b> Never train CO₂ breath holds near water or standing on unstable edges.</p>
+      <div class="sec" style="margin-top:0">Daily All-Pillar Rule</div>
+      <p><b>Every Day = 5 Pillars:</b> Strength, Core/Obliques, Stamina/Endurance, PNF Flexibility, and Facial/Chin Posture.</p>
+      <p><b>Reality Check:</b> Chin tucks, nasal breathing, and jaw release improve posture, airway habits, and de-bloating—they do not reshape facial bone.</p>
+      <p><b>Breath Safety:</b> Never train CO₂ holds near water or on unstable edges.</p>
     </div>
   </section>
 </main>
 
 <script>
 const EX = {
-  "Weighted Pull-Up": {part:"Lats & Back", rx:"4×5–8 · 3s lower · 120s", extreme:"1-Arm Pull Negatives / Weighted MU", r:120, a:[48,46,74,60,128,74,168,88,198,98,92,34], b:[60,44,84,56,134,70,170,86,198,98,92,52], c:["Dead hang start","Pull sternum to bar","Depress scapulae"]},
-  "Strict HSPU / Pike": {part:"Delts & Triceps", rx:"4×6–10 · 3s lower · 120s", extreme:"90° HSPU / Planche Push-Up Prep", r:120, a:[82,42,98,64,132,30,162,62,188,98,96,100], b:[68,78,90,84,128,44,160,72,188,98,88,100], c:["Vertical torso","Ribs tucked","Lock elbows cleanly"]},
-  "Weighted Ring/Dip": {part:"Chest & Triceps", rx:"4×6–10 · 2s pause · 120s", extreme:"Ring RTO Dips (Turned Out)", r:120, a:[28,54,50,64,102,72,150,82,196,98,58,100], b:[22,74,44,84,98,86,148,90,196,98,52,100], c:["Forward lean for chest","Full shoulder extension","No bounce"]},
-  "Dragon Flag": {part:"Deep Abs & Core", rx:"3×5–8 · 4s lower · 120s", extreme:"Strict Toes-to-Bar Lever + Carry", r:120, a:[54,84,78,82,130,62,164,40,194,20,58,96], b:[54,84,78,82,136,82,170,82,198,82,58,96], c:["Rigid bar grip","Straight lever","Exhale on descent"]},
-  "Windshield Wipers": {part:"Obliques & Serratus", rx:"3×8–12/side · 90s", extreme:"Strict Hanging L-to-Wiper Arcs", r:90, a:[36,80,60,86,114,92,156,82,194,72,32,64], b:[48,70,70,82,114,92,152,58,180,30,44,52], c:["Legs locked together","Slow arc","Control return"]},
-  "Shrimp / Pistol Squat": {part:"Quads & Glutes", rx:"3×6–10/leg · 90s", extreme:"Weighted ATG Split Squat / Deficit", r:90, a:[112,20,112,44,112,70,112,86,112,102,80,46], b:[96,46,100,68,108,88,84,76,112,102,64,62], c:["Track knee over toes","1s bottom pause","Drive mid-foot"]},
-  "Nordic Ham Curl": {part:"Hamstrings", rx:"3×5–8 · eccentric · 120s", extreme:"Single-Leg Eccentric Catch + RDL", r:120, a:[124,18,126,44,128,70,134,90,180,98,120,54], b:[68,74,88,82,114,88,134,90,180,98,56,96], c:["Hips extended","Resist all the way","Catch & push"]},
-  "1-Leg Calf + Neck": {part:"Calves & Neck", rx:"3×15/leg + 3×15 iso · 60s", extreme:"Heavy Deficit Pause + Harness Iso", r:60, a:[106,22,106,46,106,70,86,88,68,100,94,62], b:[106,52,106,70,106,86,74,96,38,100,98,96], c:["2s top squeeze","Light controlled neck load","Full ankle range"]},
-  "Front Split PNF": {part:"Mobility & Splits", rx:"2×60s/side · PNF", extreme:"Loaded Elevated Split PNF", r:0, a:[104,24,102,48,104,70,84,86,76,102,96,56], b:[98,32,96,54,106,80,138,96,180,100,88,72], c:["Square hips","5s contract, relax","Nasal breath"]}
+  "Weighted Pull-Up": {pillar:"STRENGTH", part:"Lats, Back & Biceps", rx:"3×5–8 · 3s lower · 120s", extreme:"1-Arm Pull Negatives / Weighted MU", r:120, q:"weighted pull up form tutorial", a:[48,46,74,60,128,74,168,88,198,98,92,34], b:[60,44,84,56,134,70,170,86,198,98,92,52], c:["Dead hang start","Pull sternum to bar","Depress scapulae"]},
+  "Weighted Ring/Dip": {pillar:"STRENGTH", part:"Chest, Delts & Triceps", rx:"3×6–10 · 2s pause · 120s", extreme:"Ring RTO Dips / Strict HSPU", r:120, q:"weighted dips form tutorial", a:[28,54,50,64,102,72,150,82,196,98,58,100], b:[22,74,44,84,98,86,148,90,196,98,52,100], c:["Forward lean for chest","Full lockout","No bounce"]},
+  "Shrimp / Pistol Squat": {pillar:"STRENGTH", part:"Quads, Glutes & Calves", rx:"3×6–10/leg · 90s", extreme:"Weighted ATG Split + Nordic Curl", r:90, q:"pistol squat progression tutorial", a:[112,20,112,44,112,70,112,86,112,102,80,46], b:[96,46,100,68,108,88,84,76,112,102,64,62], c:["Track knee over toes","1s bottom pause","Drive mid-foot"]},
+  "Dragon Flag": {pillar:"CORE & OBLIQUES", part:"Deep Abs, TVA & Neck", rx:"3×5–8 · 4s lower · 90s", extreme:"Strict Toes-to-Bar Lever", r:90, q:"dragon flag progression tutorial", a:[54,84,78,82,130,62,164,40,194,20,58,96], b:[54,84,78,82,136,82,170,82,198,82,58,96], c:["Rigid bar grip","Straight lever","Exhale on descent"]},
+  "Windshield Wipers": {pillar:"CORE & OBLIQUES", part:"Obliques & Serratus", rx:"3×8–12/side · 75s", extreme:"Hanging L-to-Wiper Arcs", r:75, q:"hanging windshield wipers obliques", a:[36,80,60,86,114,92,156,82,194,72,32,64], b:[48,70,70,82,114,92,152,58,180,30,44,52], c:["Legs locked together","Slow arc","Control return"]},
+  "Burpee + Sprawl": {pillar:"STAMINA & ENDURANCE", part:"VO2 Max & Engine", rx:"6×40s on / 20s off", extreme:"10×45s on / 15s off + Sprints", r:20, q:"burpee sprawl conditioning", a:[112,18,112,42,112,68,106,88,118,102,108,10], b:[34,66,60,76,116,82,154,92,190,98,64,100], c:["Tight plank","Nasal/rhythmic pacing","Soft landings"]},
+  "Shadow Boxing": {pillar:"STAMINA & ENDURANCE", part:"Anaerobic Output & Footwork", rx:"3×3m rounds · 45s rest", extreme:"6×3m rounds + 1-Leg Calf Finisher", r:45, q:"shadow boxing footwork conditioning", a:[108,20,106,44,110,70,94,88,128,102,92,40], b:[106,20,104,44,110,70,120,88,88,102,58,32], c:["Whip hips & obliques","Chin tucked","Light footwork"]},
+  "Front Split PNF": {pillar:"FLEXIBILITY (PNF)", part:"Hips, Hamstrings & Groin", rx:"2×60s/side · 5s contract/hold", extreme:"3×60s/side + Loaded Pancake PNF", r:0, q:"front split PNF stretching", a:[104,24,102,48,104,70,84,86,76,102,96,56], b:[98,32,96,54,106,80,138,96,180,100,88,72], c:["Square hips","5s contract, relax","Nasal breath"]},
+  "Chin Tuck + Jaw Release": {pillar:"FACIAL & POSTURE", part:"Cervical Align, Hyoid & Masseter", rx:"3×10 holds (5s) + 60s unclench", extreme:"3×12 holds + Suboccipital Release", r:30, q:"chin tucks posture jaw release", a:[106,24,106,48,106,72,106,88,106,102,96,58], b:[96,25,104,48,106,72,106,88,106,102,96,58], c:["Glide chin straight back—no tilt","Rest tongue gently on palate","Unclench molars & breathe nasal"]}
+};
+
+const CORE_DAILY = {
+  strength: ["Weighted Pull-Up","Weighted Ring/Dip","Shrimp / Pistol Squat"],
+  core: ["Dragon Flag","Windshield Wipers"],
+  endurance: ["Burpee + Sprawl","Shadow Boxing"],
+  flex: ["Front Split PNF"],
+  facial: ["Chin Tuck + Jaw Release"]
 };
 
 const DAYS = [
-  ["Sun · 45m Recovery", [], "Nasal walk + 10m voice/CO₂ + gentle PNF"],
-  ["Mon · 60m Push + TVA", ["Weighted Ring/Dip","Strict HSPU / Pike","Dragon Flag"], "40m lifts + 10m voice + 10m PNF"],
-  ["Tue · 60m Pull + Obliques", ["Weighted Pull-Up","Windshield Wipers","1-Leg Calf + Neck"], "40m lifts + 10m voice + 10m PNF"],
-  ["Wed · 60m Legs + Voice", ["Shrimp / Pistol Squat","Front Split PNF"], "40m legs + 10m voice + 10m PNF"],
-  ["Thu · 60m Core + Neck", ["Dragon Flag","Windshield Wipers","1-Leg Calf + Neck"], "40m core/neck + 10m voice + 10m PNF"],
-  ["Fri · 60m Posterior", ["Nordic Ham Curl","1-Leg Calf + Neck","Weighted Pull-Up"], "40m posterior + 10m voice + 10m PNF"],
-  ["Sat · 60m Apex + Splits", ["Weighted Ring/Dip","Shrimp / Pistol Squat","Front Split PNF"], "40m apex + 10m voice + 10m PNF"]
+  ["Sun · Deload All-Pillar", "Lighter tempo & half sets so tendons, jaw, and voice recover", true],
+  ["Mon · Full Cosmos Day", "All 5 pillars at full working intensity", false],
+  ["Tue · Full Cosmos Day", "All 5 pillars at full working intensity", false],
+  ["Wed · Full Cosmos Day", "All 5 pillars at full working intensity", false],
+  ["Thu · Full Cosmos Day", "All 5 pillars at full working intensity", false],
+  ["Fri · Full Cosmos Day", "All 5 pillars at full working intensity", false],
+  ["Sat · Full Cosmos Day", "All 5 pillars at full working intensity", false]
 ];
 
-const KEY = "shadow_monarch_60m_v1";
+const KEY = "shadow_monarch_cosmos_v1";
 const $ = id => document.getElementById(id);
 let state = {records:{}, done:{}, tier:"monarch"};
 let dayIdx = new Date().getDay(), rigs = [];
@@ -200,45 +219,91 @@ let dayIdx = new Date().getDay(), rigs = [];
 const isoToday = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
 $("date").value = isoToday();
 
+// Boundary cosmos particles
+const cv = $("cosmos"), ctx = cv.getContext("2d");
+let stars = [];
+function initCosmos(){
+  cv.width = innerWidth; cv.height = innerHeight;
+  const count = Math.min(140, Math.floor((cv.width + cv.height) / 14));
+  stars = Array.from({length:count}, () => {
+    const edge = Math.random();
+    let x, y;
+    if (edge < .35) { x = Math.random()*cv.width; y = Math.random()*95; }
+    else if (edge < .7) { x = Math.random()*cv.width; y = cv.height - Math.random()*95; }
+    else if (edge < .85) { x = Math.random()*75; y = Math.random()*cv.height; }
+    else { x = cv.width - Math.random()*75; y = Math.random()*cv.height; }
+    return {x, y, r: .7 + Math.random()*2.1, vx:(Math.random()-.5)*.22, vy:(Math.random()-.5)*.22, hue: 265 + Math.random()*45, a:.35 + Math.random()*.65};
+  });
+}
+addEventListener("resize", initCosmos); initCosmos();
+function drawCosmos(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  for (const s of stars){
+    s.x += s.vx; s.y += s.vy;
+    if (s.x < 0) s.x = cv.width; if (s.x > cv.width) s.x = 0;
+    if (s.y < 0) s.y = cv.height; if (s.y > cv.height) s.y = 0;
+    ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle = `hsla(${s.hue},95%,76%,${s.a})`;
+    ctx.shadowBlur = 10; ctx.shadowColor = `hsla(${s.hue},90%,60%,.8)`;
+    ctx.fill();
+  }
+  requestAnimationFrame(drawCosmos);
+}
+requestAnimationFrame(drawCosmos);
+
 function lerp(a,b,t){ return a.map((v,i)=>v+(b[i]-v)*t); }
 function svgPose(p,ghost){
   const [hx,hy,sx,sy,hipX,hipY,kx,ky,fx,fy,handX,handY]=p;
   const col = ghost?"rgba(192,132,252,.22)":"#fff";
-  return `<line x1="14" y1="104" x2="226" y2="104" stroke="rgba(192,132,252,.3)" stroke-width="1.5"/>`+
+  return `<line x1="14" y1="104" x2="226" y2="104" stroke="rgba(192,132,252,.35)" stroke-width="1.5"/>`+
     `<line x1="${sx}" y1="${sy}" x2="${hipX}" y2="${hipY}" stroke="${ghost?col:'#e879f9'}" stroke-width="${ghost?2:3.8}"/>`+
     `<line x1="${hipX}" y1="${hipY}" x2="${kx}" y2="${ky}" stroke="${col}" stroke-width="${ghost?2:3}"/>`+
     `<line x1="${kx}" y1="${ky}" x2="${fx}" y2="${fy}" stroke="${col}" stroke-width="${ghost?2:3}"/>`+
     `<line x1="${sx}" y1="${sy}" x2="${handX}" y2="${handY}" stroke="${col}" stroke-width="${ghost?2:3}"/>`+
-    (ghost?"":`<circle cx="${hx}" cy="${hy}" r="8.5" fill="#16092b" stroke="#7dd3fc" stroke-width="2.4"/>`);
+    (ghost?"":`<circle cx="${hx}" cy="${hy}" r="8.5" fill="#16052c" stroke="#d8b4fe" stroke-width="2.4"/>`);
 }
 
-function cardHTML(name){
-  const e = EX[name], isExt = state.tier==="extreme";
+function cardHTML(name, isDeload){
+  const e = EX[name], isExt = state.tier==="extreme" && !isDeload;
   const checked = state.done[`${dayIdx}:${name}`] ? "checked" : "";
   const rest = e.r ? `<button type="button" class="rest-btn" data-r="${e.r}">Rest ${e.r}s</button>` : "";
+  const rx = isDeload ? `Deload: 2× half-reps · 50% effort` : (isExt ? e.extreme : e.rx);
   return `<article class="glass ex" data-ex="${name}">
     <div class="ex-head">
-      <div><span class="badge">${e.part} · ${isExt?"EXTREME":"MONARCH"}</span><h3 class="ex-title">${name}</h3></div>
+      <div><span class="badge">${e.pillar} · ${e.part}</span><h3 class="ex-title">${name}</h3></div>
       <label class="chk-wrap"><input type="checkbox" class="ex-chk" ${checked}>Done</label>
     </div>
     <svg class="rig" viewBox="0 0 240 110"></svg>
     <div class="phase">Eccentric</div>
-    <div class="rx">${isExt ? e.extreme : e.rx}</div>
+    <div class="rx">${rx}</div>
     <div class="row-btns">
       <button type="button" class="pause-btn">Pause</button>
       <button type="button" class="slow-btn">0.5× Slow</button>
       ${rest}
     </div>
     <details><summary>Execution Cues</summary><ol>${e.c.map(x=>`<li>${x}</li>`).join("")}</ol></details>
+    <div class="row-btns">
+      <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.q)}">▶ Tutorial</a>
+      <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.q+' shorts')}">▶ Shorts</a>
+    </div>
   </article>`;
 }
 
 function renderDay(i){
   dayIdx = i; rigs = [];
   [...$("dayNav").children].forEach(b=>b.classList.toggle("on", +b.dataset.d===i));
-  const [title, list, note] = DAYS[i];
+  const [title, note, isDeload] = DAYS[i];
+  const groups = [
+    ["1. Strength (All Body Parts)", CORE_DAILY.strength],
+    ["2. Core & Obliques", CORE_DAILY.core],
+    ["3. Stamina & Endurance", CORE_DAILY.endurance],
+    ["4. Flexibility (PNF)", CORE_DAILY.flex],
+    ["5. Facial, Chin Tuck & Jaw", CORE_DAILY.facial]
+  ];
   let html = `<div class="glass"><h2 class="ex-title" style="text-align:center">${title}</h2><p class="sub">${note}</p></div>`;
-  html += list.map(cardHTML).join("");
+  for (const [label, list] of groups){
+    html += `<div class="sec">${label}</div>` + list.map(n=>cardHTML(n, isDeload)).join("");
+  }
   $("feed").innerHTML = html;
   $("feed").querySelectorAll(".ex").forEach(el=>{
     const name = el.dataset.ex, e = EX[name];
@@ -249,86 +314,4 @@ function renderDay(i){
     el.querySelector(".slow-btn").onclick = ev => { rig.slow=!rig.slow; ev.target.classList.toggle("on",rig.slow); };
     const rb = el.querySelector(".rest-btn");
     if (rb){ let iv; rb.onclick = () => { clearInterval(iv); const end = Date.now() + (+rb.dataset.r)*1000;
-      const tick = () => { const left = Math.ceil((end-Date.now())/1000); rb.textContent = left<=0 ? (clearInterval(iv),"Restart") : `Rest ${left}s`; };
-      tick(); iv = setInterval(tick,250); }; }
-  });
-}
-
-["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach((lbl,k)=>{
-  const b = document.createElement("button"); b.type="button"; b.textContent=lbl; b.dataset.d=(k+1)%7;
-  b.onclick=()=>renderDay((k+1)%7); $("dayNav").appendChild(b);
-});
-
-$("matrixFeed").innerHTML = `<div class="sec" style="margin-top:0">All Body Parts Index</div>` +
-  Object.entries(EX).map(([n,e])=>`<div class="tile"><b>${n}</b> · <span class="badge">${e.part}</span><div class="meta">${e.rx} · Extreme: ${e.extreme}</div></div>`).join("");
-
-let last = performance.now();
-function loop(now){
-  const dt = Math.min(.05,(now-last)/1000); last = now;
-  for (const r of rigs){
-    if (!r.paused){ r.t += dt*(r.slow?.45:1)*r.dir; if(r.t>=1){r.t=1;r.dir=-1;} if(r.t<=0){r.t=0;r.dir=1;} }
-    const e1 = .5-.5*Math.cos(Math.PI*r.t);
-    const e2 = .5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,r.t-.16*r.dir)));
-    r.svg.innerHTML = svgPose(lerp(r.a,r.b,e2),true)+svgPose(lerp(r.a,r.b,e1),false);
-    r.phase.textContent = r.dir>0 ? "Eccentric / Load" : "Concentric / Return";
-  }
-  requestAnimationFrame(loop);
-}
-
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));
-  document.querySelectorAll("section.tab").forEach(s=>s.classList.toggle("on",s.id===b.dataset.tab));
-});
-document.querySelectorAll("[data-tier]").forEach(b=>b.onclick=()=>{
-  state.tier = b.dataset.tier; save();
-  document.querySelectorAll("[data-tier]").forEach(x=>x.classList.toggle("on",x===b));
-  renderDay(dayIdx);
-});
-
-const MODES = {
-  co2:[["Nasal Inhale",4],["Hold",4],["Slow Exhale",8],["Empty Hold",2]],
-  farinelli:[["Rib Expansion",4],["Hold",8],["Hiss / Tone",12]],
-  siren:[["Belly Inhale",3],["Siren Glide",6],["Jaw Reset",3]]
-};
-let bTimer=null;
-$("breathStop").onclick=()=>{clearInterval(bTimer);$("breathCue").textContent="Stopped";$("breathClock").textContent="00s";};
-$("breathStart").onclick=()=>{
-  clearInterval(bTimer); const seq=MODES[$("breathMode").value]; let i=0,rem=seq[0][1];
-  const paint=()=>{ $("breathCue").textContent=seq[i][0]; $("breathClock").textContent=String(rem).padStart(2,"0")+"s"; };
-  paint(); bTimer=setInterval(()=>{rem--;if(rem<=0){i=(i+1)%seq.length;rem=seq[i][1];}paint();},1000);
-};
-
-function save(){ try{localStorage.setItem(KEY,JSON.stringify(state));}catch{} }
-function load(){ try{const s=JSON.parse(localStorage.getItem(KEY)||"{}"); state={records:s.records||{},done:s.done||{},tier:s.tier||"monarch"};}catch{} }
-function renderHUD(){
-  const keys = Object.keys(state.records).sort().reverse();
-  const xp = keys.length*150 + Object.values(state.done).filter(Boolean).length*25;
-  const lv = Math.floor(xp/600)+1;
-  const ranks = ["E-Rank","D-Rank","C-Rank","B-Rank","A-Rank","S-Rank","National","Sovereign"];
-  $("rankText").textContent = `${ranks[Math.min(ranks.length-1,Math.floor((lv-1)/2))]} · Lv.${lv}`;
-  $("xpText").textContent = `${xp%600} / 600 XP`;
-  $("xpBar").style.width = ((xp%600)/6)+"%";
-  $("hist").innerHTML = keys.length ? keys.map(k=>{const r=state.records[k];return `<div class="tile"><b>${k}</b> · Pull/Row ${r.pu||"-"} · Dip/HSPU ${r.ro||"-"} · ${r.w||"-"}kg · CO₂ ${r.co2||"-"}s</div>`;}).join("") : "<p class='sub'>No logs yet.</p>";
-}
-
-$("logForm").onsubmit = ev => {
-  ev.preventDefault();
-  const k=$("date").value;
-  state.records[k]={pu:$("pu").value,ro:$("ro").value,w:$("w").value,co2:$("co2").value};
-  save(); renderHUD(); $("statusMsg").textContent=`Claimed XP for ${k}.`;
-};
-$("waCopy").onclick = async () => {
-  const txt = `[SHADOW MONARCH 60M] ${$("rankText").textContent} · Tier ${state.tier.toUpperCase()}`;
-  try{await navigator.clipboard.writeText(txt);$("statusMsg").textContent="Copied summary.";}catch{$("statusMsg").textContent=txt;}
-};
-$("exportBtn").onclick = () => {
-  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));
-  a.download="shadow-monarch-60m.json"; a.click();
-};
-
-load();
-document.querySelectorAll("[data-tier]").forEach(b=>b.classList.toggle("on",b.dataset.tier===state.tier));
-renderHUD(); renderDay(dayIdx); requestAnimationFrame(loop);
-</script>
-</body>
-</html>
+      const tick = () => { const left = Math.ceil((end-Date.now(
