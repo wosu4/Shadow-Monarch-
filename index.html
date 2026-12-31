@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SYSTEM // SHADOW MONARCH — COSMOS SOVEREIGN</title>
+<title>SYSTEM // SHADOW MONARCH — PINNACLE SOVEREIGN</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:dark;
-  --surface:rgba(10,3,22,.82);--surface-2:rgba(20,6,42,.94);
-  --border:rgba(192,132,252,.34);--accent:#c084fc;--accent-2:#a855f7;
-  --text:#faf5ff;--muted:#b79ee6;--ok:#4ade80;
+  --surface:rgba(9,2,20,.84);--surface-2:rgba(20,5,44,.95);
+  --border:rgba(192,132,252,.36);--accent:#c084fc;--accent-2:#e879f9;
+  --text:#faf5ff;--muted:#baa3e8;--ok:#4ade80;--warn:#fbbf24;
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100vh;background:#000;color:var(--text);font:400 15px/1.55 Inter,sans-serif;overflow-x:hidden}
@@ -18,46 +18,50 @@ html,body{margin:0;min-height:100vh;background:#000;color:var(--text);font:400 1
 body::before{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background:
-    radial-gradient(ellipse 90% 45% at 50% -6%,rgba(147,51,234,.34),transparent 62%),
-    radial-gradient(ellipse 65% 35% at 50% 106%,rgba(126,34,206,.28),transparent 65%),
-    radial-gradient(circle at 12% 50%,rgba(88,28,135,.16),transparent 42%),
-    radial-gradient(circle at 88% 50%,rgba(168,85,247,.16),transparent 42%);
+    radial-gradient(ellipse 92% 44% at 50% -6%,rgba(147,51,234,.38),transparent 62%),
+    radial-gradient(ellipse 70% 36% at 50% 106%,rgba(107,33,168,.32),transparent 66%),
+    radial-gradient(circle at 8% 50%,rgba(88,28,135,.2),transparent 42%),
+    radial-gradient(circle at 92% 50%,rgba(168,85,247,.18),transparent 42%);
 }
-main{max-width:640px;margin:0 auto;padding:22px 14px 92px;position:relative;z-index:1}
+main{max-width:660px;margin:0 auto;padding:22px 14px 96px;position:relative;z-index:1}
 .glass{
   backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
   background:linear-gradient(165deg,var(--surface-2),var(--surface));
   border:1px solid var(--border);border-radius:16px;
-  box-shadow:0 18px 54px rgba(0,0,0,.85),0 0 28px rgba(147,51,234,.18),inset 0 1px 0 rgba(233,213,255,.14);
+  box-shadow:0 20px 58px rgba(0,0,0,.9),0 0 30px rgba(147,51,234,.2),inset 0 1px 0 rgba(233,213,255,.15);
   padding:18px;margin:12px 0;position:relative;overflow:hidden
 }
 .glass::after{
   content:"";position:absolute;inset:0 0 auto 0;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(233,213,255,.85),rgba(168,85,247,.7),transparent)
+  background:linear-gradient(90deg,transparent,rgba(233,213,255,.9),rgba(192,132,252,.7),transparent)
 }
 .tag{font:700 10.5px/1 Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);text-align:center}
 h1{
-  font-family:Cinzel,serif;font-weight:900;font-size:clamp(26px,6.5vw,40px);
+  font-family:Cinzel,serif;font-weight:900;font-size:clamp(26px,6.5vw,42px);
   letter-spacing:.16em;text-align:center;margin:8px 0 4px;
-  background:linear-gradient(180deg,#ffffff,#e9d5ff 65%,#c084fc);
+  background:linear-gradient(180deg,#ffffff,#e9d5ff 64%,#c084fc);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 0 24px rgba(168,85,247,.65))
+  filter:drop-shadow(0 0 24px rgba(168,85,247,.7))
 }
 .sub{text-align:center;color:var(--muted);font-size:13px;margin:0}
 .hud-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .rank-pill{
-  font-family:Cinzel,serif;font-weight:900;font-size:15px;padding:6px 12px;border-radius:999px;
-  background:rgba(147,51,234,.25);border:1px solid rgba(233,213,255,.4);color:#fff
+  font-family:Cinzel,serif;font-weight:900;font-size:15px;padding:6px 13px;border-radius:999px;
+  background:rgba(147,51,234,.26);border:1px solid rgba(233,213,255,.42);color:#fff
 }
-.xp-bar{height:9px;border-radius:999px;background:#070210;border:1px solid rgba(192,132,252,.28);overflow:hidden;margin:10px 0}
+.kpi-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.kpi{border:1px solid rgba(192,132,252,.22);border-radius:11px;padding:8px 10px;background:rgba(6,1,15,.72);text-align:center}
+.kpi b{display:block;font-family:Cinzel,serif;font-size:15px;color:#fff}
+.kpi span{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.xp-bar{height:9px;border-radius:999px;background:#06010f;border:1px solid rgba(192,132,252,.28);overflow:hidden;margin:10px 0}
 .xp-bar>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#581c87,#a855f7,#e879f9);box-shadow:0 0 14px #c084fc;transition:width .45s ease}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 button,select,input{font:600 12.5px Inter,sans-serif;color:var(--text)}
 button{
-  background:rgba(14,4,30,.92);border:1px solid rgba(192,132,252,.32);border-radius:11px;
+  background:rgba(13,3,28,.94);border:1px solid rgba(192,132,252,.32);border-radius:11px;
   padding:10px 12px;cursor:pointer;transition:.18s transform,.18s border-color,.18s background
 }
-button:hover{transform:translateY(-1px);border-color:rgba(233,213,255,.72);background:rgba(88,28,135,.55)}
+button:hover{transform:translateY(-1px);border-color:rgba(233,213,255,.75);background:rgba(88,28,135,.58)}
 button.on,.primary{background:linear-gradient(135deg,#9333ea,#4c1d95);border-color:#f3e8ff;color:#fff;box-shadow:0 0 18px rgba(168,85,247,.35)}
 nav.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
 nav.tabs button{padding:10px 4px;font-size:11.5px}
@@ -78,29 +82,32 @@ svg.rig{width:100%;max-width:260px;height:112px;display:block;margin:10px auto 4
 .phase{text-align:center;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
 .rx{font-family:Cinzel,serif;font-weight:700;color:#f3e8ff;font-size:13.5px;margin:8px 0}
 .row-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.row-btns button,.row-btns a{flex:1;text-align:center;text-decoration:none;border-radius:10px;padding:9px;border:1px solid rgba(192,132,252,.36);background:rgba(12,3,26,.92);color:#f5f0ff;font-size:12px;font-weight:600}
-.row-btns a:hover{background:rgba(107,33,168,.5)}
+.row-btns button,.row-btns a{flex:1;text-align:center;text-decoration:none;border-radius:10px;padding:9px;border:1px solid rgba(192,132,252,.36);background:rgba(10,2,24,.94);color:#f5f0ff;font-size:12px;font-weight:600}
+.row-btns a:hover{background:rgba(107,33,168,.52)}
 details{margin-top:10px;border-top:1px solid rgba(192,132,252,.18);padding-top:8px}
 summary{cursor:pointer;color:#e9d5ff;font-weight:600;font-size:13px}
 ol{margin:6px 0 2px 18px;padding:0;font-size:13px;color:#ede9fe}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .full{grid-column:1/-1}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
-input,select{background:#05010c;border:1px solid rgba(192,132,252,.34);border-radius:10px;padding:9px 10px}
-.clock{font-family:Cinzel,serif;font-size:46px;text-align:center;color:#fff;text-shadow:0 0 28px rgba(192,132,252,.9);margin:8px 0}
+input,select{background:#04000a;border:1px solid rgba(192,132,252,.34);border-radius:10px;padding:9px 10px}
+.clock{font-family:Cinzel,serif;font-size:48px;text-align:center;color:#fff;text-shadow:0 0 28px rgba(192,132,252,.95);margin:8px 0}
 .msg{text-align:center;font-size:12.5px;color:var(--ok);min-height:18px;margin-top:6px}
-.tile{border:1px solid rgba(192,132,252,.24);border-radius:12px;padding:11px 13px;margin:8px 0;background:rgba(8,2,18,.78)}
+.tile{border:1px solid rgba(192,132,252,.24);border-radius:12px;padding:11px 13px;margin:8px 0;background:rgba(7,1,16,.82)}
+.note-warn{border-left:3px solid var(--warn);padding-left:10px;color:#fde68a;font-size:13px}
 section.tab{display:none}section.tab.on{display:block}
-@media (max-width:520px){nav.tabs{grid-template-columns:repeat(3,1fr)} .grid2{grid-template-columns:1fr}}
+@media (max-width:520px){nav.tabs{grid-template-columns:repeat(3,1fr)} .grid2,.kpi-strip{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#cosmos{display:none} *{animation:none!important;transition:none!important}}
+@media print{#cosmos,nav,.chips,.row-btns,.chk-wrap,#logForm{display:none!important} section.tab{display:block!important}}
 </style>
 </head>
 <body>
 <canvas id="cosmos"></canvas>
 <main>
   <header class="glass">
-    <div class="tag">[ SYSTEM · COSMOS SOVEREIGN ]</div>
+    <div class="tag">[ SYSTEM · PINNACLE SOVEREIGN ]</div>
     <h1>SHADOW MONARCH</h1>
-    <p class="sub">Daily Strength + Core/Obliques + Stamina + PNF + Facial/Chin Posture + Voice</p>
+    <p class="sub">Daily 5-Pillar Architecture · Strength, Core/Obliques, Stamina, PNF &amp; Facial/Chin Posture</p>
   </header>
 
   <section class="glass">
@@ -109,11 +116,20 @@ section.tab{display:none}section.tab.on{display:block}
       <div class="meta" id="xpText">0 / 600 XP</div>
     </div>
     <div class="xp-bar"><i id="xpBar"></i></div>
+    <div class="kpi-strip">
+      <div class="kpi"><b id="dayDoneKpi">0/8</b><span>Today's Quests</span></div>
+      <div class="kpi"><b id="streakKpi">0d</b><span>Logged Days</span></div>
+      <div class="kpi"><b id="tierKpi">MONARCH</b><span>Active Ceiling</span></div>
+    </div>
     <div class="chips">
       <button type="button" data-tier="monarch" class="on">Monarch (1–2 RIR)</button>
       <button type="button" data-tier="extreme">Extreme Ceiling</button>
+      <button type="button" id="soundToggle" class="on">Cue Audio: On</button>
       <button type="button" id="waCopy">Share Log</button>
       <button type="button" id="exportBtn">Export JSON</button>
+      <button type="button" id="importBtn">Import JSON</button>
+      <button type="button" id="printBtn">Print / PDF</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
     </div>
     <div class="msg" id="statusMsg"></div>
   </section>
@@ -172,10 +188,9 @@ section.tab{display:none}section.tab.on{display:block}
 
   <section id="rules" class="tab">
     <div class="glass">
-      <div class="sec" style="margin-top:0">Daily All-Pillar Rule</div>
-      <p><b>Every Day = 5 Pillars:</b> Strength, Core/Obliques, Stamina/Endurance, PNF Flexibility, and Facial/Chin Posture.</p>
-      <p><b>Reality Check:</b> Chin tucks, nasal breathing, and jaw release improve posture, airway habits, and de-bloating—they do not reshape facial bone.</p>
-      <p><b>Breath Safety:</b> Never train CO₂ holds near water or on unstable edges.</p>
+      <div class="sec" style="margin-top:0">Pinnacle Operating Rules</div>
+      <p><b>Every Day = 5 Pillars:</b> Strength, Core/Obliques, Stamina/Endurance, PNF Flexibility, and Facial/Chin Posture run daily; Sunday drops to a 50% deload dose.</p>
+      <p class="note-warn"><b>Physiology Cap:</b> Chin tucks, nasal breathing, and masseter release improve posture, airway habits, and fluid de-bloating—they do not reshape bone. Never train CO₂ breath holds near water or standing on unstable edges.</p>
     </div>
   </section>
 </main>
@@ -200,31 +215,44 @@ const CORE_DAILY = {
   flex: ["Front Split PNF"],
   facial: ["Chin Tuck + Jaw Release"]
 };
+const ALL_DAILY = Object.values(CORE_DAILY).flat();
 
 const DAYS = [
   ["Sun · Deload All-Pillar", "Lighter tempo & half sets so tendons, jaw, and voice recover", true],
-  ["Mon · Full Cosmos Day", "All 5 pillars at full working intensity", false],
-  ["Tue · Full Cosmos Day", "All 5 pillars at full working intensity", false],
-  ["Wed · Full Cosmos Day", "All 5 pillars at full working intensity", false],
-  ["Thu · Full Cosmos Day", "All 5 pillars at full working intensity", false],
-  ["Fri · Full Cosmos Day", "All 5 pillars at full working intensity", false],
-  ["Sat · Full Cosmos Day", "All 5 pillars at full working intensity", false]
+  ["Mon · Full Pinnacle Day", "All 5 pillars at full working intensity", false],
+  ["Tue · Full Pinnacle Day", "All 5 pillars at full working intensity", false],
+  ["Wed · Full Pinnacle Day", "All 5 pillars at full working intensity", false],
+  ["Thu · Full Pinnacle Day", "All 5 pillars at full working intensity", false],
+  ["Fri · Full Pinnacle Day", "All 5 pillars at full working intensity", false],
+  ["Sat · Full Pinnacle Day", "All 5 pillars at full working intensity", false]
 ];
 
-const KEY = "shadow_monarch_cosmos_v1";
+const KEY = "shadow_monarch_pinnacle_v1";
 const $ = id => document.getElementById(id);
-let state = {records:{}, done:{}, tier:"monarch"};
-let dayIdx = new Date().getDay(), rigs = [];
+let state = {records:{}, done:{}, tier:"monarch", sound:true};
+let dayIdx = new Date().getDay(), rigs = [], audioCtx = null;
 
 const isoToday = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
 $("date").value = isoToday();
+
+function beep(freq=520, dur=.12){
+  if (!state.sound) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = "sine"; o.frequency.value = freq;
+    g.gain.value = .05;
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  }catch{}
+}
 
 // Boundary cosmos particles
 const cv = $("cosmos"), ctx = cv.getContext("2d");
 let stars = [];
 function initCosmos(){
   cv.width = innerWidth; cv.height = innerHeight;
-  const count = Math.min(140, Math.floor((cv.width + cv.height) / 14));
+  const count = Math.min(150, Math.floor((cv.width + cv.height) / 13));
   stars = Array.from({length:count}, () => {
     const edge = Math.random();
     let x, y;
@@ -283,35 +311,4 @@ function cardHTML(name, isDeload){
     </div>
     <details><summary>Execution Cues</summary><ol>${e.c.map(x=>`<li>${x}</li>`).join("")}</ol></details>
     <div class="row-btns">
-      <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.q)}">▶ Tutorial</a>
-      <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.q+' shorts')}">▶ Shorts</a>
-    </div>
-  </article>`;
-}
-
-function renderDay(i){
-  dayIdx = i; rigs = [];
-  [...$("dayNav").children].forEach(b=>b.classList.toggle("on", +b.dataset.d===i));
-  const [title, note, isDeload] = DAYS[i];
-  const groups = [
-    ["1. Strength (All Body Parts)", CORE_DAILY.strength],
-    ["2. Core & Obliques", CORE_DAILY.core],
-    ["3. Stamina & Endurance", CORE_DAILY.endurance],
-    ["4. Flexibility (PNF)", CORE_DAILY.flex],
-    ["5. Facial, Chin Tuck & Jaw", CORE_DAILY.facial]
-  ];
-  let html = `<div class="glass"><h2 class="ex-title" style="text-align:center">${title}</h2><p class="sub">${note}</p></div>`;
-  for (const [label, list] of groups){
-    html += `<div class="sec">${label}</div>` + list.map(n=>cardHTML(n, isDeload)).join("");
-  }
-  $("feed").innerHTML = html;
-  $("feed").querySelectorAll(".ex").forEach(el=>{
-    const name = el.dataset.ex, e = EX[name];
-    const rig = {svg:el.querySelector(".rig"), phase:el.querySelector(".phase"), a:e.a, b:e.b, t:0, dir:1, paused:false, slow:false};
-    rigs.push(rig);
-    el.querySelector(".ex-chk").onchange = ev => { state.done[`${dayIdx}:${name}`]=ev.target.checked; save(); renderHUD(); };
-    el.querySelector(".pause-btn").onclick = ev => { rig.paused=!rig.paused; ev.target.textContent=rig.paused?"Resume":"Pause"; };
-    el.querySelector(".slow-btn").onclick = ev => { rig.slow=!rig.slow; ev.target.classList.toggle("on",rig.slow); };
-    const rb = el.querySelector(".rest-btn");
-    if (rb){ let iv; rb.onclick = () => { clearInterval(iv); const end = Date.now() + (+rb.dataset.r)*1000;
-      const tick = () => { const left = Math.ceil((end-Date.now(
+      <a target="_blank" 
