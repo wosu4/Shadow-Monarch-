@@ -3,98 +3,118 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SYSTEM // SHADOW MONARCH — EXTREME CEILING</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>ATELIER // SHADOW MONARCH — SOVEREIGN ARCHIVE</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:dark;
-  --surface:rgba(9,2,20,.84);--surface-2:rgba(20,5,44,.95);
-  --border:rgba(192,132,252,.36);--accent:#c084fc;--accent-2:#e879f9;
-  --text:#faf5ff;--muted:#baa3e8;--ok:#4ade80;--warn:#fbbf24;
+  --surface:rgba(6,4,12,.92);--surface-2:rgba(14,9,26,.96);
+  --border:rgba(216,196,255,.2);--border-strong:rgba(226,204,255,.42);
+  --accent:#d8b4fe;--accent-2:#e9d5ff;--gold:#d6c3a5;
+  --text:#f6f3fa;--muted:#9f92b8;--ok:#6ee7b7;--warn:#fcd34d;
 }
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100vh;background:#000;color:var(--text);font:400 15px/1.55 Inter,sans-serif;overflow-x:hidden}
+html,body{margin:0;min-height:100vh;background:#000;color:var(--text);font:400 15px/1.6 Inter,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 #cosmos{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 body::before{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background:
-    radial-gradient(ellipse 92% 44% at 50% -6%,rgba(147,51,234,.38),transparent 62%),
-    radial-gradient(ellipse 70% 36% at 50% 106%,rgba(107,33,168,.32),transparent 66%),
-    radial-gradient(circle at 8% 50%,rgba(88,28,135,.2),transparent 42%),
-    radial-gradient(circle at 92% 50%,rgba(168,85,247,.18),transparent 42%);
+    radial-gradient(ellipse 88% 36% at 50% -4%,rgba(126,34,206,.22),transparent 65%),
+    radial-gradient(ellipse 75% 32% at 50% 106%,rgba(88,28,135,.22),transparent 68%),
+    linear-gradient(180deg,rgba(255,255,255,.02),transparent 18%,transparent 82%,rgba(255,255,255,.015));
 }
-main{max-width:660px;margin:0 auto;padding:22px 14px 96px;position:relative;z-index:1}
+main{max-width:660px;margin:0 auto;padding:34px 16px 104px;position:relative;z-index:1}
 .glass{
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  background:linear-gradient(165deg,var(--surface-2),var(--surface));
-  border:1px solid var(--border);border-radius:16px;
-  box-shadow:0 20px 58px rgba(0,0,0,.9),0 0 30px rgba(147,51,234,.2),inset 0 1px 0 rgba(233,213,255,.15);
-  padding:18px;margin:12px 0;position:relative;overflow:hidden
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  background:linear-gradient(180deg,var(--surface-2),var(--surface));
+  border:1px solid var(--border);border-radius:2px;
+  box-shadow:0 28px 70px rgba(0,0,0,.94),inset 0 1px 0 rgba(255,255,255,.08);
+  padding:22px 20px;margin:16px 0;position:relative;overflow:hidden
+}
+.glass::before{
+  content:"";position:absolute;inset:7px;pointer-events:none;
+  border:1px solid rgba(214,195,165,.09)
 }
 .glass::after{
   content:"";position:absolute;inset:0 0 auto 0;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(233,213,255,.9),rgba(192,132,252,.7),transparent)
+  background:linear-gradient(90deg,transparent,rgba(214,195,165,.55),rgba(233,213,255,.65),transparent)
 }
-.tag{font:700 10.5px/1 Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);text-align:center}
+.tag{
+  font:600 10px/1 Inter,sans-serif;letter-spacing:.42em;text-transform:uppercase;
+  color:var(--gold);text-align:center
+}
 h1{
-  font-family:Cinzel,serif;font-weight:900;font-size:clamp(26px,6.5vw,42px);
-  letter-spacing:.16em;text-align:center;margin:8px 0 4px;
-  background:linear-gradient(180deg,#ffffff,#e9d5ff 64%,#c084fc);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 0 24px rgba(168,85,247,.7))
+  font-family:Cinzel,serif;font-weight:700;font-size:clamp(25px,6vw,38px);
+  letter-spacing:.28em;text-align:center;margin:12px 0 6px;
+  background:linear-gradient(180deg,#ffffff 15%,#ede4ff 62%,var(--gold) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent
 }
-.sub{text-align:center;color:var(--muted);font-size:13px;margin:0}
-.hud-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sub{
+  font-family:"Cormorant Garamond",serif;font-style:italic;font-size:16.5px;
+  text-align:center;color:var(--muted);margin:0;letter-spacing:.03em
+}
+.hud-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .rank-pill{
-  font-family:Cinzel,serif;font-weight:900;font-size:15px;padding:6px 13px;border-radius:999px;
-  background:rgba(147,51,234,.26);border:1px solid rgba(233,213,255,.42);color:#fff
+  font-family:Cinzel,serif;font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;
+  padding:7px 14px;border:1px solid var(--border-strong);background:rgba(255,255,255,.03);color:#fff
 }
-.kpi-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.kpi{border:1px solid rgba(192,132,252,.22);border-radius:11px;padding:8px 10px;background:rgba(6,1,15,.72);text-align:center}
-.kpi b{display:block;font-family:Cinzel,serif;font-size:15px;color:#fff}
-.kpi span{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.xp-bar{height:9px;border-radius:999px;background:#06010f;border:1px solid rgba(192,132,252,.28);overflow:hidden;margin:10px 0}
-.xp-bar>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#581c87,#a855f7,#e879f9);box-shadow:0 0 14px #c084fc;transition:width .45s ease}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-button,select,input{font:600 12.5px Inter,sans-serif;color:var(--text)}
+.kpi-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.kpi{border:1px solid rgba(216,196,255,.16);padding:11px 10px;background:rgba(3,2,7,.78);text-align:center}
+.kpi b{display:block;font-family:Cinzel,serif;font-weight:700;font-size:15.5px;color:#fff;letter-spacing:.12em}
+.kpi span{font-size:9.5px;color:var(--muted);letter-spacing:.24em;text-transform:uppercase}
+.xp-bar{height:2px;background:rgba(255,255,255,.1);overflow:hidden;margin:14px 0 12px}
+.xp-bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--accent-2),#fff);transition:width .45s ease}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+button,select,input{font:500 11.5px Inter,sans-serif;color:var(--text)}
 button{
-  background:rgba(13,3,28,.94);border:1px solid rgba(192,132,252,.32);border-radius:11px;
-  padding:10px 12px;cursor:pointer;transition:.18s transform,.18s border-color,.18s background
+  background:rgba(8,5,16,.92);border:1px solid var(--border);border-radius:1px;
+  padding:10px 13px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;
+  transition:.18s border-color,.18s background,.18s color
 }
-button:hover{transform:translateY(-1px);border-color:rgba(233,213,255,.75);background:rgba(88,28,135,.58)}
-button.on,.primary{background:linear-gradient(135deg,#9333ea,#4c1d95);border-color:#f3e8ff;color:#fff;box-shadow:0 0 18px rgba(168,85,247,.35)}
-nav.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
-nav.tabs button{padding:10px 4px;font-size:11.5px}
-nav.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:10px}
-nav.days button{padding:8px 2px;font-size:11px}
+button:hover{border-color:var(--border-strong);background:rgba(255,255,255,.06)}
+button.on,.primary{
+  background:linear-gradient(180deg,rgba(126,34,206,.45),rgba(46,16,101,.65));
+  border-color:var(--gold);color:#fff
+}
+nav.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:18px 0 14px}
+nav.tabs button{padding:11px 4px;font-size:10px;letter-spacing:.18em}
+nav.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px}
+nav.days button{padding:9px 2px;font-size:10px;letter-spacing:.14em}
 .sec{
-  font-family:Cinzel,serif;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;
-  color:#e9d5ff;margin:20px 0 10px;display:flex;align-items:center;gap:10px
+  font-family:Cinzel,serif;font-size:11px;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--gold);margin:24px 0 12px;display:flex;align-items:center;gap:14px
 }
-.sec::before,.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(192,132,252,.55),transparent)}
+.sec::before,.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(214,195,165,.32),transparent)}
+.plan-list{margin:10px 0 0;padding-left:20px;font-size:13.5px;color:var(--text)}
+.plan-list li{margin:6px 0}
+.plan-list li.done{color:var(--ok);text-decoration:line-through;opacity:.75}
 .ex-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.badge{display:inline-block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#d8b4fe;font-weight:700}
-.ex-title{font-family:Cinzel,serif;font-size:17.5px;margin:2px 0;color:#fff}
+.badge{display:inline-block;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.ex-title{font-family:Cinzel,serif;font-weight:700;font-size:17px;letter-spacing:.12em;margin:4px 0 2px;color:#fff}
 .meta{color:var(--muted);font-size:12.5px}
-.chk-wrap{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#f3e8ff;cursor:pointer}
-.chk-wrap input{width:20px;height:20px;accent-color:#c084fc}
-svg.rig{width:100%;max-width:260px;height:112px;display:block;margin:10px auto 4px;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round;filter:drop-shadow(0 0 11px rgba(192,132,252,.85))}
-.phase{text-align:center;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
-.rx{font-family:Cinzel,serif;font-weight:700;color:#f3e8ff;font-size:13.5px;margin:8px 0}
-.row-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.row-btns button,.row-btns a{flex:1;text-align:center;text-decoration:none;border-radius:10px;padding:9px;border:1px solid rgba(192,132,252,.36);background:rgba(10,2,24,.94);color:#f5f0ff;font-size:12px;font-weight:600}
-.row-btns a:hover{background:rgba(107,33,168,.52)}
-details{margin-top:10px;border-top:1px solid rgba(192,132,252,.18);padding-top:8px}
-summary{cursor:pointer;color:#e9d5ff;font-weight:600;font-size:13px}
-ol{margin:6px 0 2px 18px;padding:0;font-size:13px;color:#ede9fe}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk-wrap{display:flex;align-items:center;gap:7px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-2);cursor:pointer}
+.chk-wrap input{width:17px;height:17px;accent-color:var(--gold)}
+svg.rig{width:100%;max-width:260px;height:112px;display:block;margin:12px auto 4px;stroke:#fff;stroke-width:2.1;fill:none;stroke-linecap:round;filter:drop-shadow(0 0 12px rgba(216,180,254,.45))}
+.phase{text-align:center;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.rx{font-family:Cinzel,serif;font-weight:700;letter-spacing:.1em;color:var(--accent-2);font-size:13px;margin:10px 0}
+.row-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row-btns button,.row-btns a{
+  flex:1;text-align:center;text-decoration:none;border-radius:1px;padding:10px;
+  border:1px solid var(--border);background:rgba(5,3,11,.92);color:var(--text);
+  font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:600
+}
+.row-btns a:hover{border-color:var(--gold);background:rgba(255,255,255,.05)}
+details{margin-top:12px;border-top:1px solid rgba(216,196,255,.14);padding-top:10px}
+summary{cursor:pointer;color:var(--gold);font-weight:600;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+ol{margin:8px 0 2px 18px;padding:0;font-size:13px;color:var(--text)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .full{grid-column:1/-1}
-label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
-input,select{background:#04000a;border:1px solid rgba(192,132,252,.34);border-radius:10px;padding:9px 10px}
-.clock{font-family:Cinzel,serif;font-size:48px;text-align:center;color:#fff;text-shadow:0 0 28px rgba(192,132,252,.95);margin:8px 0}
-.msg{text-align:center;font-size:12.5px;color:var(--ok);min-height:18px;margin-top:6px}
-.tile{border:1px solid rgba(192,132,252,.24);border-radius:12px;padding:11px 13px;margin:8px 0;background:rgba(7,1,16,.82)}
-.note-warn{border-left:3px solid var(--warn);padding-left:10px;color:#fde68a;font-size:13px}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+input,select{background:#030207;border:1px solid var(--border);border-radius:1px;padding:10px 11px}
+.clock{font-family:Cinzel,serif;font-size:48px;letter-spacing:.18em;text-align:center;color:#fff;margin:10px 0}
+.msg{text-align:center;font-size:12px;letter-spacing:.08em;color:var(--ok);min-height:18px;margin-top:10px}
+.tile{border:1px solid rgba(216,196,255,.16);padding:12px 14px;margin:9px 0;background:rgba(4,2,9,.86)}
+.note-warn{border-left:2px solid var(--warn);padding-left:12px;color:#fde68a;font-size:13px}
 section.tab{display:none}section.tab.on{display:block}
 @media (max-width:520px){nav.tabs{grid-template-columns:repeat(3,1fr)} .grid2,.kpi-strip{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){#cosmos{display:none} *{animation:none!important;transition:none!important}}
@@ -105,9 +125,9 @@ section.tab{display:none}section.tab.on{display:block}
 <canvas id="cosmos"></canvas>
 <main>
   <header class="glass">
-    <div class="tag">[ SYSTEM · EXTREME CEILING ]</div>
+    <div class="tag">Order of the Sovereign · Private Archive</div>
     <h1>SHADOW MONARCH</h1>
-    <p class="sub">Peak Home Architecture · Pull/Grip, Push/HSPU, Nordic/Leg, Lever Core, Conditioning, PNF &amp; Neck/Jaw</p>
+    <p class="sub">Daily Ceiling Architecture · Strength, Core, Stamina, PNF &amp; Cervical/Jaw Discipline</p>
   </header>
 
   <section class="glass">
@@ -117,7 +137,7 @@ section.tab{display:none}section.tab.on{display:block}
     </div>
     <div class="xp-bar"><i id="xpBar"></i></div>
     <div class="kpi-strip">
-      <div class="kpi"><b id="dayDoneKpi">0/10</b><span>Today's Quests</span></div>
+      <div class="kpi"><b id="dayDoneKpi">0/13</b><span>Today's Quests</span></div>
       <div class="kpi"><b id="streakKpi">0d</b><span>Logged Days</span></div>
       <div class="kpi"><b id="tierKpi">CEILING</b><span>Active Ceiling</span></div>
     </div>
@@ -160,7 +180,7 @@ section.tab{display:none}section.tab.on{display:block}
 
   <section id="vocal" class="tab">
     <div class="glass">
-      <div class="tag">[ BREATH · CO₂ · VOCAL LAB ]</div>
+      <div class="tag">Breath · CO₂ · Vocal Chamber</div>
       <div class="sec">Daily Drill Timer</div>
       <label class="f">Protocol
         <select id="breathMode">
@@ -169,7 +189,7 @@ section.tab{display:none}section.tab.on{display:block}
           <option value="siren">Vocal Siren &amp; Onset (3s In · 6s Glide · 3s Reset)</option>
         </select>
       </label>
-      <div class="meta" id="breathCue" style="text-align:center;margin-top:10px;color:#f3e8ff;font-weight:700">Ready</div>
+      <div class="meta" id="breathCue" style="text-align:center;margin-top:12px;color:#fff;font-weight:600">Ready</div>
       <div class="clock" id="breathClock">00s</div>
       <div class="row-btns">
         <button type="button" class="primary" id="breathStart">Start</button>
@@ -188,9 +208,9 @@ section.tab{display:none}section.tab.on{display:block}
 
   <section id="rules" class="tab">
     <div class="glass">
-      <div class="sec" style="margin-top:0">Ceiling Operating Rules</div>
+      <div class="sec" style="margin-top:0">Operating Charter</div>
       <p><b>Wave Loading, Not Daily Failure:</b> Mon/Tue/Thu/Fri hit peak skill/load; Wed/Sat keep high-output conditioning &amp; PNF; Sun cuts volume 50% so elbows, tendons, and CNS survive.</p>
-      <p class="note-warn"><b>Physiology &amp; Safety Cap:</b> Chin tucks, nasal breathing, and jaw release improve posture, airway habits, and de-bloating—they do not reshape bone. Keep neck isometrics controlled without jerky whips, and never train CO₂ breath holds near water.</p>
+      <p class="note-warn"><b>Physiology &amp; Safety Cap:</b> Posture, nasal breathing, and masseter release improve submental angle, airway habits, and fluid de-bloating—they do not reshape bone. Avoid hard gum marathons (TMJ/asymmetry risk), keep neck isometrics controlled, and never train CO₂ breath holds near water.</p>
     </div>
   </section>
 </main>
@@ -205,307 +225,27 @@ const EX = {
   "Weighted Single-Leg ATG Split": {pillar:"LEGS & HIPS", part:"Quads, Glutes & Ankles", rx:"3x6-8/leg · 120s", extreme:"Heel-Elevated Loaded Split + Single-Leg Thrust", r:120, q:"ATG split squat progression form", a:[112,20,112,44,112,70,112,86,112,102,80,46], b:[94,48,98,70,108,90,78,80,114,102,62,64], c:["Knee tracks past toes in control","Square pelvis","Drive through midfoot"]},
   "Front-Lever Tuck / Negative": {pillar:"CORE & LATS", part:"Anti-Extension & Lats", rx:"4x5-8s hold / 4s lower · 120s", extreme:"One-Leg / Straddle Front Lever Negatives", r:120, q:"front lever progression tutorial", a:[54,84,78,82,130,62,164,40,194,20,58,96], b:[54,84,78,82,148,82,176,82,202,82,58,96], c:["Depress lats hard","Flat horizontal torso","No hip sag"]},
   "Long-Lever Ab-Wheel / Wiper": {pillar:"OBLIQUES & TVA", part:"Deep Core & Serratus", rx:"3x6-10 + 3x8 wipers/side", extreme:"Standing Rollout Negatives + Hanging Wipers", r:90, q:"ab wheel rollout progression form", a:[36,80,60,86,114,92,156,82,194,72,32,64], b:[28,86,52,90,112,94,154,96,196,98,22,96], c:["Pelvis posteriorly tilted","Exhale at end range","Zero lumbar arch"]},
-  "EMOM Thruster / Burpee + Carry": {pillar:"CONDITIONING", part:"VO2 Max & Work Capacity", rx:"12m EMOM: 5 burpees + 30s pack carry", extreme:"18m EMOM: 8 sprawls + heavy 1-arm carry", r:60, q:"EMOM burpee carry conditioning", a:[112,18,112,42,112,68,106,88,118,102,108,10], b:[34,66,60,76,116,82,154,92,190,98,64,100], c:["Smooth nasal/rhythmic cadence","Packed ribs","Locked-in pace"]},
-  "Pancake PNF + Chin/Neck ISO": {pillar:"PNF & POSTURE", part:"Adductors, Spine & Cervical", rx:"2x60s PNF + 3x10s 4-way neck ISO", extreme:"Loaded Jefferson/Pancake PNF + Jaw Release", r:45, q:"pancake PNF stretching isometric neck", a:[106,24,106,48,106,72,106,88,106,102,96,58], b:[96,25,104,48,106,72,106,88,106,102,96,58], c:["Light hand-braced tension","Tongue on palate","Unclench molars"]}
+  "EMOM Thruster / Burpee + Carry": {pillar:"STAMINA & ENDURANCE", part:"VO2 Max & Work Capacity", rx:"12m EMOM: 5 burpees + 30s pack carry", extreme:"18m EMOM: 8 sprawls + heavy 1-arm carry", r:60, q:"EMOM burpee carry conditioning", a:[112,18,112,42,112,68,106,88,118,102,108,10], b:[34,66,60,76,116,82,154,92,190,98,64,100], c:["Smooth nasal/rhythmic cadence","Packed ribs","Locked-in pace"]},
+  "Zone 2 / Tempo Sprint Repeats": {pillar:"STAMINA & ENDURANCE", part:"Aerobic Base & Lactate Flush", rx:"20m steady or 6x30s strides · 60s walk", extreme:"35m tempo + 8x45s hill/stair repeats", r:60, q:"interval sprint conditioning endurance", a:[108,20,106,44,110,70,94,88,128,102,92,40], b:[106,20,104,44,110,70,120,88,88,102,58,32], c:["Tall posture, relaxed jaw","Controlled cadence","Never gas out on rep 1"]},
+  "Pancake PNF + Hip Flexor": {pillar:"FLEXIBILITY (PNF)", part:"Adductors, Hamstrings & Hips", rx:"2x60s PNF · 5s contract/relax", extreme:"3x60s Loaded Pancake + Couch Stretch PNF", r:0, q:"pancake PNF stretching tutorial", a:[104,24,102,48,104,70,84,86,76,102,96,56], b:[98,32,96,54,106,80,138,96,180,100,88,72], c:["Hinge from hips, not lumbar","5s gentle contract, exhale deeper","No sharp joint pinch"]},
+  "Deep Chin Tuck + Cervical ISO": {pillar:"FACIAL & POSTURE", part:"Submental Angle & Neck Align", rx:"3x10 holds (5s) + 4-way neck ISO (6s)", extreme:"3x12 holds + Wall-Backed Posture Reset", r:30, q:"deep neck flexor chin tuck isometric", a:[106,24,106,48,106,72,106,88,106,102,96,58], b:[96,25,104,48,106,72,106,88,106,102,96,58], c:["Glide chin straight back (no nod)","Light hand resistance, zero pain","Nasal breathing only"]},
+  "Masseter Release + Tongue Posture": {pillar:"FACIAL & POSTURE", part:"Jaw Tension & Hyoid Habit", rx:"90s cheek/jaw release + 3x30s palate hold", extreme:"2m buccal/masseter release + Nasal Reset", r:30, q:"masseter jaw release massage tongue posture", a:[106,24,106,48,106,72,106,88,106,102,96,58], b:[104,25,105,48,106,72,106,88,106,102,98,58], c:["Unclench molars, lips sealed","Soft tongue contact—no prying","Improves comfort/bloating, not bone"]}
 };
 
 const CORE_DAILY = {
   strength: ["1-Arm Pull Negative / Archer","Towel / False-Grip Hang","Pseudo-Planche / RTO Dip","Strict Wall / Freestanding HSPU","Nordic Curl Eccentric","Weighted Single-Leg ATG Split"],
   core: ["Front-Lever Tuck / Negative","Long-Lever Ab-Wheel / Wiper"],
-  endurance: ["EMOM Thruster / Burpee + Carry"],
-  flex: ["Pancake PNF + Chin/Neck ISO"]
+  endurance: ["EMOM Thruster / Burpee + Carry","Zone 2 / Tempo Sprint Repeats"],
+  flex: ["Pancake PNF + Hip Flexor"],
+  facial: ["Deep Chin Tuck + Cervical ISO","Masseter Release + Tongue Posture"]
 };
 const ALL_DAILY = Object.values(CORE_DAILY).flat();
 
 const DAYS = [
-  ["Sun · Deload Ceiling", "50% sets & slow tempo for tendons, elbows, and CNS", true],
-  ["Mon · Peak Upper / Skill", "Heavy pulls, grip, levers, and HSPU ceiling", false],
-  ["Tue · Peak Lower / Tendon", "Nordics, ATG splits, and posterior-chain ceiling", false],
-  ["Wed · Engine + PNF Wave", "EMOM conditioning, obliques, and deep PNF", false],
-  ["Thu · Peak Upper / Skill", "Second ceiling exposure with strict tempo", false],
-  ["Fri · Peak Lower / Tendon", "Eccentric leg/hip density & loaded carries", false],
-  ["Sat · Monarch Gauntlet", "Full-pillar check-in, voice/CO2 test, and PNF", false]
-];
-
-const KEY = "shadow_monarch_ceiling_v1";
-const $ = id => document.getElementById(id);
-let state = {records:{}, done:{}, tier:"monarch", sound:true};
-let dayIdx = new Date().getDay(), rigs = [], audioCtx = null;
-
-const isoToday = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
-$("date").value = isoToday();
-
-function beep(freq=520, dur=.12){
-  if (!state.sound) return;
-  try{
-    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === "suspended") audioCtx.resume();
-    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-    o.type = "sine"; o.frequency.value = freq;
-    g.gain.value = .05;
-    o.connect(g); g.connect(audioCtx.destination);
-    o.start(); o.stop(audioCtx.currentTime + dur);
-  }catch{}
-}
-
-const cv = $("cosmos"), ctx = cv.getContext("2d");
-let stars = [];
-function initCosmos(){
-  cv.width = innerWidth; cv.height = innerHeight;
-  const count = Math.min(150, Math.floor((cv.width + cv.height) / 13));
-  stars = Array.from({length:count}, () => {
-    const edge = Math.random();
-    let x, y;
-    if (edge < .35) { x = Math.random()*cv.width; y = Math.random()*95; }
-    else if (edge < .7) { x = Math.random()*cv.width; y = cv.height - Math.random()*95; }
-    else if (edge < .85) { x = Math.random()*75; y = Math.random()*cv.height; }
-    else { x = cv.width - Math.random()*75; y = Math.random()*cv.height; }
-    return {x, y, r: .7 + Math.random()*2.1, vx:(Math.random()-.5)*.22, vy:(Math.random()-.5)*.22, hue: 265 + Math.random()*45, a:.35 + Math.random()*.65};
-  });
-}
-addEventListener("resize", initCosmos); initCosmos();
-function drawCosmos(){
-  ctx.clearRect(0,0,cv.width,cv.height);
-  for (const s of stars){
-    s.x += s.vx; s.y += s.vy;
-    if (s.x < 0) s.x = cv.width; if (s.x > cv.width) s.x = 0;
-    if (s.y < 0) s.y = cv.height; if (s.y > cv.height) s.y = 0;
-    ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
-    ctx.fillStyle = `hsla(${s.hue},95%,76%,${s.a})`;
-    ctx.shadowBlur = 10; ctx.shadowColor = `hsla(${s.hue},90%,60%,.8)`;
-    ctx.fill();
-  }
-  requestAnimationFrame(drawCosmos);
-}
-if (!matchMedia("(prefers-reduced-motion:reduce)").matches) requestAnimationFrame(drawCosmos);
-
-function lerp(a,b,t){ return a.map((v,i)=>v+(b[i]-v)*t); }
-function svgPose(p,ghost){
-  const [hx,hy,sx,sy,hipX,hipY,kx,ky,fx,fy,handX,handY]=p;
-  const col = ghost?"rgba(192,132,252,.22)":"#fff";
-  return `<line x1="14" y1="104" x2="226" y2="104" stroke="rgba(192,132,252,.35)" stroke-width="1.5"/>`+
-    `<line x1="${sx}" y1="${sy}" x2="${hipX}" y2="${hipY}" stroke="${ghost?col:'#e879f9'}" stroke-width="${ghost?2:3.8}"/>`+
-    `<line x1="${hipX}" y1="${hipY}" x2="${kx}" y2="${ky}" stroke="${col}" stroke-width="${ghost?2:3}"/>`+
-    `<line x1="${kx}" y1="${ky}" x2="${fx}" y2="${fy}" stroke="${col}" stroke-width="${ghost?2:3}"/>`+
-    `<line x1="${sx}" y1="${sy}" x2="${handX}" y2="${handY}" stroke="${col}" stroke-width="${ghost?2:3}"/>`+
-    (ghost?"":`<circle cx="${hx}" cy="${hy}" r="8.5" fill="#16052c" stroke="#d8b4fe" stroke-width="2.4"/>`);
-}
-
-function cardHTML(name, isDeload){
-  const e = EX[name], isExt = state.tier==="extreme" && !isDeload;
-  const checked = state.done[`${dayIdx}:${name}`] ? "checked" : "";
-  const rest = e.r ? `<button type="button" class="rest-btn" data-r="${e.r}">Rest ${e.r}s</button>` : "";
-  const rx = isDeload ? "Deload: 2x half-reps · 50% effort" : (isExt ? e.extreme : e.rx);
-  return `<article class="glass ex" data-ex="${name}">
-    <div class="ex-head">
-      <div><span class="badge">${e.pillar} · ${e.part}</span><h3 class="ex-title">${name}</h3></div>
-      <label class="chk-wrap"><input type="checkbox" class="ex-chk" ${checked}>Done</label>
-    </div>
-    <svg class="rig" viewBox="0 0 240 110"></svg>
-    <div class="phase">Eccentric</div>
-    <div class="rx">${rx}</div>
-    <div class="row-btns">
-      <button type="button" class="pause-btn">Pause</button>
-      <button type="button" class="slow-btn">0.5x Slow</button>
-      ${rest}
-    </div>
-    <details><summary>Execution Cues</summary><ol>${e.c.map(x=>`<li>${x}</li>`).join("")}</ol></details>
-    <div class="row-btns">
-      <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.q)}">Form Guide</a>
-    </div>
-  </article>`;
-}
-
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch{} }
-function load(){
-  try{
-    const raw = localStorage.getItem(KEY);
-    if (!raw) return;
-    const p = JSON.parse(raw);
-    state = {
-      records: p.records || {},
-      done: p.done || {},
-      tier: p.tier === "extreme" ? "extreme" : "monarch",
-      sound: p.sound !== false
-    };
-  }catch{}
-}
-
-function totalXP(){
-  const doneCount = Object.values(state.done).filter(Boolean).length;
-  const logCount = Object.keys(state.records).length;
-  return doneCount * 40 + logCount * 140;
-}
-
-function renderHUD(){
-  const xp = totalXP();
-  const level = Math.floor(xp / 600) + 1;
-  const into = xp % 600;
-  const ranks = ["E-Rank","D-Rank","C-Rank","B-Rank","A-Rank","S-Rank","National","Monarch"];
-  const rank = ranks[Math.min(ranks.length - 1, Math.floor((level - 1) / 3))];
-  const doneToday = ALL_DAILY.filter(n => state.done[`${dayIdx}:${n}`]).length;
-  $("rankText").textContent = `${rank} · Lv.${level}`;
-  $("xpText").textContent = `${into} / 600 XP`;
-  $("xpBar").style.width = `${(into / 600) * 100}%`;
-  $("dayDoneKpi").textContent = `${doneToday}/${ALL_DAILY.length}`;
-  $("streakKpi").textContent = `${Object.keys(state.records).length}d`;
-  $("tierKpi").textContent = state.tier === "extreme" ? "MAX" : "CEILING";
-  $("soundToggle").textContent = state.sound ? "Cue Audio: On" : "Cue Audio: Off";
-  $("soundToggle").classList.toggle("on", state.sound);
-  document.querySelectorAll("[data-tier]").forEach(b => b.classList.toggle("on", b.dataset.tier === state.tier));
-}
-
-function renderDay(i){
-  dayIdx = i; rigs = [];
-  [...$("dayNav").children].forEach(b => b.classList.toggle("on", +b.dataset.d === i));
-  const [title, note, isDeload] = DAYS[i];
-  const groups = [
-    ["1. Peak Strength, Grip & Tendon", CORE_DAILY.strength],
-    ["2. Lever Core & Obliques", CORE_DAILY.core],
-    ["3. Conditioning & Carry", CORE_DAILY.endurance],
-    ["4. PNF & Neck/Jaw Posture", CORE_DAILY.flex]
-  ];
-  let html = `<div class="glass"><h2 class="ex-title" style="text-align:center">${title}</h2><p class="sub">${note}</p></div>`;
-  for (const [label, list] of groups){
-    html += `<div class="sec">${label}</div>` + list.map(n => cardHTML(n, isDeload)).join("");
-  }
-  $("feed").innerHTML = html;
-  $("feed").querySelectorAll(".ex").forEach(el => {
-    const name = el.dataset.ex, e = EX[name];
-    const rig = {svg:el.querySelector(".rig"), phase:el.querySelector(".phase"), a:e.a, b:e.b, t:0, dir:1, paused:false, slow:false};
-    rigs.push(rig);
-    el.querySelector(".ex-chk").onchange = ev => { state.done[`${dayIdx}:${name}`] = ev.target.checked; save(); renderHUD(); };
-    el.querySelector(".pause-btn").onclick = ev => { rig.paused = !rig.paused; ev.target.textContent = rig.paused ? "Resume" : "Pause"; };
-    el.querySelector(".slow-btn").onclick = ev => { rig.slow = !rig.slow; ev.target.classList.toggle("on", rig.slow); };
-    const rb = el.querySelector(".rest-btn");
-    if (rb){
-      let iv;
-      rb.onclick = () => {
-        clearInterval(iv);
-        const total = +rb.dataset.r;
-        const end = Date.now() + total * 1000;
-        const tick = () => {
-          const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
-          rb.textContent = left ? `Rest ${left}s` : `Rest ${total}s`;
-          $("statusMsg").textContent = left ? `${name}: ${left}s rest remaining` : `${name}: rest complete`;
-          if (!left){ clearInterval(iv); beep(740, .18); }
-        };
-        tick();
-        iv = setInterval(tick, 250);
-      };
-    }
-  });
-}
-
-function renderMatrix(){
-  $("matrixFeed").innerHTML = `<div class="sec" style="margin-top:0">Ceiling Exercise Matrix</div>` +
-    Object.entries(EX).map(([name, e]) =>
-      `<div class="tile"><b>${name}</b> · <span class="meta">${e.pillar} (${e.part})</span><div class="meta">${e.rx} · Max: ${e.extreme}</div></div>`
-    ).join("");
-}
-
-function renderHistory(){
-  const entries = Object.entries(state.records).sort((a,b) => b[0].localeCompare(a[0]));
-  $("hist").innerHTML = `<div class="sec" style="margin-top:0">Logged Sessions</div>` + (
-    entries.length
-      ? entries.map(([d, r]) => `<div class="tile"><b>${d}</b> — Pull/Lever: ${r.pu||0} · Push/HSPU: ${r.ro||0} · BW: ${r.w||"—"}kg · CO₂: ${r.co2||0}s</div>`).join("")
-      : `<p class="meta">No sessions claimed yet.</p>`
-  );
-}
-
-function animRigs(){
-  for (const rig of rigs){
-    if (!rig.paused){
-      const step = rig.slow ? 0.012 : 0.024;
-      rig.t += rig.dir * step;
-      if (rig.t >= 1){ rig.t = 1; rig.dir = -1; }
-      if (rig.t <= 0){ rig.t = 0; rig.dir = 1; }
-      rig.phase.textContent = rig.dir < 0 ? "Eccentric" : "Concentric";
-    }
-    const pose = lerp(rig.a, rig.b, rig.t);
-    rig.svg.innerHTML = svgPose(rig.a, true) + svgPose(pose, false);
-  }
-  requestAnimationFrame(animRigs);
-}
-
-const MODES = {
-  co2: [["Inhale (Nose)",4],["Hold",4],["Exhale (Slow)",8],["Hold Empty",2]],
-  farinelli: [["Inhale",4],["Hold",8],["Hiss / Tone",12]],
-  siren: [["Inhale",3],["Vocal Glide",6],["Reset",3]]
-};
-let bTimer = null, bPhase = 0, bLeft = 0;
-function stopBreath(){ clearInterval(bTimer); bTimer = null; $("breathCue").textContent = "Ready"; $("breathClock").textContent = "00s"; }
-function stepBreath(){
-  const seq = MODES[$("breathMode").value];
-  const [label, secs] = seq[bPhase % seq.length];
-  bLeft = secs;
-  $("breathCue").textContent = label;
-  $("breathClock").textContent = `${String(bLeft).padStart(2,"0")}s`;
-  beep(560, .09);
-  clearInterval(bTimer);
-  bTimer = setInterval(() => {
-    bLeft -= 1;
-    if (bLeft <= 0){ bPhase += 1; stepBreath(); return; }
-    $("breathClock").textContent = `${String(bLeft).padStart(2,"0")}s`;
-  }, 1000);
-}
-$("breathStart").onclick = () => { bPhase = 0; stepBreath(); };
-$("breathStop").onclick = stopBreath;
-
-document.querySelectorAll("nav.tabs button").forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b === btn));
-    document.querySelectorAll("section.tab").forEach(s => s.classList.toggle("on", s.id === btn.dataset.tab));
-  };
-});
-$("dayNav").innerHTML = DAYS.map(([label], i) => `<button type="button" data-d="${i}">${label.slice(0,3)}</button>`).join("");
-$("dayNav").querySelectorAll("button").forEach(b => { b.onclick = () => { renderDay(+b.dataset.d); renderHUD(); }; });
-document.querySelectorAll("[data-tier]").forEach(btn => { btn.onclick = () => { state.tier = btn.dataset.tier; save(); renderDay(dayIdx); renderHUD(); }; });
-$("soundToggle").onclick = () => { state.sound = !state.sound; save(); renderHUD(); };
-$("printBtn").onclick = () => window.print();
-
-$("logForm").onsubmit = e => {
-  e.preventDefault();
-  const d = $("date").value;
-  if (!d) return;
-  state.records[d] = { pu:+$("pu").value, ro:+$("ro").value, w:+$("w").value, co2:+$("co2").value };
-  save(); renderHUD(); renderHistory();
-  $("statusMsg").textContent = `Claimed XP for ${d}`;
-};
-$("waCopy").onclick = async () => {
-  const txt = `Shadow Monarch Ceiling · ${$("rankText").textContent} · ${$("dayDoneKpi").textContent} quests · ${$("streakKpi").textContent}`;
-  try{ await navigator.clipboard.writeText(txt); $("statusMsg").textContent = "Copied summary to clipboard"; }
-  catch{ $("statusMsg").textContent = txt; }
-};
-$("exportBtn").onclick = () => {
-  const blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a"); a.href = url; a.download = "shadow-monarch-ceiling.json"; a.click();
-  URL.revokeObjectURL(url);
-};
-$("importBtn").onclick = () => $("importFile").click();
-$("importFile").onchange = async e => {
-  const file = e.target.files?.[0];
-  if (!file) return;
-  try{
-    const p = JSON.parse(await file.text());
-    state = {
-      records: p.records || {},
-      done: p.done || {},
-      tier: p.tier === "extreme" ? "extreme" : "monarch",
-      sound: p.sound !== false
-    };
-    save(); renderDay(dayIdx); renderHUD(); renderHistory();
-    $("statusMsg").textContent = "Imported JSON backup";
-  }catch{ $("statusMsg").textContent = "Invalid JSON file"; }
-};
-
-load();
-renderDay(dayIdx);
-renderHUD();
-renderMatrix();
-renderHistory();
-if (!matchMedia("(prefers-reduced-motion:reduce)").matches) requestAnimationFrame(animRigs);
-</script>
-</body>
-</html>
+  ["Sun · Deload Ceiling", "50% sets & slow tempo for tendons, elbows, and CNS", true, ["Deep Chin Tuck + Cervical ISO","Masseter Release + Tongue Posture","Pancake PNF + Hip Flexor","Zone 2 / Tempo Sprint Repeats"]],
+  ["Mon · Peak Upper / Skill", "Heavy pulls, grip, levers, HSPU + daily posture & stamina", false, ["1-Arm Pull Negative / Archer","Pseudo-Planche / RTO Dip","Strict Wall / Freestanding HSPU","Deep Chin Tuck + Cervical ISO","EMOM Thruster / Burpee + Carry"]],
+  ["Tue · Peak Lower / Tendon", "Nordics, ATG splits, core + endurance & jaw/neck reset", false, ["Nordic Curl Eccentric","Weighted Single-Leg ATG Split","Long-Lever Ab-Wheel / Wiper","Masseter Release + Tongue Posture","Zone 2 / Tempo Sprint Repeats"]],
+  ["Wed · Stamina, PNF & Posture", "Endurance intervals, oblique levers, PNF & cervical work", false, ["EMOM Thruster / Burpee + Carry","Zone 2 / Tempo Sprint Repeats","Pancake PNF + Hip Flexor","Deep Chin Tuck + Cervical ISO"]],
+  ["Thu · Peak Upper / Skill", "Second ceiling upper wave + posture & breathing", false, ["Towel / False-Grip Hang","1-Arm Pull Negative / Archer","Front-Lever Tuck / Negative","Masseter Release + Tongue Posture"]],
+  ["Fri · Peak Lower / Tendon", "Eccentric leg/hip density, carries + PNF & chin tucks", false, ["Weighted Single-Leg ATG Split","Nordic Curl Eccentric","EMOM Thruster / Burpee + Carry","Deep Chin Tuck + Cervical ISO"]],
+  ["Sat · Monarch Gauntlet", "Full-pillar check-in, sprints, PNF, voice/CO2 & posture", false, ["1-Arm Pull Negative / Archer","Zone 2 / Tempo Sprint Repeats","Pancake PNF + Hip Flexor","Deep Chin Tuck + Cervical ISO","Masseter Release + Tong
