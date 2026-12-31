@@ -3,185 +3,286 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ATELIER // SHADOW MONARCH — SOVEREIGN ARCHIVE</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>SHADOW MONARCH — SYSTEM</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:dark;
-  --surface:rgba(6,4,12,.92);--surface-2:rgba(14,9,26,.96);
-  --border:rgba(216,196,255,.2);--border-strong:rgba(226,204,255,.42);
-  --accent:#d8b4fe;--accent-2:#e9d5ff;--gold:#d6c3a5;
-  --text:#f6f3fa;--muted:#9f92b8;--ok:#6ee7b7;--warn:#fcd34d;
+  --bg:#000000;
+  --panel:#09090d;
+  --panel-2:#111018;
+  --line:rgba(255,255,255,.14);
+  --line-v:rgba(168,85,247,.38);
+  --text:#ffffff;
+  --muted:#a1a1aa;
+  --violet:#a855f7;
+  --violet-hi:#d8b4fe;
+  --indigo:#6366f1;
 }
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100vh;background:#000;color:var(--text);font:400 15px/1.6 Inter,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+html,body{
+  margin:0;min-height:100vh;background:var(--bg);color:var(--text);
+  font:400 15px/1.6 Inter,-apple-system,BlinkMacSystemFont,sans-serif;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased
+}
 #cosmos{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-body::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+.aura{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
   background:
-    radial-gradient(ellipse 88% 36% at 50% -4%,rgba(126,34,206,.22),transparent 65%),
-    radial-gradient(ellipse 75% 32% at 50% 106%,rgba(88,28,135,.22),transparent 68%),
-    linear-gradient(180deg,rgba(255,255,255,.02),transparent 18%,transparent 82%,rgba(255,255,255,.015));
+    radial-gradient(ellipse 68% 48% at 76% 18%,rgba(139,92,246,.28),transparent 62%),
+    radial-gradient(ellipse 55% 42% at 62% 28%,rgba(99,102,241,.18),transparent 65%),
+    radial-gradient(ellipse 80% 35% at 50% 105%,rgba(126,34,206,.2),transparent 70%)
 }
-main{max-width:660px;margin:0 auto;padding:34px 16px 104px;position:relative;z-index:1}
-.glass{
-  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
-  background:linear-gradient(180deg,var(--surface-2),var(--surface));
-  border:1px solid var(--border);border-radius:2px;
-  box-shadow:0 28px 70px rgba(0,0,0,.94),inset 0 1px 0 rgba(255,255,255,.08);
-  padding:22px 20px;margin:16px 0;position:relative;overflow:hidden
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+
+/* Topbar */
+header.nav{
+  position:sticky;top:0;z-index:20;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(0,0,0,.78);border-bottom:1px solid var(--line)
 }
-.glass::before{
-  content:"";position:absolute;inset:7px;pointer-events:none;
-  border:1px solid rgba(214,195,165,.09)
+.nav-in{
+  max-width:1080px;margin:0 auto;padding:14px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap
 }
-.glass::after{
-  content:"";position:absolute;inset:0 0 auto 0;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(214,195,165,.55),rgba(233,213,255,.65),transparent)
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:15px}
+.brand-mark{
+  width:20px;height:20px;border-radius:6px;
+  background:linear-gradient(135deg,#fff 0%,var(--violet-hi) 45%,var(--violet) 100%);
+  box-shadow:0 0 18px rgba(168,85,247,.65)
 }
-.tag{
-  font:600 10px/1 Inter,sans-serif;letter-spacing:.42em;text-transform:uppercase;
-  color:var(--gold);text-align:center
+.nav-links{display:flex;gap:6px;flex-wrap:wrap}
+.nav-links button{
+  background:transparent;border:1px solid transparent;color:var(--muted);
+  padding:7px 11px;border-radius:8px;font:500 13px Inter,sans-serif;cursor:pointer
 }
-h1{
-  font-family:Cinzel,serif;font-weight:700;font-size:clamp(25px,6vw,38px);
-  letter-spacing:.28em;text-align:center;margin:12px 0 6px;
-  background:linear-gradient(180deg,#ffffff 15%,#ede4ff 62%,var(--gold) 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent
+.nav-links button:hover,.nav-links button.on{color:#fff;background:rgba(255,255,255,.07);border-color:var(--line)}
+.nav-cta{display:flex;gap:8px;align-items:center}
+
+/* Buttons */
+button,select,input{font:500 13px Inter,sans-serif;color:var(--text)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:10px 16px;border-radius:8px;border:1px solid var(--line);
+  background:rgba(255,255,255,.06);color:#fff;cursor:pointer;text-decoration:none;
+  transition:.16s border-color,.16s background,.16s transform
 }
-.sub{
-  font-family:"Cormorant Garamond",serif;font-style:italic;font-size:16.5px;
-  text-align:center;color:var(--muted);margin:0;letter-spacing:.03em
+.btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.32)}
+.btn.white{background:#fff;color:#000;border-color:#fff;font-weight:600}
+.btn.white:hover{background:#ede9fe;border-color:#ede9fe}
+.btn.on{background:rgba(168,85,247,.22);border-color:var(--line-v);color:#fff}
+
+/* Hero */
+.hero{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;
+  padding:52px 0 28px
+}
+.hero h1{
+  margin:0 0 14px;font-size:clamp(36px,5.6vw,58px);line-height:1.04;
+  letter-spacing:-.035em;font-weight:700;color:#fff
+}
+.hero p{margin:0 0 24px;color:var(--muted);font-size:15.5px;max-width:46ch}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.orb-wrap{position:relative;display:grid;place-items:center;min-height:280px}
+.orb-svg{
+  width:100%;max-width:400px;height:auto;
+  filter:drop-shadow(0 0 38px rgba(139,92,246,.55)) drop-shadow(0 0 72px rgba(99,102,241,.28))
+}
+
+/* Strip */
+.strip{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:12px;
+  padding:18px 0 34px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px
+}
+.strip div{padding:10px 12px;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:rgba(255,255,255,.02)}
+.strip b{display:block;color:#fff;font-size:13px;margin-bottom:2px}
+
+/* HUD Bar */
+.hud{
+  margin:24px 0 18px;padding:18px 20px;border-radius:14px;
+  border:1px solid var(--line);background:linear-gradient(180deg,var(--panel-2),var(--panel))
 }
 .hud-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.rank-pill{
-  font-family:Cinzel,serif;font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;
-  padding:7px 14px;border:1px solid var(--border-strong);background:rgba(255,255,255,.03);color:#fff
+.pill{
+  padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:600;
+  border:1px solid var(--line-v);background:rgba(168,85,247,.16);color:#f3e8ff
 }
-.kpi-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.kpi{border:1px solid rgba(216,196,255,.16);padding:11px 10px;background:rgba(3,2,7,.78);text-align:center}
-.kpi b{display:block;font-family:Cinzel,serif;font-weight:700;font-size:15.5px;color:#fff;letter-spacing:.12em}
-.kpi span{font-size:9.5px;color:var(--muted);letter-spacing:.24em;text-transform:uppercase}
-.xp-bar{height:2px;background:rgba(255,255,255,.1);overflow:hidden;margin:14px 0 12px}
-.xp-bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--accent-2),#fff);transition:width .45s ease}
-.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-button,select,input{font:500 11.5px Inter,sans-serif;color:var(--text)}
-button{
-  background:rgba(8,5,16,.92);border:1px solid var(--border);border-radius:1px;
-  padding:10px 13px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;
-  transition:.18s border-color,.18s background,.18s color
+.xp-track{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin:14px 0}
+.xp-track>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--indigo),var(--violet),var(--violet-hi));transition:width .35s ease}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.kpi{padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#050508}
+.kpi b{display:block;font-size:17px;color:#fff}
+.kpi span{font-size:11.5px;color:var(--muted)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.msg{margin-top:10px;font-size:12.5px;color:var(--violet-hi);min-height:18px}
+
+/* Day Switcher & Sections */
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0 18px}
+.days button{padding:9px 4px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:12px}
+.days button.on{background:#fff;color:#000;border-color:#fff;font-weight:700}
+
+.sec-title{
+  margin:28px 0 12px;font-size:12px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--violet-hi);display:flex;align-items:center;gap:12px
 }
-button:hover{border-color:var(--border-strong);background:rgba(255,255,255,.06)}
-button.on,.primary{
-  background:linear-gradient(180deg,rgba(126,34,206,.45),rgba(46,16,101,.65));
-  border-color:var(--gold);color:#fff
+.sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.card{
+  padding:20px;border-radius:14px;margin:12px 0;
+  border:1px solid var(--line);background:linear-gradient(180deg,var(--panel-2),var(--panel))
 }
-nav.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:18px 0 14px}
-nav.tabs button{padding:11px 4px;font-size:10px;letter-spacing:.18em}
-nav.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px}
-nav.days button{padding:9px 2px;font-size:10px;letter-spacing:.14em}
-.sec{
-  font-family:Cinzel,serif;font-size:11px;letter-spacing:.32em;text-transform:uppercase;
-  color:var(--gold);margin:24px 0 12px;display:flex;align-items:center;gap:14px
-}
-.sec::before,.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(214,195,165,.32),transparent)}
-.plan-list{margin:10px 0 0;padding-left:20px;font-size:13.5px;color:var(--text)}
+.card.prio{border-color:var(--line-v);box-shadow:0 0 0 1px rgba(168,85,247,.16)}
+.plan-list{margin:10px 0 14px;padding-left:20px;color:#f4f4f5;font-size:14px}
 .plan-list li{margin:6px 0}
-.plan-list li.done{color:var(--ok);text-decoration:line-through;opacity:.75}
+.plan-list li.done{color:var(--muted);text-decoration:line-through}
+
 .ex-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.badge{display:inline-block;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:600}
-.ex-title{font-family:Cinzel,serif;font-weight:700;font-size:17px;letter-spacing:.12em;margin:4px 0 2px;color:#fff}
-.meta{color:var(--muted);font-size:12.5px}
-.chk-wrap{display:flex;align-items:center;gap:7px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-2);cursor:pointer}
-.chk-wrap input{width:17px;height:17px;accent-color:var(--gold)}
-svg.rig{width:100%;max-width:260px;height:112px;display:block;margin:12px auto 4px;stroke:#fff;stroke-width:2.1;fill:none;stroke-linecap:round;filter:drop-shadow(0 0 12px rgba(216,180,254,.45))}
-.phase{text-align:center;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
-.rx{font-family:Cinzel,serif;font-weight:700;letter-spacing:.1em;color:var(--accent-2);font-size:13px;margin:10px 0}
-.row-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.row-btns button,.row-btns a{
-  flex:1;text-align:center;text-decoration:none;border-radius:1px;padding:10px;
-  border:1px solid var(--border);background:rgba(5,3,11,.92);color:var(--text);
-  font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:600
+.badge{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--violet-hi)}
+.ex-title{margin:4px 0 2px;font-size:19px;letter-spacing:-.02em}
+.meta{color:var(--muted);font-size:13px}
+.chk{display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;color:#fff}
+.chk input{width:18px;height:18px;accent-color:var(--violet)}
+
+svg.rig{
+  width:100%;max-width:260px;height:112px;display:block;margin:12px auto 4px;
+  stroke:#fff;stroke-width:2.3;fill:none;stroke-linecap:round;
+  filter:drop-shadow(0 0 12px rgba(168,85,247,.65))
 }
-.row-btns a:hover{border-color:var(--gold);background:rgba(255,255,255,.05)}
-details{margin-top:12px;border-top:1px solid rgba(216,196,255,.14);padding-top:10px}
-summary{cursor:pointer;color:var(--gold);font-weight:600;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
-ol{margin:8px 0 2px 18px;padding:0;font-size:13px;color:var(--text)}
+.phase{text-align:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--violet-hi)}
+.rx{margin:10px 0;font-size:13.5px;font-weight:600;color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row .btn{flex:1;min-width:110px}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-size:13px;font-weight:600;color:#e4e4e7}
+ol{margin:8px 0 2px 18px;padding:0;font-size:13.5px;color:var(--muted)}
+
+/* Forms & Lab */
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .full{grid-column:1/-1}
-label.f{display:flex;flex-direction:column;gap:5px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-input,select{background:#030207;border:1px solid var(--border);border-radius:1px;padding:10px 11px}
-.clock{font-family:Cinzel,serif;font-size:48px;letter-spacing:.18em;text-align:center;color:#fff;margin:10px 0}
-.msg{text-align:center;font-size:12px;letter-spacing:.08em;color:var(--ok);min-height:18px;margin-top:10px}
-.tile{border:1px solid rgba(216,196,255,.16);padding:12px 14px;margin:9px 0;background:rgba(4,2,9,.86)}
-.note-warn{border-left:2px solid var(--warn);padding-left:12px;color:#fde68a;font-size:13px}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}
+input,select{background:#040407;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.clock{font-size:52px;font-weight:700;letter-spacing:-.04em;text-align:center;margin:12px 0;color:#fff}
+.tile{padding:13px 15px;border-radius:10px;border:1px solid var(--line);background:#050508;margin:9px 0}
+.warn{border-left:2px solid var(--violet);padding-left:12px;color:#e9d5ff;font-size:13.5px}
+
 section.tab{display:none}section.tab.on{display:block}
-@media (max-width:520px){nav.tabs{grid-template-columns:repeat(3,1fr)} .grid2,.kpi-strip{grid-template-columns:1fr}}
+footer{padding:44px 0 72px;color:var(--muted);font-size:13px;text-align:center}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:32px}
+  .strip{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .grid2,.kpis{grid-template-columns:1fr}
+  .days{grid-template-columns:repeat(4,1fr)}
+}
 @media (prefers-reduced-motion:reduce){#cosmos{display:none} *{animation:none!important;transition:none!important}}
-@media print{#cosmos,nav,.chips,.row-btns,.chk-wrap,#logForm{display:none!important} section.tab{display:block!important}}
 </style>
 </head>
 <body>
 <canvas id="cosmos"></canvas>
-<main>
-  <header class="glass">
-    <div class="tag">Order of the Sovereign · Private Archive</div>
-    <h1>SHADOW MONARCH</h1>
-    <p class="sub">Daily Ceiling Architecture · Strength, Core, Stamina, PNF &amp; Cervical/Jaw Discipline</p>
-  </header>
+<div class="aura"></div>
 
-  <section class="glass">
+<header class="nav">
+  <div class="nav-in">
+    <div class="brand"><span class="brand-mark"></span>SHADOW MONARCH</div>
+    <nav class="nav-links" aria-label="Sections">
+      <button type="button" data-tab="train" class="on">Quests</button>
+      <button type="button" data-tab="matrix">All Parts</button>
+      <button type="button" data-tab="vocal">Voice / CO₂</button>
+      <button type="button" data-tab="records">Log</button>
+      <button type="button" data-tab="rules">Rules</button>
+    </nav>
+    <div class="nav-cta">
+      <button type="button" class="btn" id="exportBtn">Export</button>
+      <a class="btn white" href="#console">Open HUD</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Ceiling training for every system</h1>
+      <p>Peak home strength, eccentric tendons, lever core, conditioning, PNF, cervical/jaw discipline, and vocal CO₂ timers—structured around what to execute today[span_3](start_span)[span_3](end_span).</p>
+      <div class="hero-actions">
+        <a class="btn white" href="#console" id="heroStart">Start today's quest</a>
+        <button type="button" class="btn" id="heroMatrix">View exercise matrix</button>
+      </div>
+    </div>
+    <div class="orb-wrap" aria-hidden="true">
+      <svg class="orb-svg" viewBox="0 0 420 340">
+        <defs>
+          <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f5d0fe"/>
+            <stop offset="45%" stop-color="#a855f7"/>
+            <stop offset="100%" stop-color="#4338ca"/>
+          </linearGradient>
+          <linearGradient id="g2" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#c4b5fd"/>
+            <stop offset="55%" stop-color="#7e22ce"/>
+            <stop offset="100%" stop-color="#1e1b4b"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="210" cy="170" rx="126" ry="74" transform="rotate(-24 210 170)" fill="none" stroke="url(#g1)" stroke-width="26" opacity=".92"/>
+        <ellipse cx="210" cy="170" rx="108" ry="126" transform="rotate(32 210 170)" fill="none" stroke="url(#g2)" stroke-width="20" opacity=".82"/>
+        <circle cx="210" cy="170" r="56" fill="rgba(168,85,247,.08)" stroke="rgba(233,213,255,.35)" stroke-width="1.2"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="Pillars">
+    <div><b>Strength &amp; Grip</b>1-arm negatives, HSPU, RTO</div>
+    <div><b>Posterior Chain</b>Nordics &amp; ATG splits</div>
+    <div><b>Lever Core</b>Front lever &amp; rollouts</div>
+    <div><b>Stamina &amp; PNF</b>EMOM, sprints &amp; splits</div>
+    <div><b>Cervical &amp; Voice</b>Chin tucks, jaw &amp; CO₂</div>
+  </section>
+
+  <section class="hud" id="console">
     <div class="hud-top">
-      <div class="rank-pill" id="rankText">E-Rank · Lv.1</div>
+      <div class="pill" id="rankText">E-Rank · Lv.1</div>
       <div class="meta" id="xpText">0 / 600 XP</div>
     </div>
-    <div class="xp-bar"><i id="xpBar"></i></div>
-    <div class="kpi-strip">
+    <div class="xp-track"><i id="xpBar"></i></div>
+    <div class="kpis">
       <div class="kpi"><b id="dayDoneKpi">0/13</b><span>Today's Quests</span></div>
       <div class="kpi"><b id="streakKpi">0d</b><span>Logged Days</span></div>
       <div class="kpi"><b id="tierKpi">CEILING</b><span>Active Ceiling</span></div>
     </div>
-    <div class="chips">
-      <button type="button" data-tier="monarch" class="on">Ceiling (1 RIR)</button>
-      <button type="button" data-tier="extreme">Max Skill / Load</button>
-      <button type="button" id="soundToggle" class="on">Cue Audio: On</button>
-      <button type="button" id="waCopy">Share Log</button>
-      <button type="button" id="exportBtn">Export JSON</button>
-      <button type="button" id="importBtn">Import JSON</button>
-      <button type="button" id="printBtn">Print / PDF</button>
+    <div class="toolbar">
+      <button type="button" class="btn on" data-tier="monarch">Ceiling (1 RIR)</button>
+      <button type="button" class="btn" data-tier="extreme">Max Skill / Load</button>
+      <button type="button" class="btn on" id="soundToggle">Cue Audio: On</button>
+      <button type="button" class="btn" id="waCopy">Share Log</button>
+      <button type="button" class="btn" id="importBtn">Import JSON</button>
+      <button type="button" class="btn" id="printBtn">Print / PDF</button>
       <input type="file" id="importFile" accept="application/json" hidden>
     </div>
     <div class="msg" id="statusMsg"></div>
   </section>
 
-  <nav class="tabs">
-    <button data-tab="train" class="on">Quests</button>
-    <button data-tab="matrix">All Parts</button>
-    <button data-tab="vocal">Voice/CO₂</button>
-    <button data-tab="records">Log</button>
-    <button data-tab="rules">Rules</button>
-  </nav>
-
   <section id="train" class="tab on">
-    <nav class="days" id="dayNav"></nav>
+    <nav class="days" id="dayNav" aria-label="Days of week"></nav>
     <div id="feed"></div>
-    <form class="glass grid2" id="logForm">
-      <div class="sec full" style="margin:0">Claim Daily Quest XP</div>
+    <form class="card grid2" id="logForm">
+      <div class="sec-title full" style="margin:0">Claim Daily Quest XP</div>
       <label class="f full">Date<input type="date" id="date" required></label>
       <label class="f">Pull / Lever Reps<input type="number" id="pu" min="0"></label>
       <label class="f">Push / HSPU Reps<input type="number" id="ro" min="0"></label>
       <label class="f">Bodyweight (kg)<input type="number" id="w" min="0" step="0.1"></label>
       <label class="f">Max CO₂ Hold (s)<input type="number" id="co2" min="0"></label>
-      <button type="submit" class="primary full">Claim XP</button>
+      <button type="submit" class="btn white full">Claim XP</button>
     </form>
   </section>
 
-  <section id="matrix" class="tab"><div class="glass" id="matrixFeed"></div></section>
+  <section id="matrix" class="tab"><div class="card" id="matrixFeed"></div></section>
 
   <section id="vocal" class="tab">
-    <div class="glass">
-      <div class="tag">Breath · CO₂ · Vocal Chamber</div>
-      <div class="sec">Daily Drill Timer</div>
+    <div class="card">
+      <div class="badge">Breath · CO₂ · Vocal Lab</div>
+      <div class="sec-title">Daily Drill Timer</div>
       <label class="f">Protocol
         <select id="breathMode">
           <option value="co2">CO₂ Tolerance (4s In · 4s Hold · 8s Out · 2s Hold)</option>
@@ -189,30 +290,32 @@ section.tab{display:none}section.tab.on{display:block}
           <option value="siren">Vocal Siren &amp; Onset (3s In · 6s Glide · 3s Reset)</option>
         </select>
       </label>
-      <div class="meta" id="breathCue" style="text-align:center;margin-top:12px;color:#fff;font-weight:600">Ready</div>
+      <div class="phase" id="breathCue" style="margin-top:14px">Ready</div>
       <div class="clock" id="breathClock">00s</div>
-      <div class="row-btns">
-        <button type="button" class="primary" id="breathStart">Start</button>
-        <button type="button" id="breathStop">Stop</button>
+      <div class="row">
+        <button type="button" class="btn white" id="breathStart">Start</button>
+        <button type="button" class="btn" id="breathStop">Stop</button>
       </div>
-      <div class="sec">Voice Exercise Links</div>
-      <div class="row-btns">
-        <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=straw+phonation+vocal+warm+up+sirens">Straw Sirens</a>
-        <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=farinelli+breathing+exercise+singing">Farinelli Drill</a>
-        <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=diaphragmatic+breathing+singing+support">Vocal Support</a>
+      <div class="sec-title">Voice Exercise Links</div>
+      <div class="row">
+        <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=straw+phonation+vocal+warm+up+sirens">Straw Sirens</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=farinelli+breathing+exercise+singing">Farinelli Drill</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=diaphragmatic+breathing+singing+support">Vocal Support</a>
       </div>
     </div>
   </section>
 
-  <section id="records" class="tab"><div class="glass" id="hist"></div></section>
+  <section id="records" class="tab"><div class="card" id="hist"></div></section>
 
   <section id="rules" class="tab">
-    <div class="glass">
-      <div class="sec" style="margin-top:0">Operating Charter</div>
-      <p><b>Wave Loading, Not Daily Failure:</b> Mon/Tue/Thu/Fri hit peak skill/load; Wed/Sat keep high-output conditioning &amp; PNF; Sun cuts volume 50% so elbows, tendons, and CNS survive.</p>
-      <p class="note-warn"><b>Physiology &amp; Safety Cap:</b> Posture, nasal breathing, and masseter release improve submental angle, airway habits, and fluid de-bloating—they do not reshape bone. Avoid hard gum marathons (TMJ/asymmetry risk), keep neck isometrics controlled, and never train CO₂ breath holds near water.</p>
+    <div class="card">
+      <div class="sec-title" style="margin-top:0">Operating Rules</div>
+      <p><b>Wave Loading, Not Daily Failure:</b> Mon/Tue/Thu/Fri hit peak skill/load; Wed/Sat keep conditioning &amp; PNF; Sun cuts volume 50% for tendons and CNS recovery.</p>
+      <p class="warn"><b>Physiology &amp; Safety Cap:</b> Posture, nasal breathing, and masseter release improve submental angle, airway habits, and fluid de-bloating—they do not reshape bone. Avoid hard gum marathons, keep neck isometrics controlled, and never train CO₂ holds near water.</p>
     </div>
   </section>
+
+  <footer>Shadow Monarch · Local-first training HUD</footer>
 </main>
 
 <script>
@@ -228,24 +331,4 @@ const EX = {
   "EMOM Thruster / Burpee + Carry": {pillar:"STAMINA & ENDURANCE", part:"VO2 Max & Work Capacity", rx:"12m EMOM: 5 burpees + 30s pack carry", extreme:"18m EMOM: 8 sprawls + heavy 1-arm carry", r:60, q:"EMOM burpee carry conditioning", a:[112,18,112,42,112,68,106,88,118,102,108,10], b:[34,66,60,76,116,82,154,92,190,98,64,100], c:["Smooth nasal/rhythmic cadence","Packed ribs","Locked-in pace"]},
   "Zone 2 / Tempo Sprint Repeats": {pillar:"STAMINA & ENDURANCE", part:"Aerobic Base & Lactate Flush", rx:"20m steady or 6x30s strides · 60s walk", extreme:"35m tempo + 8x45s hill/stair repeats", r:60, q:"interval sprint conditioning endurance", a:[108,20,106,44,110,70,94,88,128,102,92,40], b:[106,20,104,44,110,70,120,88,88,102,58,32], c:["Tall posture, relaxed jaw","Controlled cadence","Never gas out on rep 1"]},
   "Pancake PNF + Hip Flexor": {pillar:"FLEXIBILITY (PNF)", part:"Adductors, Hamstrings & Hips", rx:"2x60s PNF · 5s contract/relax", extreme:"3x60s Loaded Pancake + Couch Stretch PNF", r:0, q:"pancake PNF stretching tutorial", a:[104,24,102,48,104,70,84,86,76,102,96,56], b:[98,32,96,54,106,80,138,96,180,100,88,72], c:["Hinge from hips, not lumbar","5s gentle contract, exhale deeper","No sharp joint pinch"]},
-  "Deep Chin Tuck + Cervical ISO": {pillar:"FACIAL & POSTURE", part:"Submental Angle & Neck Align", rx:"3x10 holds (5s) + 4-way neck ISO (6s)", extreme:"3x12 holds + Wall-Backed Posture Reset", r:30, q:"deep neck flexor chin tuck isometric", a:[106,24,106,48,106,72,106,88,106,102,96,58], b:[96,25,104,48,106,72,106,88,106,102,96,58], c:["Glide chin straight back (no nod)","Light hand resistance, zero pain","Nasal breathing only"]},
-  "Masseter Release + Tongue Posture": {pillar:"FACIAL & POSTURE", part:"Jaw Tension & Hyoid Habit", rx:"90s cheek/jaw release + 3x30s palate hold", extreme:"2m buccal/masseter release + Nasal Reset", r:30, q:"masseter jaw release massage tongue posture", a:[106,24,106,48,106,72,106,88,106,102,96,58], b:[104,25,105,48,106,72,106,88,106,102,98,58], c:["Unclench molars, lips sealed","Soft tongue contact—no prying","Improves comfort/bloating, not bone"]}
-};
-
-const CORE_DAILY = {
-  strength: ["1-Arm Pull Negative / Archer","Towel / False-Grip Hang","Pseudo-Planche / RTO Dip","Strict Wall / Freestanding HSPU","Nordic Curl Eccentric","Weighted Single-Leg ATG Split"],
-  core: ["Front-Lever Tuck / Negative","Long-Lever Ab-Wheel / Wiper"],
-  endurance: ["EMOM Thruster / Burpee + Carry","Zone 2 / Tempo Sprint Repeats"],
-  flex: ["Pancake PNF + Hip Flexor"],
-  facial: ["Deep Chin Tuck + Cervical ISO","Masseter Release + Tongue Posture"]
-};
-const ALL_DAILY = Object.values(CORE_DAILY).flat();
-
-const DAYS = [
-  ["Sun · Deload Ceiling", "50% sets & slow tempo for tendons, elbows, and CNS", true, ["Deep Chin Tuck + Cervical ISO","Masseter Release + Tongue Posture","Pancake PNF + Hip Flexor","Zone 2 / Tempo Sprint Repeats"]],
-  ["Mon · Peak Upper / Skill", "Heavy pulls, grip, levers, HSPU + daily posture & stamina", false, ["1-Arm Pull Negative / Archer","Pseudo-Planche / RTO Dip","Strict Wall / Freestanding HSPU","Deep Chin Tuck + Cervical ISO","EMOM Thruster / Burpee + Carry"]],
-  ["Tue · Peak Lower / Tendon", "Nordics, ATG splits, core + endurance & jaw/neck reset", false, ["Nordic Curl Eccentric","Weighted Single-Leg ATG Split","Long-Lever Ab-Wheel / Wiper","Masseter Release + Tongue Posture","Zone 2 / Tempo Sprint Repeats"]],
-  ["Wed · Stamina, PNF & Posture", "Endurance intervals, oblique levers, PNF & cervical work", false, ["EMOM Thruster / Burpee + Carry","Zone 2 / Tempo Sprint Repeats","Pancake PNF + Hip Flexor","Deep Chin Tuck + Cervical ISO"]],
-  ["Thu · Peak Upper / Skill", "Second ceiling upper wave + posture & breathing", false, ["Towel / False-Grip Hang","1-Arm Pull Negative / Archer","Front-Lever Tuck / Negative","Masseter Release + Tongue Posture"]],
-  ["Fri · Peak Lower / Tendon", "Eccentric leg/hip density, carries + PNF & chin tucks", false, ["Weighted Single-Leg ATG Split","Nordic Curl Eccentric","EMOM Thruster / Burpee + Carry","Deep Chin Tuck + Cervical ISO"]],
-  ["Sat · Monarch Gauntlet", "Full-pillar check-in, sprints, PNF, voice/CO2 & posture", false, ["1-Arm Pull Negative / Archer","Zone 2 / Tempo Sprint Repeats","Pancake PNF + Hip Flexor","Deep Chin Tuck + Cervical ISO","Masseter Release + Tong
+  "Deep Chin Tuck + Cervical ISO": {pillar:"FACIAL & POSTURE", part:"Submental Angle & Neck Align", rx:"3x10 holds (5s) + 4-way neck ISO (6s)", extreme:"3x12 holds + Wall-Backed Posture Reset", r:30, q:"deep neck flexor chin tuck isometric", a:[106,24,106,48,106,72,106,88,106,102,96,58], b:[96,25,104,48,106,72,106,88,106,102,96,58], c:["Gl
