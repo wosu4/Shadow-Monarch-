@@ -36,7 +36,6 @@ html,body{
 }
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
 
-/* Topbar */
 header.nav{
   position:sticky;top:0;z-index:20;
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
@@ -60,7 +59,6 @@ header.nav{
 .nav-links button:hover,.nav-links button.on{color:#fff;background:rgba(255,255,255,.07);border-color:var(--line)}
 .nav-cta{display:flex;gap:8px;align-items:center}
 
-/* Buttons */
 button,select,input{font:500 13px Inter,sans-serif;color:var(--text)}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
@@ -73,7 +71,6 @@ button,select,input{font:500 13px Inter,sans-serif;color:var(--text)}
 .btn.white:hover{background:#ede9fe;border-color:#ede9fe}
 .btn.on{background:rgba(168,85,247,.22);border-color:var(--line-v);color:#fff}
 
-/* Hero */
 .hero{
   display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;
   padding:52px 0 28px
@@ -90,7 +87,6 @@ button,select,input{font:500 13px Inter,sans-serif;color:var(--text)}
   filter:drop-shadow(0 0 38px rgba(139,92,246,.55)) drop-shadow(0 0 72px rgba(99,102,241,.28))
 }
 
-/* Strip */
 .strip{
   display:grid;grid-template-columns:repeat(5,1fr);gap:12px;
   padding:18px 0 34px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px
@@ -98,7 +94,6 @@ button,select,input{font:500 13px Inter,sans-serif;color:var(--text)}
 .strip div{padding:10px 12px;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:rgba(255,255,255,.02)}
 .strip b{display:block;color:#fff;font-size:13px;margin-bottom:2px}
 
-/* HUD Bar */
 .hud{
   margin:24px 0 18px;padding:18px 20px;border-radius:14px;
   border:1px solid var(--line);background:linear-gradient(180deg,var(--panel-2),var(--panel))
@@ -117,7 +112,6 @@ button,select,input{font:500 13px Inter,sans-serif;color:var(--text)}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap}
 .msg{margin-top:10px;font-size:12.5px;color:var(--violet-hi);min-height:18px}
 
-/* Day Switcher & Sections */
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0 18px}
 .days button{padding:9px 4px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:12px}
 .days button.on{background:#fff;color:#000;border-color:#fff;font-weight:700}
@@ -157,7 +151,6 @@ details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
 summary{cursor:pointer;font-size:13px;font-weight:600;color:#e4e4e7}
 ol{margin:8px 0 2px 18px;padding:0;font-size:13.5px;color:var(--muted)}
 
-/* Forms & Lab */
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .full{grid-column:1/-1}
 label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}
@@ -204,8 +197,8 @@ footer{padding:44px 0 72px;color:var(--muted);font-size:13px;text-align:center}
 <main class="wrap">
   <section class="hero">
     <div>
-      <h1>Ceiling training for every system</h1>
-      <p>Peak home strength, eccentric tendons, lever core, conditioning, PNF, cervical/jaw discipline, and vocal CO₂ timers—structured around what to execute today[span_3](start_span)[span_3](end_span).</p>
+      <h1>Daily flexibility, strength, stamina &amp; endurance</h1>
+      <p>Every day runs a non-negotiable 4-pillar core—PNF flexibility, peak strength, stamina intervals, and endurance—plus lever core, cervical/jaw discipline, and CO₂ timers.</p>
       <div class="hero-actions">
         <a class="btn white" href="#console" id="heroStart">Start today's quest</a>
         <button type="button" class="btn" id="heroMatrix">View exercise matrix</button>
@@ -232,12 +225,12 @@ footer{padding:44px 0 72px;color:var(--muted);font-size:13px;text-align:center}
     </div>
   </section>
 
-  <section class="strip" aria-label="Pillars">
-    <div><b>Strength &amp; Grip</b>1-arm negatives, HSPU, RTO</div>
-    <div><b>Posterior Chain</b>Nordics &amp; ATG splits</div>
-    <div><b>Lever Core</b>Front lever &amp; rollouts</div>
-    <div><b>Stamina &amp; PNF</b>EMOM, sprints &amp; splits</div>
-    <div><b>Cervical &amp; Voice</b>Chin tucks, jaw &amp; CO₂</div>
+  <section class="strip" aria-label="Daily pillars">
+    <div><b>Flexibility (PNF)</b>Daily hip/hamstring PNF</div>
+    <div><b>Strength</b>1-arm negatives, HSPU, RTO</div>
+    <div><b>Stamina</b>EMOM &amp; anaerobic bursts</div>
+    <div><b>Endurance</b>Zone 2 &amp; tempo work</div>
+    <div><b>Core &amp; Posture</b>Levers, chin tucks &amp; CO₂</div>
   </section>
 
   <section class="hud" id="console">
@@ -310,7 +303,7 @@ footer{padding:44px 0 72px;color:var(--muted);font-size:13px;text-align:center}
   <section id="rules" class="tab">
     <div class="card">
       <div class="sec-title" style="margin-top:0">Operating Rules</div>
-      <p><b>Wave Loading, Not Daily Failure:</b> Mon/Tue/Thu/Fri hit peak skill/load; Wed/Sat keep conditioning &amp; PNF; Sun cuts volume 50% for tendons and CNS recovery.</p>
+      <p><b>Daily 4-Pillar Floor:</b> Every day—including Sunday deloads—includes Flexibility (PNF), Strength, Stamina, and Endurance. Wave-load the heavy ceiling sets across the week so tendons and CNS recover.</p>
       <p class="warn"><b>Physiology &amp; Safety Cap:</b> Posture, nasal breathing, and masseter release improve submental angle, airway habits, and fluid de-bloating—they do not reshape bone. Avoid hard gum marathons, keep neck isometrics controlled, and never train CO₂ holds near water.</p>
     </div>
   </section>
@@ -320,15 +313,16 @@ footer{padding:44px 0 72px;color:var(--muted);font-size:13px;text-align:center}
 
 <script>
 const EX = {
-  "1-Arm Pull Negative / Archer": {pillar:"PULL & GRIP", part:"Lats, Brachialis & Grip", rx:"4x3-5/side · 6s lower · 150s", extreme:"Weighted 1-Arm Assisted + Towel Dead Hang (45s)", r:150, q:"one arm pull up negative progression", a:[48,46,74,60,128,74,168,88,198,98,92,34], b:[64,44,88,58,136,72,172,88,198,98,92,54], c:["Full dead hang to start","6s eccentric control","No elbow flare"]},
-  "Towel / False-Grip Hang": {pillar:"GRIP & FOREARMS", part:"Finger Flexors & Tendons", rx:"3x30-45s · 120s", extreme:"1-Arm Towel Hang Negatives + Ring False Support", r:120, q:"towel hang grip strength training", a:[112,24,112,48,112,72,112,90,112,102,112,10], b:[112,28,112,52,112,76,112,92,112,102,112,14], c:["Pack shoulders away from ears","Grip high on towel","Brace core"]},
-  "Pseudo-Planche / RTO Dip": {pillar:"PUSH & DELTS", part:"Anterior Delts, Chest & Triceps", rx:"4x5-8 · 2s lean/pause · 150s", extreme:"90-Degree Push-Up Negatives / Ring RTO", r:150, q:"pseudo planche push up RTO dip tutorial", a:[28,54,50,64,102,72,150,82,196,98,58,100], b:[20,76,42,86,96,88,148,92,196,98,48,100], c:["Protract scapulae","Forward lean locked","Full lockout"]},
-  "Strict Wall / Freestanding HSPU": {pillar:"OVERHEAD PUSH", part:"Delts, Traps & Triceps", rx:"4x4-8 · 3s lower · 150s", extreme:"Deficit HSPU + Handstand Hold (45s)", r:150, q:"strict handstand push up progression", a:[112,96,112,74,112,50,112,32,112,18,112,6], b:[112,72,112,56,112,38,112,26,112,16,112,12], c:["Ribcage tucked","Head clears floor cleanly","Vertical stack"]},
-  "Nordic Curl Eccentric": {pillar:"POSTERIOR CHAIN", part:"Hamstrings & Knee Tendons", rx:"3x4-6 · 5s lower · 150s", extreme:"Full Nordic Curl + Single-Leg RDL Load", r:150, q:"nordic hamstring curl progression", a:[112,22,112,46,112,70,112,92,112,102,94,54], b:[54,84,78,82,130,62,156,88,192,102,42,88], c:["Hips stay extended","Control last 20 deg","Catch softly with hands"]},
-  "Weighted Single-Leg ATG Split": {pillar:"LEGS & HIPS", part:"Quads, Glutes & Ankles", rx:"3x6-8/leg · 120s", extreme:"Heel-Elevated Loaded Split + Single-Leg Thrust", r:120, q:"ATG split squat progression form", a:[112,20,112,44,112,70,112,86,112,102,80,46], b:[94,48,98,70,108,90,78,80,114,102,62,64], c:["Knee tracks past toes in control","Square pelvis","Drive through midfoot"]},
-  "Front-Lever Tuck / Negative": {pillar:"CORE & LATS", part:"Anti-Extension & Lats", rx:"4x5-8s hold / 4s lower · 120s", extreme:"One-Leg / Straddle Front Lever Negatives", r:120, q:"front lever progression tutorial", a:[54,84,78,82,130,62,164,40,194,20,58,96], b:[54,84,78,82,148,82,176,82,202,82,58,96], c:["Depress lats hard","Flat horizontal torso","No hip sag"]},
-  "Long-Lever Ab-Wheel / Wiper": {pillar:"OBLIQUES & TVA", part:"Deep Core & Serratus", rx:"3x6-10 + 3x8 wipers/side", extreme:"Standing Rollout Negatives + Hanging Wipers", r:90, q:"ab wheel rollout progression form", a:[36,80,60,86,114,92,156,82,194,72,32,64], b:[28,86,52,90,112,94,154,96,196,98,22,96], c:["Pelvis posteriorly tilted","Exhale at end range","Zero lumbar arch"]},
-  "EMOM Thruster / Burpee + Carry": {pillar:"STAMINA & ENDURANCE", part:"VO2 Max & Work Capacity", rx:"12m EMOM: 5 burpees + 30s pack carry", extreme:"18m EMOM: 8 sprawls + heavy 1-arm carry", r:60, q:"EMOM burpee carry conditioning", a:[112,18,112,42,112,68,106,88,118,102,108,10], b:[34,66,60,76,116,82,154,92,190,98,64,100], c:["Smooth nasal/rhythmic cadence","Packed ribs","Locked-in pace"]},
-  "Zone 2 / Tempo Sprint Repeats": {pillar:"STAMINA & ENDURANCE", part:"Aerobic Base & Lactate Flush", rx:"20m steady or 6x30s strides · 60s walk", extreme:"35m tempo + 8x45s hill/stair repeats", r:60, q:"interval sprint conditioning endurance", a:[108,20,106,44,110,70,94,88,128,102,92,40], b:[106,20,104,44,110,70,120,88,88,102,58,32], c:["Tall posture, relaxed jaw","Controlled cadence","Never gas out on rep 1"]},
+  "1-Arm Pull Negative / Archer": {pillar:"STRENGTH", part:"Lats, Brachialis & Grip", rx:"4x3-5/side · 6s lower · 150s", extreme:"Weighted 1-Arm Assisted + Towel Dead Hang (45s)", r:150, q:"one arm pull up negative progression", a:[48,46,74,60,128,74,168,88,198,98,92,34], b:[64,44,88,58,136,72,172,88,198,98,92,54], c:["Full dead hang to start","6s eccentric control","No elbow flare"]},
+  "Towel / False-Grip Hang": {pillar:"STRENGTH", part:"Finger Flexors & Tendons", rx:"3x30-45s · 120s", extreme:"1-Arm Towel Hang Negatives + Ring False Support", r:120, q:"towel hang grip strength training", a:[112,24,112,48,112,72,112,90,112,102,112,10], b:[112,28,112,52,112,76,112,92,112,102,112,14], c:["Pack shoulders away from ears","Grip high on towel","Brace core"]},
+  "Pseudo-Planche / RTO Dip": {pillar:"STRENGTH", part:"Anterior Delts, Chest & Triceps", rx:"4x5-8 · 2s lean/pause · 150s", extreme:"90-Degree Push-Up Negatives / Ring RTO", r:150, q:"pseudo planche push up RTO dip tutorial", a:[28,54,50,64,102,72,150,82,196,98,58,100], b:[20,76,42,86,96,88,148,92,196,98,48,100], c:["Protract scapulae","Forward lean locked","Full lockout"]},
+  "Strict Wall / Freestanding HSPU": {pillar:"STRENGTH", part:"Delts, Traps & Triceps", rx:"4x4-8 · 3s lower · 150s", extreme:"Deficit HSPU + Handstand Hold (45s)", r:150, q:"strict handstand push up progression", a:[112,96,112,74,112,50,112,32,112,18,112,6], b:[112,72,112,56,112,38,112,26,112,16,112,12], c:["Ribcage tucked","Head clears floor cleanly","Vertical stack"]},
+  "Nordic Curl Eccentric": {pillar:"STRENGTH", part:"Hamstrings & Knee Tendons", rx:"3x4-6 · 5s lower · 150s", extreme:"Full Nordic Curl + Single-Leg RDL Load", r:150, q:"nordic hamstring curl progression", a:[112,22,112,46,112,70,112,92,112,102,94,54], b:[54,84,78,82,130,62,156,88,192,102,42,88], c:["Hips stay extended","Control last 20 deg","Catch softly with hands"]},
+  "Weighted Single-Leg ATG Split": {pillar:"STRENGTH", part:"Quads, Glutes & Ankles", rx:"3x6-8/leg · 120s", extreme:"Heel-Elevated Loaded Split + Single-Leg Thrust", r:120, q:"ATG split squat progression form", a:[112,20,112,44,112,70,112,86,112,102,80,46], b:[94,48,98,70,108,90,78,80,114,102,62,64], c:["Knee tracks past toes in control","Square pelvis","Drive through midfoot"]},
+  "Front-Lever Tuck / Negative": {pillar:"CORE", part:"Anti-Extension & Lats", rx:"4x5-8s hold / 4s lower · 120s", extreme:"One-Leg / Straddle Front Lever Negatives", r:120, q:"front lever progression tutorial", a:[54,84,78,82,130,62,164,40,194,20,58,96], b:[54,84,78,82,148,82,176,82,202,82,58,96], c:["Depress lats hard","Flat horizontal torso","No hip sag"]},
+  "Long-Lever Ab-Wheel / Wiper": {pillar:"CORE", part:"Deep Core & Serratus", rx:"3x6-10 + 3x8 wipers/side", extreme:"Standing Rollout Negatives + Hanging Wipers", r:90, q:"ab wheel rollout progression form", a:[36,80,60,86,114,92,156,82,194,72,32,64], b:[28,86,52,90,112,94,154,96,196,98,22,96], c:["Pelvis posteriorly tilted","Exhale at end range","Zero lumbar arch"]},
+  "EMOM Thruster / Burpee + Carry": {pillar:"STAMINA", part:"VO2 Max & Work Capacity", rx:"12m EMOM: 5 burpees + 30s pack carry", extreme:"18m EMOM: 8 sprawls + heavy 1-arm carry", r:60, q:"EMOM burpee carry conditioning", a:[112,18,112,42,112,68,106,88,118,102,108,10], b:[34,66,60,76,116,82,154,92,190,98,64,100], c:["Smooth nasal/rhythmic cadence","Packed ribs","Locked-in pace"]},
+  "Zone 2 / Tempo Sprint Repeats": {pillar:"ENDURANCE", part:"Aerobic Base & Lactate Flush", rx:"20m steady or 6x30s strides · 60s walk", extreme:"35m tempo + 8x45s hill/stair repeats", r:60, q:"interval sprint conditioning endurance", a:[108,20,106,44,110,70,94,88,128,102,92,40], b:[106,20,104,44,110,70,120,88,88,102,58,32], c:["Tall posture, relaxed jaw","Controlled cadence","Never gas out on rep 1"]},
   "Pancake PNF + Hip Flexor": {pillar:"FLEXIBILITY (PNF)", part:"Adductors, Hamstrings & Hips", rx:"2x60s PNF · 5s contract/relax", extreme:"3x60s Loaded Pancake + Couch Stretch PNF", r:0, q:"pancake PNF stretching tutorial", a:[104,24,102,48,104,70,84,86,76,102,96,56], b:[98,32,96,54,106,80,138,96,180,100,88,72], c:["Hinge from hips, not lumbar","5s gentle contract, exhale deeper","No sharp joint pinch"]},
-  "Deep Chin Tuck + Cervical ISO": {pillar:"FACIAL & POSTURE", part:"Submental Angle & Neck Align", rx:"3x10 holds (5s) + 4-way neck ISO (6s)", extreme:"3x12 holds + Wall-Backed Posture Reset", r:30, q:"deep neck flexor chin tuck isometric", a:[106,24,106,48,106,72,106,88,106,102,96,58], b:[96,25,104,48,106,72,106,88,106,102,96,58], c:["Gl
+  "Deep Chin Tuck + Cervical ISO": {pillar:"FACIAL & POSTURE", part:"Submental Angle & Neck Align", rx:"3x10 holds (5s) + 4-way neck ISO (6s)", extreme:"3x12 holds + Wall-Backed Posture Reset", r:30, q:"deep neck flexor chin tuck isometric", a:[106,24,106,48,106,72,106,88,106,102,96,58], b:[96,25,104,48,106,72,106,88,106,102,96,58], c:["Glide chin straight back (no nod)","Light hand resistance, zero pain","Nasal breathing only"]},
+  "Masseter Release + Tongue Posture": {pillar:"FACIAL & POSTURE", par
