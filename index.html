@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SYSTEM // SHADOW MONARCH — PINNACLE SOVEREIGN</title>
+<title>SYSTEM // SHADOW MONARCH — EXTREME CEILING</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -105,9 +105,9 @@ section.tab{display:none}section.tab.on{display:block}
 <canvas id="cosmos"></canvas>
 <main>
   <header class="glass">
-    <div class="tag">[ SYSTEM · PINNACLE SOVEREIGN ]</div>
+    <div class="tag">[ SYSTEM · EXTREME CEILING ]</div>
     <h1>SHADOW MONARCH</h1>
-    <p class="sub">Daily 5-Pillar Architecture · Strength, Core/Obliques, Stamina, PNF &amp; Facial/Chin Posture</p>
+    <p class="sub">Peak Home Architecture · Pull/Grip, Push/HSPU, Nordic/Leg, Lever Core, Conditioning, PNF &amp; Neck/Jaw</p>
   </header>
 
   <section class="glass">
@@ -117,13 +117,13 @@ section.tab{display:none}section.tab.on{display:block}
     </div>
     <div class="xp-bar"><i id="xpBar"></i></div>
     <div class="kpi-strip">
-      <div class="kpi"><b id="dayDoneKpi">0/8</b><span>Today's Quests</span></div>
+      <div class="kpi"><b id="dayDoneKpi">0/10</b><span>Today's Quests</span></div>
       <div class="kpi"><b id="streakKpi">0d</b><span>Logged Days</span></div>
-      <div class="kpi"><b id="tierKpi">MONARCH</b><span>Active Ceiling</span></div>
+      <div class="kpi"><b id="tierKpi">CEILING</b><span>Active Ceiling</span></div>
     </div>
     <div class="chips">
-      <button type="button" data-tier="monarch" class="on">Monarch (1–2 RIR)</button>
-      <button type="button" data-tier="extreme">Extreme Ceiling</button>
+      <button type="button" data-tier="monarch" class="on">Ceiling (1 RIR)</button>
+      <button type="button" data-tier="extreme">Max Skill / Load</button>
       <button type="button" id="soundToggle" class="on">Cue Audio: On</button>
       <button type="button" id="waCopy">Share Log</button>
       <button type="button" id="exportBtn">Export JSON</button>
@@ -148,8 +148,8 @@ section.tab{display:none}section.tab.on{display:block}
     <form class="glass grid2" id="logForm">
       <div class="sec full" style="margin:0">Claim Daily Quest XP</div>
       <label class="f full">Date<input type="date" id="date" required></label>
-      <label class="f">Pull-Ups / Rows<input type="number" id="pu" min="0"></label>
-      <label class="f">Dips / HSPU<input type="number" id="ro" min="0"></label>
+      <label class="f">Pull / Lever Reps<input type="number" id="pu" min="0"></label>
+      <label class="f">Push / HSPU Reps<input type="number" id="ro" min="0"></label>
       <label class="f">Bodyweight (kg)<input type="number" id="w" min="0" step="0.1"></label>
       <label class="f">Max CO₂ Hold (s)<input type="number" id="co2" min="0"></label>
       <button type="submit" class="primary full">Claim XP</button>
@@ -177,9 +177,9 @@ section.tab{display:none}section.tab.on{display:block}
       </div>
       <div class="sec">Voice Exercise Links</div>
       <div class="row-btns">
-        <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=straw+phonation+vocal+warm+up+sirens">▶ Straw Sirens</a>
-        <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=farinelli+breathing+exercise+singing">▶ Farinelli Drill</a>
-        <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=diaphragmatic+breathing+singing+support">▶ Vocal Support</a>
+        <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=straw+phonation+vocal+warm+up+sirens">Straw Sirens</a>
+        <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=farinelli+breathing+exercise+singing">Farinelli Drill</a>
+        <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=diaphragmatic+breathing+singing+support">Vocal Support</a>
       </div>
     </div>
   </section>
@@ -188,46 +188,46 @@ section.tab{display:none}section.tab.on{display:block}
 
   <section id="rules" class="tab">
     <div class="glass">
-      <div class="sec" style="margin-top:0">Pinnacle Operating Rules</div>
-      <p><b>Every Day = 5 Pillars:</b> Strength, Core/Obliques, Stamina/Endurance, PNF Flexibility, and Facial/Chin Posture run daily; Sunday drops to a 50% deload dose.</p>
-      <p class="note-warn"><b>Physiology Cap:</b> Chin tucks, nasal breathing, and masseter release improve posture, airway habits, and fluid de-bloating—they do not reshape bone. Never train CO₂ breath holds near water or standing on unstable edges.</p>
+      <div class="sec" style="margin-top:0">Ceiling Operating Rules</div>
+      <p><b>Wave Loading, Not Daily Failure:</b> Mon/Tue/Thu/Fri hit peak skill/load; Wed/Sat keep high-output conditioning &amp; PNF; Sun cuts volume 50% so elbows, tendons, and CNS survive.</p>
+      <p class="note-warn"><b>Physiology &amp; Safety Cap:</b> Chin tucks, nasal breathing, and jaw release improve posture, airway habits, and de-bloating—they do not reshape bone. Keep neck isometrics controlled without jerky whips, and never train CO₂ breath holds near water.</p>
     </div>
   </section>
 </main>
 
 <script>
 const EX = {
-  "Weighted Pull-Up": {pillar:"STRENGTH", part:"Lats, Back & Biceps", rx:"3×5–8 · 3s lower · 120s", extreme:"1-Arm Pull Negatives / Weighted MU", r:120, q:"weighted pull up form tutorial", a:[48,46,74,60,128,74,168,88,198,98,92,34], b:[60,44,84,56,134,70,170,86,198,98,92,52], c:["Dead hang start","Pull sternum to bar","Depress scapulae"]},
-  "Weighted Ring/Dip": {pillar:"STRENGTH", part:"Chest, Delts & Triceps", rx:"3×6–10 · 2s pause · 120s", extreme:"Ring RTO Dips / Strict HSPU", r:120, q:"weighted dips form tutorial", a:[28,54,50,64,102,72,150,82,196,98,58,100], b:[22,74,44,84,98,86,148,90,196,98,52,100], c:["Forward lean for chest","Full lockout","No bounce"]},
-  "Shrimp / Pistol Squat": {pillar:"STRENGTH", part:"Quads, Glutes & Calves", rx:"3×6–10/leg · 90s", extreme:"Weighted ATG Split + Nordic Curl", r:90, q:"pistol squat progression tutorial", a:[112,20,112,44,112,70,112,86,112,102,80,46], b:[96,46,100,68,108,88,84,76,112,102,64,62], c:["Track knee over toes","1s bottom pause","Drive mid-foot"]},
-  "Dragon Flag": {pillar:"CORE & OBLIQUES", part:"Deep Abs, TVA & Neck", rx:"3×5–8 · 4s lower · 90s", extreme:"Strict Toes-to-Bar Lever", r:90, q:"dragon flag progression tutorial", a:[54,84,78,82,130,62,164,40,194,20,58,96], b:[54,84,78,82,136,82,170,82,198,82,58,96], c:["Rigid bar grip","Straight lever","Exhale on descent"]},
-  "Windshield Wipers": {pillar:"CORE & OBLIQUES", part:"Obliques & Serratus", rx:"3×8–12/side · 75s", extreme:"Hanging L-to-Wiper Arcs", r:75, q:"hanging windshield wipers obliques", a:[36,80,60,86,114,92,156,82,194,72,32,64], b:[48,70,70,82,114,92,152,58,180,30,44,52], c:["Legs locked together","Slow arc","Control return"]},
-  "Burpee + Sprawl": {pillar:"STAMINA & ENDURANCE", part:"VO2 Max & Engine", rx:"6×40s on / 20s off", extreme:"10×45s on / 15s off + Sprints", r:20, q:"burpee sprawl conditioning", a:[112,18,112,42,112,68,106,88,118,102,108,10], b:[34,66,60,76,116,82,154,92,190,98,64,100], c:["Tight plank","Nasal/rhythmic pacing","Soft landings"]},
-  "Shadow Boxing": {pillar:"STAMINA & ENDURANCE", part:"Anaerobic Output & Footwork", rx:"3×3m rounds · 45s rest", extreme:"6×3m rounds + 1-Leg Calf Finisher", r:45, q:"shadow boxing footwork conditioning", a:[108,20,106,44,110,70,94,88,128,102,92,40], b:[106,20,104,44,110,70,120,88,88,102,58,32], c:["Whip hips & obliques","Chin tucked","Light footwork"]},
-  "Front Split PNF": {pillar:"FLEXIBILITY (PNF)", part:"Hips, Hamstrings & Groin", rx:"2×60s/side · 5s contract/hold", extreme:"3×60s/side + Loaded Pancake PNF", r:0, q:"front split PNF stretching", a:[104,24,102,48,104,70,84,86,76,102,96,56], b:[98,32,96,54,106,80,138,96,180,100,88,72], c:["Square hips","5s contract, relax","Nasal breath"]},
-  "Chin Tuck + Jaw Release": {pillar:"FACIAL & POSTURE", part:"Cervical Align, Hyoid & Masseter", rx:"3×10 holds (5s) + 60s unclench", extreme:"3×12 holds + Suboccipital Release", r:30, q:"chin tucks posture jaw release", a:[106,24,106,48,106,72,106,88,106,102,96,58], b:[96,25,104,48,106,72,106,88,106,102,96,58], c:["Glide chin straight back—no tilt","Rest tongue gently on palate","Unclench molars & breathe nasal"]}
+  "1-Arm Pull Negative / Archer": {pillar:"PULL & GRIP", part:"Lats, Brachialis & Grip", rx:"4x3-5/side · 6s lower · 150s", extreme:"Weighted 1-Arm Assisted + Towel Dead Hang (45s)", r:150, q:"one arm pull up negative progression", a:[48,46,74,60,128,74,168,88,198,98,92,34], b:[64,44,88,58,136,72,172,88,198,98,92,54], c:["Full dead hang to start","6s eccentric control","No elbow flare"]},
+  "Towel / False-Grip Hang": {pillar:"GRIP & FOREARMS", part:"Finger Flexors & Tendons", rx:"3x30-45s · 120s", extreme:"1-Arm Towel Hang Negatives + Ring False Support", r:120, q:"towel hang grip strength training", a:[112,24,112,48,112,72,112,90,112,102,112,10], b:[112,28,112,52,112,76,112,92,112,102,112,14], c:["Pack shoulders away from ears","Grip high on towel","Brace core"]},
+  "Pseudo-Planche / RTO Dip": {pillar:"PUSH & DELTS", part:"Anterior Delts, Chest & Triceps", rx:"4x5-8 · 2s lean/pause · 150s", extreme:"90-Degree Push-Up Negatives / Ring RTO", r:150, q:"pseudo planche push up RTO dip tutorial", a:[28,54,50,64,102,72,150,82,196,98,58,100], b:[20,76,42,86,96,88,148,92,196,98,48,100], c:["Protract scapulae","Forward lean locked","Full lockout"]},
+  "Strict Wall / Freestanding HSPU": {pillar:"OVERHEAD PUSH", part:"Delts, Traps & Triceps", rx:"4x4-8 · 3s lower · 150s", extreme:"Deficit HSPU + Handstand Hold (45s)", r:150, q:"strict handstand push up progression", a:[112,96,112,74,112,50,112,32,112,18,112,6], b:[112,72,112,56,112,38,112,26,112,16,112,12], c:["Ribcage tucked","Head clears floor cleanly","Vertical stack"]},
+  "Nordic Curl Eccentric": {pillar:"POSTERIOR CHAIN", part:"Hamstrings & Knee Tendons", rx:"3x4-6 · 5s lower · 150s", extreme:"Full Nordic Curl + Single-Leg RDL Load", r:150, q:"nordic hamstring curl progression", a:[112,22,112,46,112,70,112,92,112,102,94,54], b:[54,84,78,82,130,62,156,88,192,102,42,88], c:["Hips stay extended","Control last 20 deg","Catch softly with hands"]},
+  "Weighted Single-Leg ATG Split": {pillar:"LEGS & HIPS", part:"Quads, Glutes & Ankles", rx:"3x6-8/leg · 120s", extreme:"Heel-Elevated Loaded Split + Single-Leg Thrust", r:120, q:"ATG split squat progression form", a:[112,20,112,44,112,70,112,86,112,102,80,46], b:[94,48,98,70,108,90,78,80,114,102,62,64], c:["Knee tracks past toes in control","Square pelvis","Drive through midfoot"]},
+  "Front-Lever Tuck / Negative": {pillar:"CORE & LATS", part:"Anti-Extension & Lats", rx:"4x5-8s hold / 4s lower · 120s", extreme:"One-Leg / Straddle Front Lever Negatives", r:120, q:"front lever progression tutorial", a:[54,84,78,82,130,62,164,40,194,20,58,96], b:[54,84,78,82,148,82,176,82,202,82,58,96], c:["Depress lats hard","Flat horizontal torso","No hip sag"]},
+  "Long-Lever Ab-Wheel / Wiper": {pillar:"OBLIQUES & TVA", part:"Deep Core & Serratus", rx:"3x6-10 + 3x8 wipers/side", extreme:"Standing Rollout Negatives + Hanging Wipers", r:90, q:"ab wheel rollout progression form", a:[36,80,60,86,114,92,156,82,194,72,32,64], b:[28,86,52,90,112,94,154,96,196,98,22,96], c:["Pelvis posteriorly tilted","Exhale at end range","Zero lumbar arch"]},
+  "EMOM Thruster / Burpee + Carry": {pillar:"CONDITIONING", part:"VO2 Max & Work Capacity", rx:"12m EMOM: 5 burpees + 30s pack carry", extreme:"18m EMOM: 8 sprawls + heavy 1-arm carry", r:60, q:"EMOM burpee carry conditioning", a:[112,18,112,42,112,68,106,88,118,102,108,10], b:[34,66,60,76,116,82,154,92,190,98,64,100], c:["Smooth nasal/rhythmic cadence","Packed ribs","Locked-in pace"]},
+  "Pancake PNF + Chin/Neck ISO": {pillar:"PNF & POSTURE", part:"Adductors, Spine & Cervical", rx:"2x60s PNF + 3x10s 4-way neck ISO", extreme:"Loaded Jefferson/Pancake PNF + Jaw Release", r:45, q:"pancake PNF stretching isometric neck", a:[106,24,106,48,106,72,106,88,106,102,96,58], b:[96,25,104,48,106,72,106,88,106,102,96,58], c:["Light hand-braced tension","Tongue on palate","Unclench molars"]}
 };
 
 const CORE_DAILY = {
-  strength: ["Weighted Pull-Up","Weighted Ring/Dip","Shrimp / Pistol Squat"],
-  core: ["Dragon Flag","Windshield Wipers"],
-  endurance: ["Burpee + Sprawl","Shadow Boxing"],
-  flex: ["Front Split PNF"],
-  facial: ["Chin Tuck + Jaw Release"]
+  strength: ["1-Arm Pull Negative / Archer","Towel / False-Grip Hang","Pseudo-Planche / RTO Dip","Strict Wall / Freestanding HSPU","Nordic Curl Eccentric","Weighted Single-Leg ATG Split"],
+  core: ["Front-Lever Tuck / Negative","Long-Lever Ab-Wheel / Wiper"],
+  endurance: ["EMOM Thruster / Burpee + Carry"],
+  flex: ["Pancake PNF + Chin/Neck ISO"]
 };
 const ALL_DAILY = Object.values(CORE_DAILY).flat();
 
 const DAYS = [
-  ["Sun · Deload All-Pillar", "Lighter tempo & half sets so tendons, jaw, and voice recover", true],
-  ["Mon · Full Pinnacle Day", "All 5 pillars at full working intensity", false],
-  ["Tue · Full Pinnacle Day", "All 5 pillars at full working intensity", false],
-  ["Wed · Full Pinnacle Day", "All 5 pillars at full working intensity", false],
-  ["Thu · Full Pinnacle Day", "All 5 pillars at full working intensity", false],
-  ["Fri · Full Pinnacle Day", "All 5 pillars at full working intensity", false],
-  ["Sat · Full Pinnacle Day", "All 5 pillars at full working intensity", false]
+  ["Sun · Deload Ceiling", "50% sets & slow tempo for tendons, elbows, and CNS", true],
+  ["Mon · Peak Upper / Skill", "Heavy pulls, grip, levers, and HSPU ceiling", false],
+  ["Tue · Peak Lower / Tendon", "Nordics, ATG splits, and posterior-chain ceiling", false],
+  ["Wed · Engine + PNF Wave", "EMOM conditioning, obliques, and deep PNF", false],
+  ["Thu · Peak Upper / Skill", "Second ceiling exposure with strict tempo", false],
+  ["Fri · Peak Lower / Tendon", "Eccentric leg/hip density & loaded carries", false],
+  ["Sat · Monarch Gauntlet", "Full-pillar check-in, voice/CO2 test, and PNF", false]
 ];
 
-const KEY = "shadow_monarch_pinnacle_v1";
+const KEY = "shadow_monarch_ceiling_v1";
 const $ = id => document.getElementById(id);
 let state = {records:{}, done:{}, tier:"monarch", sound:true};
 let dayIdx = new Date().getDay(), rigs = [], audioCtx = null;
@@ -239,6 +239,7 @@ function beep(freq=520, dur=.12){
   if (!state.sound) return;
   try{
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
     const o = audioCtx.createOscillator(), g = audioCtx.createGain();
     o.type = "sine"; o.frequency.value = freq;
     g.gain.value = .05;
@@ -247,7 +248,6 @@ function beep(freq=520, dur=.12){
   }catch{}
 }
 
-// Boundary cosmos particles
 const cv = $("cosmos"), ctx = cv.getContext("2d");
 let stars = [];
 function initCosmos(){
@@ -277,7 +277,7 @@ function drawCosmos(){
   }
   requestAnimationFrame(drawCosmos);
 }
-requestAnimationFrame(drawCosmos);
+if (!matchMedia("(prefers-reduced-motion:reduce)").matches) requestAnimationFrame(drawCosmos);
 
 function lerp(a,b,t){ return a.map((v,i)=>v+(b[i]-v)*t); }
 function svgPose(p,ghost){
@@ -293,22 +293,4 @@ function svgPose(p,ghost){
 
 function cardHTML(name, isDeload){
   const e = EX[name], isExt = state.tier==="extreme" && !isDeload;
-  const checked = state.done[`${dayIdx}:${name}`] ? "checked" : "";
-  const rest = e.r ? `<button type="button" class="rest-btn" data-r="${e.r}">Rest ${e.r}s</button>` : "";
-  const rx = isDeload ? `Deload: 2× half-reps · 50% effort` : (isExt ? e.extreme : e.rx);
-  return `<article class="glass ex" data-ex="${name}">
-    <div class="ex-head">
-      <div><span class="badge">${e.pillar} · ${e.part}</span><h3 class="ex-title">${name}</h3></div>
-      <label class="chk-wrap"><input type="checkbox" class="ex-chk" ${checked}>Done</label>
-    </div>
-    <svg class="rig" viewBox="0 0 240 110"></svg>
-    <div class="phase">Eccentric</div>
-    <div class="rx">${rx}</div>
-    <div class="row-btns">
-      <button type="button" class="pause-btn">Pause</button>
-      <button type="button" class="slow-btn">0.5× Slow</button>
-      ${rest}
-    </div>
-    <details><summary>Execution Cues</summary><ol>${e.c.map(x=>`<li>${x}</li>`).join("")}</ol></details>
-    <div class="row-btns">
-      <a target="_blank" 
+  const checked = st
