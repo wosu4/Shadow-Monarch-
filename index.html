@@ -325,4 +325,297 @@ const EX = {
   "Zone 2 / Tempo Sprint Repeats": {pillar:"ENDURANCE", part:"Aerobic Base & Lactate Flush", rx:"20m steady or 6x30s strides · 60s walk", extreme:"35m tempo + 8x45s hill/stair repeats", r:60, q:"interval sprint conditioning endurance", a:[108,20,106,44,110,70,94,88,128,102,92,40], b:[106,20,104,44,110,70,120,88,88,102,58,32], c:["Tall posture, relaxed jaw","Controlled cadence","Never gas out on rep 1"]},
   "Pancake PNF + Hip Flexor": {pillar:"FLEXIBILITY (PNF)", part:"Adductors, Hamstrings & Hips", rx:"2x60s PNF · 5s contract/relax", extreme:"3x60s Loaded Pancake + Couch Stretch PNF", r:0, q:"pancake PNF stretching tutorial", a:[104,24,102,48,104,70,84,86,76,102,96,56], b:[98,32,96,54,106,80,138,96,180,100,88,72], c:["Hinge from hips, not lumbar","5s gentle contract, exhale deeper","No sharp joint pinch"]},
   "Deep Chin Tuck + Cervical ISO": {pillar:"FACIAL & POSTURE", part:"Submental Angle & Neck Align", rx:"3x10 holds (5s) + 4-way neck ISO (6s)", extreme:"3x12 holds + Wall-Backed Posture Reset", r:30, q:"deep neck flexor chin tuck isometric", a:[106,24,106,48,106,72,106,88,106,102,96,58], b:[96,25,104,48,106,72,106,88,106,102,96,58], c:["Glide chin straight back (no nod)","Light hand resistance, zero pain","Nasal breathing only"]},
-  "Masseter Release + Tongue Posture": {pillar:"FACIAL & POSTURE", par
+  "Masseter Release + Tongue Posture": {pillar:"FACIAL & POSTURE", part:"Jaw Tension & Hyoid Habit", rx:"90s cheek/jaw release + 3x30s palate hold", extreme:"2m buccal/masseter release + Nasal Reset", r:30, q:"masseter jaw release massage tongue posture", a:[106,24,106,48,106,72,106,88,106,102,96,58], b:[104,25,105,48,106,72,106,88,106,102,98,58], c:["Unclench molars, lips sealed","Soft tongue contact—no prying","Improves comfort/bloating, not bone"]}
+};
+
+const CORE_DAILY = {
+  flex: ["Pancake PNF + Hip Flexor"],
+  strength: ["1-Arm Pull Negative / Archer","Towel / False-Grip Hang","Pseudo-Planche / RTO Dip","Strict Wall / Freestanding HSPU","Nordic Curl Eccentric","Weighted Single-Leg ATG Split"],
+  core: ["Front-Lever Tuck / Negative","Long-Lever Ab-Wheel / Wiper"],
+  stamina: ["EMOM Thruster / Burpee + Carry"],
+  endurance: ["Zone 2 / Tempo Sprint Repeats"],
+  facial: ["Deep Chin Tuck + Cervical ISO","Masseter Release + Tongue Posture"]
+};
+const ALL_DAILY = Object.values(CORE_DAILY).flat();
+
+const DAILY_CORE_FLOOR = [
+  "Pancake PNF + Hip Flexor",
+  "1-Arm Pull Negative / Archer",
+  "EMOM Thruster / Burpee + Carry",
+  "Zone 2 / Tempo Sprint Repeats"
+];
+
+const DAYS = [
+  ["Sun · Deload", "50% sets, still hitting daily flexibility, strength, stamina & endurance", true, [...DAILY_CORE_FLOOR,"Deep Chin Tuck + Cervical ISO"]],
+  ["Mon · Upper", "Daily 4-pillar floor + heavy pulls, levers & HSPU", false, [...DAILY_CORE_FLOOR,"Pseudo-Planche / RTO Dip","Strict Wall / Freestanding HSPU"]],
+  ["Tue · Lower", "Daily 4-pillar floor + Nordics, ATG splits & jaw reset", false, [...DAILY_CORE_FLOOR,"Nordic Curl Eccentric","Weighted Single-Leg ATG Split","Masseter Release + Tongue Posture"]],
+  ["Wed · Engine", "Daily 4-pillar floor + oblique levers & cervical ISO", false, [...DAILY_CORE_FLOOR,"Long-Lever Ab-Wheel / Wiper","Deep Chin Tuck + Cervical ISO"]],
+  ["Thu · Upper", "Daily 4-pillar floor + grip hangs & second upper wave", false, [...DAILY_CORE_FLOOR,"Towel / False-Grip Hang","Front-Lever Tuck / Negative"]],
+  ["Fri · Lower", "Daily 4-pillar floor + eccentric leg density & posture", false, [...DAILY_CORE_FLOOR,"Weighted Single-Leg ATG Split","Deep Chin Tuck + Cervical ISO"]],
+  ["Sat · Gauntlet", "Daily 4-pillar floor + full posture & jaw protocol", false, [...DAILY_CORE_FLOOR,"Deep Chin Tuck + Cervical ISO","Masseter Release + Tongue Posture"]]
+];
+
+const KEY = "shadow_monarch_saas_v3";
+const $ = id => document.getElementById(id);
+let state = {records:{}, done:{}, tier:"monarch", sound:true};
+let dayIdx = new Date().getDay(), rigs = [], audioCtx = null;
+
+const isoToday = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
+$("date").value = isoToday();
+
+window.addEventListener("error", ev => {
+  const m = $("statusMsg");
+  if (m) m.textContent = `Error: ${ev.message || "Script error"}`;
+});
+
+function beep(freq=520, dur=.12){
+  if (!state.sound) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = "sine"; o.frequency.value = freq; g.gain.value = .045;
+    o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + dur);
+  }catch{}
+}
+
+const cv = $("cosmos"), ctx = cv.getContext("2d");
+let stars = [];
+function initCosmos(){
+  cv.width = innerWidth; cv.height = innerHeight;
+  const n = Math.min(110, Math.floor((cv.width + cv.height) / 18));
+  stars = Array.from({length:n}, () => ({
+    x:Math.random()*cv.width, y:Math.random()*cv.height,
+    r:.6+Math.random()*1.5, vx:(Math.random()-.5)*.14, vy:(Math.random()-.5)*.14,
+    a:.16+Math.random()*.35
+  }));
+}
+addEventListener("resize", initCosmos); initCosmos();
+function drawCosmos(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  for (const s of stars){
+    s.x += s.vx; s.y += s.vy;
+    if (s.x < 0) s.x = cv.width; if (s.x > cv.width) s.x = 0;
+    if (s.y < 0) s.y = cv.height; if (s.y > cv.height) s.y = 0;
+    ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle = `rgba(216,180,254,${s.a})`; ctx.fill();
+  }
+  requestAnimationFrame(drawCosmos);
+}
+if (!matchMedia("(prefers-reduced-motion:reduce)").matches) requestAnimationFrame(drawCosmos);
+
+function lerp(a,b,t){ return a.map((v,i)=>v+(b[i]-v)*t); }
+function svgPose(p,ghost){
+  const [hx,hy,sx,sy,hipX,hipY,kx,ky,fx,fy,handX,handY]=p;
+  const col = ghost?"rgba(216,180,254,.24)":"#fff";
+  return `<line x1="14" y1="104" x2="226" y2="104" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/>`+
+    `<line x1="${sx}" y1="${sy}" x2="${hipX}" y2="${hipY}" stroke="${ghost?col:'#d8b4fe'}" stroke-width="${ghost?1.6:3.2}"/>`+
+    `<line x1="${hipX}" y1="${hipY}" x2="${kx}" y2="${ky}" stroke="${col}" stroke-width="${ghost?1.6:2.6}"/>`+
+    `<line x1="${kx}" y1="${ky}" x2="${fx}" y2="${fy}" stroke="${col}" stroke-width="${ghost?1.6:2.6}"/>`+
+    `<line x1="${sx}" y1="${sy}" x2="${handX}" y2="${handY}" stroke="${col}" stroke-width="${ghost?1.6:2.6}"/>`+
+    (ghost?"":`<circle cx="${hx}" cy="${hy}" r="8.5" fill="#09090d" stroke="#d8b4fe" stroke-width="2"/>`);
+}
+
+function escapeAttr(s){
+  return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+}
+
+function cardHTML(name, isDeload, isPriority){
+  const e = EX[name] || EX["Pancake PNF + Hip Flexor"];
+  const isExt = state.tier==="extreme" && !isDeload;
+  const checked = state.done[`${dayIdx}:${name}`] ? "checked" : "";
+  const rest = e.r ? `<button type="button" class="btn rest-btn" data-r="${e.r}">Rest ${e.r}s</button>` : "";
+  const rx = isDeload ? "Deload: 2x half-reps · 50% effort" : (isExt ? e.extreme : e.rx);
+  return `<article class="card ${isPriority?"prio":""}" id="ex-${encodeURIComponent(name)}" data-ex="${escapeAttr(name)}">
+    <div class="ex-head">
+      <div><span class="badge">${isPriority?"Today Priority · ":""}${e.pillar} · ${e.part}</span><h3 class="ex-title">${name}</h3></div>
+      <label class="chk"><input type="checkbox" class="ex-chk" ${checked}>Done</label>
+    </div>
+    <svg class="rig" viewBox="0 0 240 110"></svg>
+    <div class="phase">Eccentric</div>
+    <div class="rx">${rx}</div>
+    <div class="row">
+      <button type="button" class="btn pause-btn">Pause</button>
+      <button type="button" class="btn slow-btn">0.5x Slow</button>
+      ${rest}
+    </div>
+    <details><summary>Execution Cues</summary><ol>${e.c.map(x=>`<li>${x}</li>`).join("")}</ol></details>
+    <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.q)}">Form Guide</a></div>
+  </article>`;
+}
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch{} }
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY); if (!raw) return;
+    const p = JSON.parse(raw);
+    state = {records:p.records||{}, done:p.done||{}, tier:p.tier==="extreme"?"extreme":"monarch", sound:p.sound!==false};
+  }catch{}
+}
+function totalXP(){ return Object.values(state.done).filter(Boolean).length*40 + Object.keys(state.records).length*140; }
+
+function renderHUD(){
+  const xp = totalXP(), level = Math.floor(xp/600)+1, into = xp%600;
+  const ranks = ["E-Rank","D-Rank","C-Rank","B-Rank","A-Rank","S-Rank","National","Monarch"];
+  const rank = ranks[Math.min(ranks.length-1, Math.floor((level-1)/3))];
+  const doneToday = ALL_DAILY.filter(n => state.done[`${dayIdx}:${n}`]).length;
+  $("rankText").textContent = `${rank} · Lv.${level}`;
+  $("xpText").textContent = `${into} / 600 XP`;
+  $("xpBar").style.width = `${(into/600)*100}%`;
+  $("dayDoneKpi").textContent = `${doneToday}/${ALL_DAILY.length}`;
+  $("streakKpi").textContent = `${Object.keys(state.records).length}d`;
+  $("tierKpi").textContent = state.tier==="extreme"?"MAX":"CEILING";
+  $("soundToggle").textContent = state.sound?"Cue Audio: On":"Cue Audio: Off";
+  $("soundToggle").classList.toggle("on", state.sound);
+  document.querySelectorAll("[data-tier]").forEach(b => b.classList.toggle("on", b.dataset.tier===state.tier));
+}
+
+function renderPlanList(){
+  const day = DAYS[dayIdx] || DAYS[1];
+  const priority = day[3] || DAILY_CORE_FLOOR;
+  const listEl = $("planList"); if (!listEl) return;
+  listEl.innerHTML = priority.map(n => `<li class="${state.done[`${dayIdx}:${n}`]?"done":""}">${n} · <span class="meta">${(EX[n]||EX["Pancake PNF + Hip Flexor"]).rx}</span></li>`).join("");
+  const nextUp = priority.find(n => !state.done[`${dayIdx}:${n}`]) || ALL_DAILY.find(n => !state.done[`${dayIdx}:${n}`]) || priority[0];
+  const btn = $("jumpNext");
+  if (btn){
+    btn.textContent = `Start next: ${nextUp}`;
+    btn.onclick = () => document.getElementById(`ex-${encodeURIComponent(nextUp)}`)?.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+}
+
+function setTab(tab){
+  document.querySelectorAll(".nav-links button").forEach(b => b.classList.toggle("on", b.dataset.tab===tab));
+  document.querySelectorAll("section.tab").forEach(s => s.classList.toggle("on", s.id===tab));
+}
+
+function renderDay(i){
+  dayIdx = Number.isInteger(i) && DAYS[i] ? i : new Date().getDay();
+  rigs = [];
+  [...$("dayNav").children].forEach(b => b.classList.toggle("on", +b.dataset.d===dayIdx));
+  const [title, note, isDeload, priority] = DAYS[dayIdx];
+  const groups = [
+    ["1. Daily Flexibility (PNF)", CORE_DAILY.flex],
+    ["2. Daily Strength & Tendon", CORE_DAILY.strength],
+    ["3. Daily Stamina", CORE_DAILY.stamina],
+    ["4. Daily Endurance", CORE_DAILY.endurance],
+    ["5. Lever Core & Obliques", CORE_DAILY.core],
+    ["6. Cervical & Jaw Posture", CORE_DAILY.facial]
+  ];
+  let html = `<div class="card prio">
+    <div class="badge">Today's Execution Brief</div>
+    <h2 class="ex-title">${title}</h2>
+    <p class="meta">${note}</p>
+    <ol class="plan-list" id="planList"></ol>
+    <div class="row">
+      <button type="button" class="btn white" id="jumpNext">Start next</button>
+      <button type="button" class="btn" id="openVoice">Voice / CO₂ lab</button>
+    </div>
+  </div>`;
+  for (const [label, list] of groups){
+    html += `<div class="sec-title">${label}</div>` + list.map(n => cardHTML(n, isDeload, priority.includes(n))).join("");
+  }
+  $("feed").innerHTML = html;
+  renderPlanList();
+  $("openVoice").onclick = () => setTab("vocal");
+  $("feed").querySelectorAll(".card[data-ex]").forEach(el => {
+    const name = el.dataset.ex, e = EX[name] || EX["Pancake PNF + Hip Flexor"];
+    const rig = {svg:el.querySelector(".rig"), phase:el.querySelector(".phase"), a:e.a, b:e.b, t:0, dir:1, paused:false, slow:false};
+    rigs.push(rig);
+    el.querySelector(".ex-chk").onchange = ev => { state.done[`${dayIdx}:${name}`]=ev.target.checked; save(); renderHUD(); renderPlanList(); };
+    el.querySelector(".pause-btn").onclick = ev => { rig.paused=!rig.paused; ev.target.textContent=rig.paused?"Resume":"Pause"; };
+    el.querySelector(".slow-btn").onclick = ev => { rig.slow=!rig.slow; ev.target.classList.toggle("on",rig.slow); };
+    const rb = el.querySelector(".rest-btn");
+    if (rb){
+      let iv;
+      rb.onclick = () => {
+        clearInterval(iv);
+        const total = +rb.dataset.r, end = Date.now() + total*1000;
+        const tick = () => {
+          const left = Math.max(0, Math.ceil((end-Date.now())/1000));
+          rb.textContent = left ? `Rest ${left}s` : `Rest ${total}s`;
+          $("statusMsg").textContent = left ? `${name}: ${left}s rest remaining` : `${name}: rest complete`;
+          if (!left){ clearInterval(iv); beep(740,.18); }
+        };
+        tick(); iv = setInterval(tick, 250);
+      };
+    }
+  });
+}
+
+function renderMatrix(){
+  $("matrixFeed").innerHTML = `<div class="sec-title" style="margin-top:0">Ceiling Exercise Matrix</div>` +
+    Object.entries(EX).map(([n,e]) => `<div class="tile"><b>${n}</b> · <span class="meta">${e.pillar} (${e.part})</span><div class="meta">${e.rx} · Max: ${e.extreme}</div></div>`).join("");
+}
+function renderHistory(){
+  const entries = Object.entries(state.records).sort((a,b)=>b[0].localeCompare(a[0]));
+  $("hist").innerHTML = `<div class="sec-title" style="margin-top:0">Logged Sessions</div>` + (
+    entries.length ? entries.map(([d,r]) => `<div class="tile"><b>${d}</b> — Pull/Lever: ${r.pu||0} · Push/HSPU: ${r.ro||0} · BW: ${r.w||"—"}kg · CO₂: ${r.co2||0}s</div>`).join("")
+    : `<p class="meta">No sessions claimed yet.</p>`
+  );
+}
+
+function animRigs(){
+  for (const rig of rigs){
+    if (!rig.paused){
+      rig.t += rig.dir * (rig.slow ? .012 : .024);
+      if (rig.t >= 1){ rig.t=1; rig.dir=-1; }
+      if (rig.t <= 0){ rig.t=0; rig.dir=1; }
+      rig.phase.textContent = rig.dir < 0 ? "Eccentric" : "Concentric";
+    }
+    rig.svg.innerHTML = svgPose(rig.a,true) + svgPose(lerp(rig.a,rig.b,rig.t),false);
+  }
+  requestAnimationFrame(animRigs);
+}
+
+const MODES = {
+  co2:[["Inhale (Nose)",4],["Hold",4],["Exhale (Slow)",8],["Hold Empty",2]],
+  farinelli:[["Inhale",4],["Hold",8],["Hiss / Tone",12]],
+  siren:[["Inhale",3],["Vocal Glide",6],["Reset",3]]
+};
+let bTimer=null, bPhase=0, bLeft=0;
+function stopBreath(){ clearInterval(bTimer); bTimer=null; $("breathCue").textContent="Ready"; $("breathClock").textContent="00s"; }
+function stepBreath(){
+  const seq = MODES[$("breathMode").value], [label,secs] = seq[bPhase%seq.length];
+  bLeft=secs; $("breathCue").textContent=label; $("breathClock").textContent=`${String(bLeft).padStart(2,"0")}s`;
+  beep(560,.09); clearInterval(bTimer);
+  bTimer = setInterval(()=>{ bLeft--; if(bLeft<=0){bPhase++;stepBreath();return;} $("breathClock").textContent=`${String(bLeft).padStart(2,"0")}s`; },1000);
+}
+$("breathStart").onclick = () => { bPhase=0; stepBreath(); };
+$("breathStop").onclick = stopBreath;
+
+document.querySelectorAll(".nav-links button").forEach(b => b.onclick = () => setTab(b.dataset.tab));
+$("heroMatrix").onclick = () => { setTab("matrix"); $("console").scrollIntoView({behavior:"smooth"}); };
+$("dayNav").innerHTML = DAYS.map(([l],i)=>`<button type="button" data-d="${i}">${l.slice(0,3)}</button>`).join("");
+$("dayNav").querySelectorAll("button").forEach(b => b.onclick = () => { setTab("train"); renderDay(+b.dataset.d); renderHUD(); });
+document.querySelectorAll("[data-tier]").forEach(b => b.onclick = () => { state.tier=b.dataset.tier; save(); renderDay(dayIdx); renderHUD(); });
+$("soundToggle").onclick = () => { state.sound=!state.sound; save(); renderHUD(); };
+$("printBtn").onclick = () => window.print();
+
+$("logForm").onsubmit = e => {
+  e.preventDefault(); const d=$("date").value; if(!d) return;
+  state.records[d]={pu:+$("pu").value,ro:+$("ro").value,w:+$("w").value,co2:+$("co2").value};
+  save(); renderHUD(); renderHistory(); $("statusMsg").textContent=`Claimed XP for ${d}`;
+};
+$("waCopy").onclick = async () => {
+  const txt=`Shadow Monarch · ${$("rankText").textContent} · ${$("dayDoneKpi").textContent} quests · ${$("streakKpi").textContent}`;
+  try{ await navigator.clipboard.writeText(txt); $("statusMsg").textContent="Copied summary"; }catch{ $("statusMsg").textContent=txt; }
+};
+$("exportBtn").onclick = () => {
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}), url=URL.createObjectURL(blob);
+  const a=document.createElement("a"); a.href=url; a.download="shadow-monarch.json"; a.click(); URL.revokeObjectURL(url);
+};
+$("importBtn").onclick = () => $("importFile").click();
+$("importFile").onchange = async e => {
+  const f=e.target.files?.[0]; if(!f) return;
+  try{
+    const p=JSON.parse(await f.text());
+    state={records:p.records||{},done:p.done||{},tier:p.tier==="extreme"?"extreme":"monarch",sound:p.sound!==false};
+    save(); renderDay(dayIdx); renderHUD(); renderHistory(); $("statusMsg").textContent="Imported JSON backup";
+  }catch{ $("statusMsg").textContent="Invalid JSON file"; }
+};
+
+load(); renderDay(dayIdx); renderHUD(); renderMatrix(); renderHistory();
+if (!matchMedia("(prefers-reduced-motion:reduce)").matches) requestAnimationFrame(animRigs);
+</script>
+</body>
+</html>
