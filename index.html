@@ -197,8 +197,8 @@ footer{padding:44px 0 72px;color:var(--muted);font-size:13px;text-align:center}
 <main class="wrap">
   <section class="hero">
     <div>
-      <h1>Daily flexibility, strength, stamina &amp; endurance</h1>
-      <p>Every day runs a non-negotiable 4-pillar core—PNF flexibility, peak strength, stamina intervals, and endurance—plus lever core, cervical/jaw discipline, and CO₂ timers.</p>
+      <h1>Upper 2x ceiling, full-week tendon &amp; body rotation</h1>
+      <p>Each day renders only its assigned quests—daily flexibility and posture floor, rotating 1-RIR ceiling anchors, dedicated tendon loading, and capped stamina/endurance.</p>
       <div class="hero-actions">
         <a class="btn white" href="#console" id="heroStart">Start today's quest</a>
         <button type="button" class="btn" id="heroMatrix">View exercise matrix</button>
@@ -226,11 +226,11 @@ footer{padding:44px 0 72px;color:var(--muted);font-size:13px;text-align:center}
   </section>
 
   <section class="strip" aria-label="Daily pillars">
-    <div><b>Flexibility (PNF)</b>Daily hip/hamstring PNF</div>
-    <div><b>Strength</b>1-arm negatives, HSPU, RTO</div>
-    <div><b>Stamina</b>EMOM &amp; anaerobic bursts</div>
-    <div><b>Endurance</b>Zone 2 &amp; tempo work</div>
-    <div><b>Core &amp; Posture</b>Levers, chin tucks &amp; CO₂</div>
+    <div><b>Upper 2x / Wk</b>Heavy A + Speed/Shoulder B</div>
+    <div><b>Every Part Ceiling</b>1-RIR anchors rotated</div>
+    <div><b>Tendon Map</b>Elbows, knees, Achilles, grip</div>
+    <div><b>Daily Floor</b>PNF + posture/jaw reset</div>
+    <div><b>Stamina / End.</b>Rotating dose, Sun deload</div>
   </section>
 
   <section class="hud" id="console">
@@ -240,12 +240,12 @@ footer{padding:44px 0 72px;color:var(--muted);font-size:13px;text-align:center}
     </div>
     <div class="xp-track"><i id="xpBar"></i></div>
     <div class="kpis">
-      <div class="kpi"><b id="dayDoneKpi">0/13</b><span>Today's Quests</span></div>
+      <div class="kpi"><b id="dayDoneKpi">0/0</b><span>Today's Quests</span></div>
       <div class="kpi"><b id="streakKpi">0d</b><span>Logged Days</span></div>
-      <div class="kpi"><b id="tierKpi">CEILING</b><span>Active Ceiling</span></div>
+      <div class="kpi"><b id="tierKpi">CEILING</b><span>Active Mode</span></div>
     </div>
     <div class="toolbar">
-      <button type="button" class="btn on" data-tier="monarch">Ceiling (1 RIR)</button>
+      <button type="button" class="btn on" data-tier="monarch">Ceiling (1 RIR Anchors)</button>
       <button type="button" class="btn" data-tier="extreme">Max Skill / Load</button>
       <button type="button" class="btn on" id="soundToggle">Cue Audio: On</button>
       <button type="button" class="btn" id="waCopy">Share Log</button>
@@ -303,8 +303,9 @@ footer{padding:44px 0 72px;color:var(--muted);font-size:13px;text-align:center}
   <section id="rules" class="tab">
     <div class="card">
       <div class="sec-title" style="margin-top:0">Operating Rules</div>
-      <p><b>Daily 4-Pillar Floor:</b> Every day—including Sunday deloads—includes Flexibility (PNF), Strength, Stamina, and Endurance. Wave-load the heavy ceiling sets across the week so tendons and CNS recover.</p>
-      <p class="warn"><b>Physiology &amp; Safety Cap:</b> Posture, nasal breathing, and masseter release improve submental angle, airway habits, and fluid de-bloating—they do not reshape bone. Avoid hard gum marathons, keep neck isometrics controlled, and never train CO₂ holds near water.</p>
+      <p><b>Per-Day Quest Capping:</b> Each day renders only its assigned floor, 1-RIR ceiling anchors, tendon slot, and rotating stamina/endurance dose—never all 13 movements every day.</p>
+      <p><b>Upper 2x Rule:</b> Monday is heavy push/pull ceiling; Thursday is shoulder/density ceiling with 2–3 RIR secondary support so CNS and tendon output stay high.</p>
+      <p class="warn"><b>Tendon &amp; Safety Cap:</b> Space 1-arm negatives, levers, and Nordics by 48+ hours. Keep Sunday at 50% volume, avoid hard gum marathons, and never train CO₂ holds near water.</p>
     </div>
   </section>
 
@@ -313,52 +314,81 @@ footer{padding:44px 0 72px;color:var(--muted);font-size:13px;text-align:center}
 
 <script>
 const EX = {
-  "1-Arm Pull Negative / Archer": {pillar:"STRENGTH", part:"Lats, Brachialis & Grip", rx:"4x3-5/side · 6s lower · 150s", extreme:"Weighted 1-Arm Assisted + Towel Dead Hang (45s)", r:150, q:"one arm pull up negative progression", a:[48,46,74,60,128,74,168,88,198,98,92,34], b:[64,44,88,58,136,72,172,88,198,98,92,54], c:["Full dead hang to start","6s eccentric control","No elbow flare"]},
-  "Towel / False-Grip Hang": {pillar:"STRENGTH", part:"Finger Flexors & Tendons", rx:"3x30-45s · 120s", extreme:"1-Arm Towel Hang Negatives + Ring False Support", r:120, q:"towel hang grip strength training", a:[112,24,112,48,112,72,112,90,112,102,112,10], b:[112,28,112,52,112,76,112,92,112,102,112,14], c:["Pack shoulders away from ears","Grip high on towel","Brace core"]},
-  "Pseudo-Planche / RTO Dip": {pillar:"STRENGTH", part:"Anterior Delts, Chest & Triceps", rx:"4x5-8 · 2s lean/pause · 150s", extreme:"90-Degree Push-Up Negatives / Ring RTO", r:150, q:"pseudo planche push up RTO dip tutorial", a:[28,54,50,64,102,72,150,82,196,98,58,100], b:[20,76,42,86,96,88,148,92,196,98,48,100], c:["Protract scapulae","Forward lean locked","Full lockout"]},
-  "Strict Wall / Freestanding HSPU": {pillar:"STRENGTH", part:"Delts, Traps & Triceps", rx:"4x4-8 · 3s lower · 150s", extreme:"Deficit HSPU + Handstand Hold (45s)", r:150, q:"strict handstand push up progression", a:[112,96,112,74,112,50,112,32,112,18,112,6], b:[112,72,112,56,112,38,112,26,112,16,112,12], c:["Ribcage tucked","Head clears floor cleanly","Vertical stack"]},
-  "Nordic Curl Eccentric": {pillar:"STRENGTH", part:"Hamstrings & Knee Tendons", rx:"3x4-6 · 5s lower · 150s", extreme:"Full Nordic Curl + Single-Leg RDL Load", r:150, q:"nordic hamstring curl progression", a:[112,22,112,46,112,70,112,92,112,102,94,54], b:[54,84,78,82,130,62,156,88,192,102,42,88], c:["Hips stay extended","Control last 20 deg","Catch softly with hands"]},
-  "Weighted Single-Leg ATG Split": {pillar:"STRENGTH", part:"Quads, Glutes & Ankles", rx:"3x6-8/leg · 120s", extreme:"Heel-Elevated Loaded Split + Single-Leg Thrust", r:120, q:"ATG split squat progression form", a:[112,20,112,44,112,70,112,86,112,102,80,46], b:[94,48,98,70,108,90,78,80,114,102,62,64], c:["Knee tracks past toes in control","Square pelvis","Drive through midfoot"]},
-  "Front-Lever Tuck / Negative": {pillar:"CORE", part:"Anti-Extension & Lats", rx:"4x5-8s hold / 4s lower · 120s", extreme:"One-Leg / Straddle Front Lever Negatives", r:120, q:"front lever progression tutorial", a:[54,84,78,82,130,62,164,40,194,20,58,96], b:[54,84,78,82,148,82,176,82,202,82,58,96], c:["Depress lats hard","Flat horizontal torso","No hip sag"]},
-  "Long-Lever Ab-Wheel / Wiper": {pillar:"CORE", part:"Deep Core & Serratus", rx:"3x6-10 + 3x8 wipers/side", extreme:"Standing Rollout Negatives + Hanging Wipers", r:90, q:"ab wheel rollout progression form", a:[36,80,60,86,114,92,156,82,194,72,32,64], b:[28,86,52,90,112,94,154,96,196,98,22,96], c:["Pelvis posteriorly tilted","Exhale at end range","Zero lumbar arch"]},
-  "EMOM Thruster / Burpee + Carry": {pillar:"STAMINA", part:"VO2 Max & Work Capacity", rx:"12m EMOM: 5 burpees + 30s pack carry", extreme:"18m EMOM: 8 sprawls + heavy 1-arm carry", r:60, q:"EMOM burpee carry conditioning", a:[112,18,112,42,112,68,106,88,118,102,108,10], b:[34,66,60,76,116,82,154,92,190,98,64,100], c:["Smooth nasal/rhythmic cadence","Packed ribs","Locked-in pace"]},
-  "Zone 2 / Tempo Sprint Repeats": {pillar:"ENDURANCE", part:"Aerobic Base & Lactate Flush", rx:"20m steady or 6x30s strides · 60s walk", extreme:"35m tempo + 8x45s hill/stair repeats", r:60, q:"interval sprint conditioning endurance", a:[108,20,106,44,110,70,94,88,128,102,92,40], b:[106,20,104,44,110,70,120,88,88,102,58,32], c:["Tall posture, relaxed jaw","Controlled cadence","Never gas out on rep 1"]},
-  "Pancake PNF + Hip Flexor": {pillar:"FLEXIBILITY (PNF)", part:"Adductors, Hamstrings & Hips", rx:"2x60s PNF · 5s contract/relax", extreme:"3x60s Loaded Pancake + Couch Stretch PNF", r:0, q:"pancake PNF stretching tutorial", a:[104,24,102,48,104,70,84,86,76,102,96,56], b:[98,32,96,54,106,80,138,96,180,100,88,72], c:["Hinge from hips, not lumbar","5s gentle contract, exhale deeper","No sharp joint pinch"]},
-  "Deep Chin Tuck + Cervical ISO": {pillar:"FACIAL & POSTURE", part:"Submental Angle & Neck Align", rx:"3x10 holds (5s) + 4-way neck ISO (6s)", extreme:"3x12 holds + Wall-Backed Posture Reset", r:30, q:"deep neck flexor chin tuck isometric", a:[106,24,106,48,106,72,106,88,106,102,96,58], b:[96,25,104,48,106,72,106,88,106,102,96,58], c:["Glide chin straight back (no nod)","Light hand resistance, zero pain","Nasal breathing only"]},
-  "Masseter Release + Tongue Posture": {pillar:"FACIAL & POSTURE", part:"Jaw Tension & Hyoid Habit", rx:"90s cheek/jaw release + 3x30s palate hold", extreme:"2m buccal/masseter release + Nasal Reset", r:30, q:"masseter jaw release massage tongue posture", a:[106,24,106,48,106,72,106,88,106,102,96,58], b:[104,25,105,48,106,72,106,88,106,102,98,58], c:["Unclench molars, lips sealed","Soft tongue contact—no prying","Improves comfort/bloating, not bone"]}
+  "Pancake PNF + Hip Flexor": {group:"FLEXIBILITY FLOOR", pillar:"FLEXIBILITY", part:"Hips, Adductors & Hamstrings", rx:"2x60s PNF · 5s contract/relax", extreme:"3x60s Loaded Pancake + Couch Stretch PNF", r:0, q:"pancake PNF stretching tutorial", a:[104,24,102,48,104,70,84,86,76,102,96,56], b:[98,32,96,54,106,80,138,96,180,100,88,72], c:["Hinge from hips, not lumbar","5s gentle contract, exhale deeper","No sharp joint pinch"]},
+  "Deep Chin Tuck + Cervical ISO": {group:"POSTURE & JAW FLOOR", pillar:"POSTURE", part:"Submental Angle & Neck Align", rx:"3x10 holds (5s) + 4-way ISO (6s)", extreme:"3x12 holds + Wall-Backed Posture Reset", r:30, q:"deep neck flexor chin tuck isometric", a:[106,24,106,48,106,72,106,88,106,102,96,58], b:[96,25,104,48,106,72,106,88,106,102,96,58], c:["Glide chin straight back","Light hand resistance, zero pain","Nasal breathing only"]},
+  "Masseter Release + Tongue Posture": {group:"POSTURE & JAW FLOOR", pillar:"POSTURE", part:"Jaw Tension & Hyoid Habit", rx:"90s release + 3x30s palate hold", extreme:"2m release + Nasal Reset", r:30, q:"masseter jaw release massage tongue posture", a:[106,24,106,48,106,72,106,88,106,102,96,58], b:[104,25,105,48,106,72,106,88,106,102,98,58], c:["Unclench molars, lips sealed","Soft tongue contact, no prying","Improves comfort, not bone"]},
+  "1-Arm Pull Negative / Archer": {group:"CEILING ANCHORS", pillar:"STRENGTH", part:"Lats, Brachialis & Elbow Tendon", rx:"4x3-5/side · 6s lower · 150s (1 RIR)", extreme:"Weighted 1-Arm Assisted + Negatives", r:150, q:"one arm pull up negative progression", a:[48,46,74,60,128,74,168,88,198,98,92,34], b:[64,44,88,58,136,72,172,88,198,98,92,54], c:["Full dead hang to start","6s eccentric control","No elbow flare"]},
+  "Pseudo-Planche / RTO Dip": {group:"CEILING ANCHORS", pillar:"STRENGTH", part:"Anterior Delts, Chest & Triceps", rx:"4x5-8 · 2s lean · 150s (1 RIR)", extreme:"90-Degree Push-Up Negatives / RTO", r:150, q:"pseudo planche push up RTO dip tutorial", a:[28,54,50,64,102,72,150,82,196,98,58,100], b:[20,76,42,86,96,88,148,92,196,98,48,100], c:["Protract scapulae","Forward lean locked","Full lockout"]},
+  "Weighted Single-Leg ATG Split": {group:"CEILING ANCHORS", pillar:"STRENGTH", part:"Quads, Glutes & Patellar Tendon", rx:"3x6-8/leg · 120s (1 RIR)", extreme:"Heel-Elevated Loaded Split", r:120, q:"ATG split squat progression form", a:[112,20,112,44,112,70,112,86,112,102,80,46], b:[94,48,98,70,108,90,78,80,114,102,62,64], c:["Knee tracks past toes in control","Square pelvis","Drive through midfoot"]},
+  "Front-Lever Tuck / Negative": {group:"CEILING ANCHORS", pillar:"CORE", part:"Anti-Extension & Lats", rx:"4x5-8s hold / 4s lower · 120s (1 RIR)", extreme:"One-Leg / Straddle Lever Negatives", r:120, q:"front lever progression tutorial", a:[54,84,78,82,130,62,164,40,194,20,58,96], b:[54,84,78,82,148,82,176,82,202,82,58,96], c:["Depress lats hard","Flat horizontal torso","No hip sag"]},
+  "Strict Wall / Freestanding HSPU": {group:"CEILING ANCHORS", pillar:"STRENGTH", part:"Delts, Traps & Shoulder Tendon", rx:"4x4-8 · 3s lower · 150s (1 RIR)", extreme:"Deficit HSPU + 45s Hold", r:150, q:"strict handstand push up progression", a:[112,96,112,74,112,50,112,32,112,18,112,6], b:[112,72,112,56,112,38,112,26,112,16,112,12], c:["Ribcage tucked","Head clears floor cleanly","Vertical stack"]},
+  "Nordic Curl Eccentric": {group:"CEILING ANCHORS", pillar:"STRENGTH", part:"Hamstrings & Tendons", rx:"3x4-6 · 5s lower · 150s (1 RIR)", extreme:"Full Nordic + Single-Leg RDL Load", r:150, q:"nordic hamstring curl progression", a:[112,22,112,46,112,70,112,92,112,102,94,54], b:[54,84,78,82,130,62,156,88,192,102,42,88], c:["Hips stay extended","Control last 20 deg","Catch softly with hands"]},
+  "Towel / False-Grip Hang": {group:"TENDON & SUPPORT", pillar:"TENDON", part:"Forearm Flexors & Grip Tendons", rx:"3x30-45s · 120s (2-3 RIR)", extreme:"1-Arm Towel Hang Negatives", r:120, q:"towel hang grip strength training", a:[112,24,112,48,112,72,112,90,112,102,112,10], b:[112,28,112,52,112,76,112,92,112,102,112,14], c:["Pack shoulders down","Grip high on towel","Brace core"]},
+  "Long-Lever Ab-Wheel / Wiper": {group:"TENDON & SUPPORT", pillar:"CORE", part:"Deep Core & Serratus", rx:"3x6-10 + 3x8 wipers (2-3 RIR)", extreme:"Standing Rollout Negatives", r:90, q:"ab wheel rollout progression form", a:[36,80,60,86,114,92,156,82,194,72,32,64], b:[28,86,52,90,112,94,154,96,196,98,22,96], c:["Pelvis posteriorly tilted","Exhale at end range","Zero lumbar arch"]},
+  "Elbow & Scapular Tendon Prep": {group:"TENDON & SUPPORT", pillar:"TENDON", part:"Medial/Lateral Elbow & Cuff", rx:"3x40s isometric + band/ring cars", extreme:"Weighted Wrist/Cuff ISO Holds", r:60, q:"elbow tendonitis isometric exercise", a:[112,24,112,48,112,72,112,90,112,102,112,10], b:[106,30,104,54,108,76,110,92,112,102,104,26], c:["Pain-free tension only","Slow 3s tempo","Zero joint snapping"]},
+  "Patellar Quad ISO Hold": {group:"TENDON & SUPPORT", pillar:"TENDON", part:"Patellar & Quad Tendon", rx:"3x45s wall/split ISO · 90s", extreme:"Single-Leg Heavy Spanish/Split ISO", r:90, q:"patellar tendon isometric hold", a:[112,20,112,44,112,70,112,86,112,102,80,46], b:[110,24,108,48,106,72,104,88,102,102,86,52], c:["Steady mid-range knee angle","Calm breathing","No sharp knee pain"]},
+  "Achilles & Calf Isometric/Tempo": {group:"TENDON & SUPPORT", pillar:"TENDON", part:"Achilles & Soleus/Gastroc", rx:"3x45s ISO + 3x10 slow raise", extreme:"Single-Leg Deficit Calf ISO", r:75, q:"achilles tendon isometric calf raise", a:[112,20,112,44,112,70,112,86,112,102,106,58], b:[112,14,112,38,112,64,112,82,112,96,106,52], c:["Straight & bent-knee versions","Controlled lowering","Stop if morning flare spikes"]},
+  "Short EMOM Conditioning": {group:"CONDITIONING DOSE", pillar:"STAMINA", part:"Work Capacity (Capped)", rx:"8m EMOM: 5 burpees + 20s carry", extreme:"12m EMOM: 7 sprawls + heavy carry", r:60, q:"EMOM burpee carry conditioning", a:[112,18,112,42,112,68,106,88,118,102,108,10], b:[34,66,60,76,116,82,154,92,190,98,64,100], c:["Smooth nasal/rhythmic cadence","Packed ribs","Never gas out early"]},
+  "Zone 2 / Tempo Base": {group:"CONDITIONING DOSE", pillar:"ENDURANCE", part:"Aerobic Base & Recovery", rx:"20m steady Zone 2 or tempo", extreme:"30m progressive tempo block", r:0, q:"zone 2 aerobic base training", a:[108,20,106,44,110,70,94,88,128,102,92,40], b:[106,20,104,44,110,70,120,88,88,102,58,32], c:["Conversational nasal pace","Tall posture","No sprint drift"]},
+  "Loaded Carries & CO₂ Reset": {group:"CONDITIONING DOSE", pillar:"STAMINA", part:"Grip, Trunk & Breath Tolerance", rx:"4x40m farmer carry + 3 CO₂ rounds", extreme:"6x40m heavy 1-arm carry + CO₂", r:90, q:"farmer carry core conditioning", a:[112,20,112,44,112,70,112,88,112,102,104,68], b:[110,22,108,46,110,72,106,88,108,102,106,66], c:["Shoulders packed, ribs down","Steady gait","Never train CO₂ near water"]}
 };
-
-const CORE_DAILY = {
-  flex: ["Pancake PNF + Hip Flexor"],
-  strength: ["1-Arm Pull Negative / Archer","Towel / False-Grip Hang","Pseudo-Planche / RTO Dip","Strict Wall / Freestanding HSPU","Nordic Curl Eccentric","Weighted Single-Leg ATG Split"],
-  core: ["Front-Lever Tuck / Negative","Long-Lever Ab-Wheel / Wiper"],
-  stamina: ["EMOM Thruster / Burpee + Carry"],
-  endurance: ["Zone 2 / Tempo Sprint Repeats"],
-  facial: ["Deep Chin Tuck + Cervical ISO","Masseter Release + Tongue Posture"]
-};
-const ALL_DAILY = Object.values(CORE_DAILY).flat();
-
-const DAILY_CORE_FLOOR = [
-  "Pancake PNF + Hip Flexor",
-  "1-Arm Pull Negative / Archer",
-  "EMOM Thruster / Burpee + Carry",
-  "Zone 2 / Tempo Sprint Repeats"
-];
 
 const DAYS = [
-  ["Sun · Deload", "50% sets, still hitting daily flexibility, strength, stamina & endurance", true, [...DAILY_CORE_FLOOR,"Deep Chin Tuck + Cervical ISO"]],
-  ["Mon · Upper", "Daily 4-pillar floor + heavy pulls, levers & HSPU", false, [...DAILY_CORE_FLOOR,"Pseudo-Planche / RTO Dip","Strict Wall / Freestanding HSPU"]],
-  ["Tue · Lower", "Daily 4-pillar floor + Nordics, ATG splits & jaw reset", false, [...DAILY_CORE_FLOOR,"Nordic Curl Eccentric","Weighted Single-Leg ATG Split","Masseter Release + Tongue Posture"]],
-  ["Wed · Engine", "Daily 4-pillar floor + oblique levers & cervical ISO", false, [...DAILY_CORE_FLOOR,"Long-Lever Ab-Wheel / Wiper","Deep Chin Tuck + Cervical ISO"]],
-  ["Thu · Upper", "Daily 4-pillar floor + grip hangs & second upper wave", false, [...DAILY_CORE_FLOOR,"Towel / False-Grip Hang","Front-Lever Tuck / Negative"]],
-  ["Fri · Lower", "Daily 4-pillar floor + eccentric leg density & posture", false, [...DAILY_CORE_FLOOR,"Weighted Single-Leg ATG Split","Deep Chin Tuck + Cervical ISO"]],
-  ["Sat · Gauntlet", "Daily 4-pillar floor + full posture & jaw protocol", false, [...DAILY_CORE_FLOOR,"Deep Chin Tuck + Cervical ISO","Masseter Release + Tongue Posture"]]
+  {
+    title:"Sun · Deload & Restore",
+    note:"50% sets, zero max negatives. Keeps daily flexibility and posture intact while tendons remodel.",
+    deload:true,
+    anchors:[],
+    items:["Pancake PNF + Hip Flexor","Deep Chin Tuck + Cervical ISO","Masseter Release + Tongue Posture","Zone 2 / Tempo Base"]
+  },
+  {
+    title:"Mon · Upper A (Heavy Ceiling)",
+    note:"Upper 1/2: Heavy 1-RIR push/pull ceiling + elbow/scapular tendon prep + short capped EMOM.",
+    deload:false,
+    anchors:["Pseudo-Planche / RTO Dip","1-Arm Pull Negative / Archer"],
+    items:["Pancake PNF + Hip Flexor","Deep Chin Tuck + Cervical ISO","Pseudo-Planche / RTO Dip","1-Arm Pull Negative / Archer","Elbow & Scapular Tendon Prep","Short EMOM Conditioning"]
+  },
+  {
+    title:"Tue · Lower A (Quad & Patellar)",
+    note:"Quad/knee ceiling + patellar tendon ISO + jaw reset. No hard intervals to protect CNS.",
+    deload:false,
+    anchors:["Weighted Single-Leg ATG Split"],
+    items:["Pancake PNF + Hip Flexor","Masseter Release + Tongue Posture","Weighted Single-Leg ATG Split","Patellar Quad ISO Hold","Zone 2 / Tempo Base"]
+  },
+  {
+    title:"Wed · Levers, Grip & Stamina",
+    note:"Lever ceiling + forearm/grip tendon hold + capped stamina block (48h+ from Mon pulls).",
+    deload:false,
+    anchors:["Front-Lever Tuck / Negative"],
+    items:["Pancake PNF + Hip Flexor","Deep Chin Tuck + Cervical ISO","Front-Lever Tuck / Negative","Towel / False-Grip Hang","Short EMOM Conditioning"]
+  },
+  {
+    title:"Thu · Upper B (Shoulder / Density)",
+    note:"Upper 2/2: HSPU ceiling + controlled lever/core support (2–3 RIR) + aerobic flush.",
+    deload:false,
+    anchors:["Strict Wall / Freestanding HSPU"],
+    items:["Pancake PNF + Hip Flexor","Deep Chin Tuck + Cervical ISO","Strict Wall / Freestanding HSPU","Long-Lever Ab-Wheel / Wiper","Zone 2 / Tempo Base"]
+  },
+  {
+    title:"Fri · Lower B (Posterior & Achilles)",
+    note:"Hamstring eccentric ceiling + Achilles ISO/tempo + jaw release.",
+    deload:false,
+    anchors:["Nordic Curl Eccentric"],
+    items:["Pancake PNF + Hip Flexor","Masseter Release + Tongue Posture","Nordic Curl Eccentric","Achilles & Calf Isometric/Tempo","Zone 2 / Tempo Base"]
+  },
+  {
+    title:"Sat · Contrast & Carry Gauntlet",
+    note:"Full-body carry/grip stamina + CO₂ tolerance + hip PNF (1–2 RIR, no max negatives).",
+    deload:false,
+    anchors:["Loaded Carries & CO₂ Reset"],
+    items:["Pancake PNF + Hip Flexor","Deep Chin Tuck + Cervical ISO","Loaded Carries & CO₂ Reset","Elbow & Scapular Tendon Prep"]
+  }
 ];
 
-const KEY = "shadow_monarch_saas_v3";
+const KEY = "shadow_monarch_saas_v4";
 const $ = id => document.getElementById(id);
 let state = {records:{}, done:{}, tier:"monarch", sound:true};
-let dayIdx = new Date().getDay(), rigs = [], audioCtx = null;
+let dayIdx = new Date().getDay(), rigs = [], audioCtx = null, activeRestIv = null;
 
 const isoToday = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
 $("date").value = isoToday();
@@ -368,11 +398,11 @@ window.addEventListener("error", ev => {
   if (m) m.textContent = `Error: ${ev.message || "Script error"}`;
 });
 
-function beep(freq=520, dur=.12){
+async function beep(freq=520, dur=.12){
   if (!state.sound) return;
   try{
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === "suspended") audioCtx.resume();
+    if (audioCtx.state === "suspended") await audioCtx.resume();
     const o = audioCtx.createOscillator(), g = audioCtx.createGain();
     o.type = "sine"; o.frequency.value = freq; g.gain.value = .045;
     o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + dur);
@@ -420,15 +450,15 @@ function escapeAttr(s){
   return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
 }
 
-function cardHTML(name, isDeload, isPriority){
+function cardHTML(name, isDeload, isAnchor){
   const e = EX[name] || EX["Pancake PNF + Hip Flexor"];
   const isExt = state.tier==="extreme" && !isDeload;
   const checked = state.done[`${dayIdx}:${name}`] ? "checked" : "";
   const rest = e.r ? `<button type="button" class="btn rest-btn" data-r="${e.r}">Rest ${e.r}s</button>` : "";
-  const rx = isDeload ? "Deload: 2x half-reps · 50% effort" : (isExt ? e.extreme : e.rx);
-  return `<article class="card ${isPriority?"prio":""}" id="ex-${encodeURIComponent(name)}" data-ex="${escapeAttr(name)}">
+  const rx = isDeload ? "Deload: 2x half-reps · 50% effort · 0 max negatives" : (isExt ? e.extreme : e.rx);
+  return `<article class="card ${isAnchor?"prio":""}" id="ex-${encodeURIComponent(name)}" data-ex="${escapeAttr(name)}">
     <div class="ex-head">
-      <div><span class="badge">${isPriority?"Today Priority · ":""}${e.pillar} · ${e.part}</span><h3 class="ex-title">${name}</h3></div>
+      <div><span class="badge">${isAnchor?"1-RIR Ceiling Anchor · ":""}${e.pillar} · ${e.part}</span><h3 class="ex-title">${name}</h3></div>
       <label class="chk"><input type="checkbox" class="ex-chk" ${checked}>Done</label>
     </div>
     <svg class="rig" viewBox="0 0 240 110"></svg>
@@ -455,27 +485,30 @@ function load(){
 function totalXP(){ return Object.values(state.done).filter(Boolean).length*40 + Object.keys(state.records).length*140; }
 
 function renderHUD(){
+  const day = DAYS[dayIdx] || DAYS[0];
   const xp = totalXP(), level = Math.floor(xp/600)+1, into = xp%600;
   const ranks = ["E-Rank","D-Rank","C-Rank","B-Rank","A-Rank","S-Rank","National","Monarch"];
   const rank = ranks[Math.min(ranks.length-1, Math.floor((level-1)/3))];
-  const doneToday = ALL_DAILY.filter(n => state.done[`${dayIdx}:${n}`]).length;
+  const doneToday = day.items.filter(n => state.done[`${dayIdx}:${n}`]).length;
   $("rankText").textContent = `${rank} · Lv.${level}`;
   $("xpText").textContent = `${into} / 600 XP`;
   $("xpBar").style.width = `${(into/600)*100}%`;
-  $("dayDoneKpi").textContent = `${doneToday}/${ALL_DAILY.length}`;
+  $("dayDoneKpi").textContent = `${doneToday}/${day.items.length}`;
   $("streakKpi").textContent = `${Object.keys(state.records).length}d`;
-  $("tierKpi").textContent = state.tier==="extreme"?"MAX":"CEILING";
+  $("tierKpi").textContent = day.deload ? "DELOAD" : (state.tier==="extreme"?"MAX":"CEILING");
   $("soundToggle").textContent = state.sound?"Cue Audio: On":"Cue Audio: Off";
   $("soundToggle").classList.toggle("on", state.sound);
   document.querySelectorAll("[data-tier]").forEach(b => b.classList.toggle("on", b.dataset.tier===state.tier));
 }
 
 function renderPlanList(){
-  const day = DAYS[dayIdx] || DAYS[1];
-  const priority = day[3] || DAILY_CORE_FLOOR;
+  const day = DAYS[dayIdx] || DAYS[0];
   const listEl = $("planList"); if (!listEl) return;
-  listEl.innerHTML = priority.map(n => `<li class="${state.done[`${dayIdx}:${n}`]?"done":""}">${n} · <span class="meta">${(EX[n]||EX["Pancake PNF + Hip Flexor"]).rx}</span></li>`).join("");
-  const nextUp = priority.find(n => !state.done[`${dayIdx}:${n}`]) || ALL_DAILY.find(n => !state.done[`${dayIdx}:${n}`]) || priority[0];
+  listEl.innerHTML = day.items.map(n => {
+    const tag = day.anchors.includes(n) ? " · <b>[1 RIR]</b>" : "";
+    return `<li class="${state.done[`${dayIdx}:${n}`]?"done":""}">${n}${tag} · <span class="meta">${(EX[n]||EX["Pancake PNF + Hip Flexor"]).rx}</span></li>`;
+  }).join("");
+  const nextUp = day.items.find(n => !state.done[`${dayIdx}:${n}`]) || day.items[0];
   const btn = $("jumpNext");
   if (btn){
     btn.textContent = `Start next: ${nextUp}`;
@@ -489,34 +522,34 @@ function setTab(tab){
 }
 
 function renderDay(i){
+  clearInterval(activeRestIv); activeRestIv = null;
   dayIdx = Number.isInteger(i) && DAYS[i] ? i : new Date().getDay();
   rigs = [];
   [...$("dayNav").children].forEach(b => b.classList.toggle("on", +b.dataset.d===dayIdx));
-  const [title, note, isDeload, priority] = DAYS[dayIdx];
-  const groups = [
-    ["1. Daily Flexibility (PNF)", CORE_DAILY.flex],
-    ["2. Daily Strength & Tendon", CORE_DAILY.strength],
-    ["3. Daily Stamina", CORE_DAILY.stamina],
-    ["4. Daily Endurance", CORE_DAILY.endurance],
-    ["5. Lever Core & Obliques", CORE_DAILY.core],
-    ["6. Cervical & Jaw Posture", CORE_DAILY.facial]
-  ];
+  const day = DAYS[dayIdx];
+  const groups = ["FLEXIBILITY FLOOR","POSTURE & JAW FLOOR","CEILING ANCHORS","TENDON & SUPPORT","CONDITIONING DOSE"];
+
   let html = `<div class="card prio">
-    <div class="badge">Today's Execution Brief</div>
-    <h2 class="ex-title">${title}</h2>
-    <p class="meta">${note}</p>
+    <div class="badge">Today's Execution Brief · ${day.items.length} Quests</div>
+    <h2 class="ex-title">${day.title}</h2>
+    <p class="meta">${day.note}</p>
     <ol class="plan-list" id="planList"></ol>
     <div class="row">
       <button type="button" class="btn white" id="jumpNext">Start next</button>
       <button type="button" class="btn" id="openVoice">Voice / CO₂ lab</button>
     </div>
   </div>`;
-  for (const [label, list] of groups){
-    html += `<div class="sec-title">${label}</div>` + list.map(n => cardHTML(n, isDeload, priority.includes(n))).join("");
+
+  for (const grp of groups){
+    const matches = day.items.filter(n => (EX[n]?.group || "FLEXIBILITY FLOOR") === grp);
+    if (!matches.length) continue;
+    html += `<div class="sec-title">${grp}</div>` + matches.map(n => cardHTML(n, day.deload, day.anchors.includes(n))).join("");
   }
+
   $("feed").innerHTML = html;
   renderPlanList();
   $("openVoice").onclick = () => setTab("vocal");
+
   $("feed").querySelectorAll(".card[data-ex]").forEach(el => {
     const name = el.dataset.ex, e = EX[name] || EX["Pancake PNF + Hip Flexor"];
     const rig = {svg:el.querySelector(".rig"), phase:el.querySelector(".phase"), a:e.a, b:e.b, t:0, dir:1, paused:false, slow:false};
@@ -526,24 +559,24 @@ function renderDay(i){
     el.querySelector(".slow-btn").onclick = ev => { rig.slow=!rig.slow; ev.target.classList.toggle("on",rig.slow); };
     const rb = el.querySelector(".rest-btn");
     if (rb){
-      let iv;
       rb.onclick = () => {
-        clearInterval(iv);
+        clearInterval(activeRestIv);
+        document.querySelectorAll(".rest-btn").forEach(btn => { btn.textContent = `Rest ${btn.dataset.r}s`; });
         const total = +rb.dataset.r, end = Date.now() + total*1000;
         const tick = () => {
           const left = Math.max(0, Math.ceil((end-Date.now())/1000));
           rb.textContent = left ? `Rest ${left}s` : `Rest ${total}s`;
           $("statusMsg").textContent = left ? `${name}: ${left}s rest remaining` : `${name}: rest complete`;
-          if (!left){ clearInterval(iv); beep(740,.18); }
+          if (!left){ clearInterval(activeRestIv); activeRestIv = null; beep(740,.18); }
         };
-        tick(); iv = setInterval(tick, 250);
+        tick(); activeRestIv = setInterval(tick, 250);
       };
     }
   });
 }
 
 function renderMatrix(){
-  $("matrixFeed").innerHTML = `<div class="sec-title" style="margin-top:0">Ceiling Exercise Matrix</div>` +
+  $("matrixFeed").innerHTML = `<div class="sec-title" style="margin-top:0">Full Exercise &amp; Tendon Matrix</div>` +
     Object.entries(EX).map(([n,e]) => `<div class="tile"><b>${n}</b> · <span class="meta">${e.pillar} (${e.part})</span><div class="meta">${e.rx} · Max: ${e.extreme}</div></div>`).join("");
 }
 function renderHistory(){
@@ -585,7 +618,7 @@ $("breathStop").onclick = stopBreath;
 
 document.querySelectorAll(".nav-links button").forEach(b => b.onclick = () => setTab(b.dataset.tab));
 $("heroMatrix").onclick = () => { setTab("matrix"); $("console").scrollIntoView({behavior:"smooth"}); };
-$("dayNav").innerHTML = DAYS.map(([l],i)=>`<button type="button" data-d="${i}">${l.slice(0,3)}</button>`).join("");
+$("dayNav").innerHTML = DAYS.map((d,i)=>`<button type="button" data-d="${i}">${d.title.slice(0,3)}</button>`).join("");
 $("dayNav").querySelectorAll("button").forEach(b => b.onclick = () => { setTab("train"); renderDay(+b.dataset.d); renderHUD(); });
 document.querySelectorAll("[data-tier]").forEach(b => b.onclick = () => { state.tier=b.dataset.tier; save(); renderDay(dayIdx); renderHUD(); });
 $("soundToggle").onclick = () => { state.sound=!state.sound; save(); renderHUD(); };
@@ -609,6 +642,7 @@ $("importFile").onchange = async e => {
   const f=e.target.files?.[0]; if(!f) return;
   try{
     const p=JSON.parse(await f.text());
+    if (!p || typeof p !== "object") throw new Error("Invalid");
     state={records:p.records||{},done:p.done||{},tier:p.tier==="extreme"?"extreme":"monarch",sound:p.sound!==false};
     save(); renderDay(dayIdx); renderHUD(); renderHistory(); $("statusMsg").textContent="Imported JSON backup";
   }catch{ $("statusMsg").textContent="Invalid JSON file"; }
